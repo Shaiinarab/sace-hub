@@ -16,9 +16,9 @@
 
 ## معماری
 
-- **Go 1.27.4:** مولد سایت استاتیک، خواندن محتوای Markdown، تولید صفحات و API جست‌وجوی Vercel.
-- **htmx 4.0.0:** تعامل تدریجی و دریافت نتایج جست‌وجو از endpoint.
-- **TypeScript 7.0.2:** بهبودهای سمت مرورگر؛ کامپایلر native با فرمان `tsc`.
+- **Go:** مولد سایت استاتیک، خواندن محتوای Markdown، تولید صفحات و API جست‌وجوی Vercel.
+- **htmx 4:** تعامل تدریجی و دریافت نتایج جست‌وجو از endpoint.
+- **TypeScript:** بهبودهای سمت مرورگر.
 - **GitHub Pages:** میزبانی رایگان خروجی استاتیک در `dist/`.
 - **Vercel:** انتشار خروجی استاتیک به‌همراه Go Function برای جست‌وجوی سروری.
 
@@ -26,7 +26,7 @@
 
 ## شروع محلی
 
-نیازمندی‌ها: Go 1.27.4 یا جدیدتر، Node.js 22 یا جدیدتر و npm.
+نیازمندی‌ها: نسخه Go و Node.js مطابق workflow و فایل‌های پیکربندی پروژه.
 
 ```bash
 go mod download
@@ -42,8 +42,6 @@ go run ./cmd/export -out dist
 python3 -m http.server 8080 --directory dist
 ```
 
-سپس `http://localhost:8080` را باز کنید.
-
 ## مسیرهای یادگیری
 
 ۱. هوش مصنوعی و خلاقیت دیجیتال — [Workshop Zero](https://shaiinarab.github.io/workshop-zero/)  
@@ -56,9 +54,10 @@ python3 -m http.server 8080 --directory dist
 ۸. امنیت سایبری و دفاع دیجیتال  
 ۹. رقابت‌های فتح پرچم (CTF)  
 ۱۰. شبکه و زیرساخت  
-۱۱. پژوهش آکادمیک و مقاله‌نویسی — [Zand Researcher](https://shaiinarab.github.io/zand-researcher/) · [نقشه راه پژوهش](https://github.com/Shaiinarab/zand-ce-association/blob/main/roadmap/researcher.md)
+۱۱. پژوهش آکادمیک و مقاله‌نویسی — [Zand Researcher](https://shaiinarab.github.io/zand-researcher/)  
+۱۲. انگلیسی تخصصی مهندسی کامپیوتر — [CE English](https://shaiinarab.github.io/ce-english/) · [مخزن مستقل](https://github.com/Shaiinarab/ce-english)
 
-سه پروژه مستقل، مرجع اجرایی و چرخه انتشار خود را حفظ می‌کنند. پورتال مرکزی مسیر کشف و دسترسی مشترک را فراهم می‌کند.
+پروژه‌های مستقل، مرجع اجرایی و چرخه انتشار خود را حفظ می‌کنند. پورتال مرکزی مسیر کشف و دسترسی مشترک را فراهم می‌کند.
 
 ## منابع آزاد برای طراحی مسیر
 
