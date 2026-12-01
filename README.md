@@ -47,7 +47,8 @@ python3 -m http.server 8080 --directory dist
 ۷. روباتیک و سامانه‌های خودمختار  
 ۸. امنیت سایبری و دفاع دیجیتال  
 ۹. رقابت‌های فتح پرچم (CTF)  
-۱۰. شبکه و زیرساخت
+۱۰. شبکه و زیرساخت  
+۱۱. پژوهش آکادمیک و مقاله‌نویسی — [Zand Researcher](https://shaiinarab.github.io/zand-researcher/) · [نقشه راه پژوهش](https://github.com/Shaiinarab/zand-ce-association/blob/main/roadmap/researcher.md)
 
 سه پروژه مستقل، مرجع اجرایی و چرخه انتشار خود را حفظ می‌کنند. پورتال مرکزی مسیر کشف و دسترسی مشترک را فراهم می‌کند.
 
