@@ -1,19 +1,28 @@
 {
-  "version": "0.4",
-  "updated": "2026-11-26",
+  "version": "0.5",
+  "updated": "2026-12-02",
   "status": "draft-not-institutionally-approved",
   "architecture": {
     "web": "Go 1.27.4 static exporter and serverless search endpoint",
     "interactions": "htmx 4.0.0 with progressive TypeScript 7.0.2 enhancement",
     "content_source": "Markdown files in 00-governance through 06-research",
     "static_output": "dist/",
-    "deploy_targets": ["github-pages", "vercel"]
+    "deploy_targets": [
+      "github-pages",
+      "vercel"
+    ]
   },
   "learning_paths": 10,
   "independent_projects": [
     "https://github.com/Shaiinarab/workshop-zero",
     "https://github.com/Shaiinarab/bootcraft-workshops",
-    "https://github.com/Shaiinarab/crypto-hype-last-drops"
+    "https://github.com/Shaiinarab/crypto-hype-last-drops",
+    "https://github.com/Shaiinarab/zand-researcher",
+    "https://github.com/Shaiinarab/ce-english"
   ],
-  "approval_notice": "Publishing this hub does not imply institutional approval, a confirmed schedule, or ACM/IEEE affiliation."
+  "approval_notice": "Publishing this hub does not imply institutional approval, a confirmed schedule, or ACM/IEEE affiliation.",
+  "project_descriptions": {
+    "zand-researcher": "مسیر مستقل مهارت‌های پژوهش، مقاله‌خوانی، طراحی آزمایش و نگارش علمی.",
+    "ce-english": "مسیر مستقل هشت‌هفته‌ای انگلیسی کاربردی برای مهندسی کامپیوتر؛ مستندات، Git، واژگان و ارائه پروژه."
+  }
 }
