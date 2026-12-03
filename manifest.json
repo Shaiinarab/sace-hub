@@ -12,17 +12,22 @@
       "vercel"
     ]
   },
-  "learning_paths": 10,
+  "learning_paths": 14,
   "independent_projects": [
     "https://github.com/Shaiinarab/workshop-zero",
     "https://github.com/Shaiinarab/bootcraft-workshops",
-    "https://github.com/Shaiinarab/crypto-hype-last-drops",
+    "https://github.com/Shaiinarab/web3-roadmap",
+    "https://github.com/Shaiinarab/Quant-roadmap",
+    "https://github.com/Shaiinarab/Fintech-roadmap",
     "https://github.com/Shaiinarab/zand-researcher",
     "https://github.com/Shaiinarab/ce-english"
   ],
   "approval_notice": "Publishing this hub does not imply institutional approval, a confirmed schedule, or ACM/IEEE affiliation.",
   "project_descriptions": {
-    "zand-researcher": "مسیر مستقل مهارت‌های پژوهش، مقاله‌خوانی، طراحی آزمایش و نگارش علمی.",
-    "ce-english": "مسیر مستقل هشت‌هفته‌ای انگلیسی کاربردی برای مهندسی کامپیوتر؛ مستندات، Git، واژگان و ارائه پروژه."
+    "zand-researcher": "مسیر مستقل و پویا برای پژوهش، مقاله‌خوانی، طراحی آزمایش و نگارش علمی.",
+    "web3-roadmap": "نقشه‌راه مستقل وب۳، DeFi، توسعه قرارداد، تحلیل آن‌چین و امنیت.",
+    "Quant-roadmap": "نقشه‌راه مستقل مالی کمی، آمار، داده مالی، اقتصادسنجی و ریسک.",
+    "Fintech-roadmap": "نقشه‌راه مستقل محصول مالی، زیرساخت، کشف مسئله و استارتاپ.",
+    "ce-english": "مسیر مستقل و ماژولار انگلیسی کاربردی برای مهندسی کامپیوتر؛ مستندات، Git، واژگان و ارائه پروژه."
   }
 }
