@@ -48,7 +48,9 @@ jobs:
           for path in \
             dist/index.html \
             dist/programs/index.html \
-            dist/programs/crypto-hype/index.html \
+            dist/programs/web3-roadmap/index.html \
+            dist/programs/quant-roadmap/index.html \
+            dist/programs/fintech-roadmap/index.html \
             dist/terminal/index.html \
             dist/docs/workshops/software-engineering/index.html \
             dist/docs/index.html \
