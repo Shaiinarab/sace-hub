@@ -1,6 +1,6 @@
 {
-  "version": "0.5",
-  "updated": "2026-12-02",
+  "version": "0.6",
+  "updated": "2026-12-04",
   "status": "draft-not-institutionally-approved",
   "architecture": {
     "web": "Go 1.27.4 static exporter and serverless search endpoint",
