@@ -28,7 +28,7 @@ if (!fs.existsSync("web/static/site.css")) errors.push("Missing site stylesheet"
 if (!fs.existsSync(".github/workflows/pages.yml")) errors.push("Missing GitHub Pages workflow");
 
 console.log(`Markdown documents: ${documentCount}`);
-console.log("Learning paths: 10");
+console.log("Learning paths: 14");
 console.log("Stack: Go + htmx 4 + TypeScript 7");
 if (errors.length) { console.error(errors.map((e)=>"- "+e).join("\n")); process.exit(1); }
 console.log("PASS: content inventory and build architecture");
