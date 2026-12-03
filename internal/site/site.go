@@ -146,8 +146,8 @@ func Export(root, out, base, siteURL string) error {
 
 	roadmapPath := filepath.Join(root,"00-governance","90-day-roadmap.md")
 	roadmap, err := os.ReadFile(roadmapPath); if err != nil { return err }
-	roadmapBody := fmt.Sprintf(`<section class="doc-hero"><p class="eyebrow mono">OPERATIONS / ROADMAP</p><h1>نقشه راه <em>۹۰ روزه</em></h1><p class="hero-lead">این نقشه پیشنهادی و نسبی است؛ زمان‌بندی با امتحانات، مسئولیت‌ها و مجوزها تنظیم می‌شود.</p></section><article class="prose">%s</article>`, markdown(string(roadmap)))
-	if err := write(out,"roadmap/index.html",shell(base,"نقشه راه","نقشه راه پیشنهادی ۹۰ روزه انجمن",roadmapBody)); err != nil { return err }
+	roadmapBody := fmt.Sprintf(`<section class="doc-hero"><p class="eyebrow mono">OPERATIONS / ROADMAP</p><h1>نقشه راه <em>مرحله‌ای</em></h1><p class="hero-lead">این نقشه پیشنهادی و نسبی است؛ زمان‌بندی با امتحانات، مسئولیت‌ها و مجوزها تنظیم می‌شود.</p></section><article class="prose">%s</article>`, markdown(string(roadmap)))
+	if err := write(out,"roadmap/index.html",shell(base,"نقشه راه","نقشه راه مرحله‌ای انجمن",roadmapBody)); err != nil { return err }
 
 	notFound := fmt.Sprintf(`<section class="page-hero"><p class="eyebrow mono">404 / NOT FOUND</p><h1>این مسیر پیدا نشد.</h1><p class="hero-lead">احتمالاً لینک قدیمی است یا آدرس را اشتباه وارد کرده‌اید.</p><a class="button primary" href="%s">بازگشت به خانه</a></section>`, href(base, ""))
 	if err := write(out,"404.html",shell(base,"صفحه پیدا نشد","صفحه موردنظر پیدا نشد",notFound)); err != nil { return err }
