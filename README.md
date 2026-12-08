@@ -57,7 +57,8 @@ python3 -m http.server 8080 --directory dist
 ۱۱. پژوهش آکادمیک و مقاله‌نویسی — [Zand Researcher](https://shaiinarab.github.io/zand-researcher/)  
 ۱۲. انگلیسی تخصصی مهندسی کامپیوتر — [CE English](https://shaiinarab.github.io/ce-english/)
 ۱۳. مالی کمی — [Quant Roadmap](https://shaiinarab.github.io/Quant-roadmap/)
-۱۴. فین‌تک و استارتاپ — [FinTech Roadmap](https://shaiinarab.github.io/Fintech-roadmap/)
+۱۴. فین‌تک و استارتاپ — [FinTech Roadmap](https://shaiinarab.github.io/Fintech-roadmap/)  
+۱۵. پژوهش و توسعه فناوری — [RTD Roadmap](https://shaiinarab.github.io/rtd-roadmap/)
 
 پروژه‌های مستقل، مرجع اجرایی و چرخه انتشار خود را حفظ می‌کنند. پورتال مرکزی مسیر کشف و دسترسی مشترک را فراهم می‌کند. معماری شایستگی‌ها، پیش‌نیازها و پروژه‌های میان‌رشته‌ای در [معماری یادگیری مشترک](06-research/learning-architecture.md) تعریف شده است.
 
