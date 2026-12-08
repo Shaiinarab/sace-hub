@@ -37,6 +37,7 @@ jobs:
           test -s dist/index.html
           test -s dist/programs/index.html
           test -s dist/programs/crypto-hype/index.html
+          test -s dist/programs/rtd-roadmap/index.html
           test -s dist/terminal/index.html
           test -s dist/docs/workshops/software-engineering/index.html
           test -s dist/docs/index.html
