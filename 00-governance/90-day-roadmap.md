@@ -33,6 +33,7 @@
 - Web3 & DeFi
 - Quantitative Finance
 - FinTech & Startups
+- RTD — Research & Technological Development
 
 هر مسیر ماژول‌های ضروری، پیش‌نیاز، تمرین، خروجی و Rubric خودش را تعریف می‌کند. مسیرها از یکدیگر کپی نمی‌شوند.
 
