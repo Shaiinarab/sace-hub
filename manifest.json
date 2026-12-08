@@ -1,6 +1,6 @@
 {
-  "version": "0.6",
-  "updated": "2026-12-04",
+  "version": "0.7",
+  "updated": "2026-12-08",
   "status": "draft-not-institutionally-approved",
   "architecture": {
     "web": "Go 1.27.4 static exporter and serverless search endpoint",
@@ -12,7 +12,7 @@
       "vercel"
     ]
   },
-  "learning_paths": 14,
+  "learning_paths": 15,
   "independent_projects": [
     "https://github.com/Shaiinarab/workshop-zero",
     "https://github.com/Shaiinarab/bootcraft-workshops",
@@ -20,7 +20,8 @@
     "https://github.com/Shaiinarab/Quant-roadmap",
     "https://github.com/Shaiinarab/Fintech-roadmap",
     "https://github.com/Shaiinarab/zand-researcher",
-    "https://github.com/Shaiinarab/ce-english"
+    "https://github.com/Shaiinarab/ce-english",
+    "https://github.com/Shaiinarab/rtd-roadmap"
   ],
   "approval_notice": "Publishing this hub does not imply institutional approval, a confirmed schedule, or ACM/IEEE affiliation.",
   "project_descriptions": {
@@ -28,6 +29,7 @@
     "web3-roadmap": "نقشه‌راه مستقل وب۳، DeFi، توسعه قرارداد، تحلیل آن‌چین و امنیت.",
     "Quant-roadmap": "نقشه‌راه مستقل مالی کمی، آمار، داده مالی، اقتصادسنجی و ریسک.",
     "Fintech-roadmap": "نقشه‌راه مستقل محصول مالی، زیرساخت، کشف مسئله و استارتاپ.",
-    "ce-english": "مسیر مستقل و ماژولار انگلیسی کاربردی برای مهندسی کامپیوتر؛ مستندات، Git، واژگان و ارائه پروژه."
+    "ce-english": "مسیر مستقل و ماژولار انگلیسی کاربردی برای مهندسی کامپیوتر؛ مستندات، Git، واژگان و ارائه پروژه.",
+    "rtd-roadmap": "مسیر مستقل پژوهش و توسعه فناوری؛ از کشف مسئله و روش تا نمونه‌سازی، اعتبارسنجی و انتقال مسئولانه."
   }
 }
