@@ -54,16 +54,15 @@ jobs:
             dist/programs/rtd-roadmap/index.html \
             dist/programs/cyberpsychology/index.html \
             dist/programs/ctf/index.html \
-            dist/programs/management-specialist/index.html \
-            dist/programs/law-specialist/index.html \
-            dist/programs/accounting-specialist/index.html \
             dist/terminal/index.html \
             dist/docs/workshops/software-engineering/index.html \
             dist/docs/index.html \
             dist/roadmap/index.html \
             dist/sitemap.xml \
             dist/robots.txt \
-            dist/assets/app.js
+            dist/assets/app.js \
+            dist/assets/sace-emblem.webp \
+            dist/docs/06-research/technofan/index.html
           do
             if [ ! -s "$path" ]; then
               echo "::error::Missing or empty required generated file: $path"
