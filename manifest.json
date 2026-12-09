@@ -1,5 +1,5 @@
 {
-  "version": "0.8",
+  "version": "0.9",
   "updated": "2026-12-09",
   "status": "draft-independent-not-institutionally-approved",
   "architecture": {
@@ -12,7 +12,7 @@
       "vercel"
     ]
   },
-  "learning_paths": 16,
+  "learning_paths": 19,
   "independent_projects": [
     "https://github.com/Shaiinarab/workshop-zero",
     "https://github.com/Shaiinarab/bootcraft-workshops",
@@ -34,8 +34,28 @@
     "ce-english": "مسیر مستقل و ماژولار انگلیسی کاربردی برای مهندسی کامپیوتر؛ مستندات، Git، واژگان و ارائه پروژه.",
     "rtd-roadmap": "مسیر مستقل پژوهش و توسعه فناوری؛ از کشف مسئله و روش تا نمونه‌سازی، اعتبارسنجی و انتقال مسئولانه.",
     "ctf-roadmap": "مسیر مستقل CTF با رویکرد ایمنی، آزمایشگاه ایزوله و هدف دارای مجوز.",
-    "cyberpsycology-roadmap": "مسیر مستقل روان‌شناسی سایبری با تمرکز بر UX، فناوری آموزشی و محصول میان‌رشته‌ای."
+    "cyberpsycology-roadmap": "مسیر مستقل روان‌شناسی سایبری با تمرکز بر UX، فناوری آموزشی و محصول میان‌رشته‌ای.",
+    "management-specialist": "مسیر پیشنهادی مدیریت محصول، بازار، مدل کسب‌وکار، عملیات و حکمرانی در تیم‌های فناور.",
+    "law-specialist": "مسیر پیشنهادی حقوق فناوری، قرارداد دیجیتال، داده، حریم خصوصی، حقوق مصرف‌کننده و مالکیت فکری.",
+    "accounting-specialist": "مسیر پیشنهادی حسابداری مالی و مدیریت، دفترکل، تسویه، تطبیق، کنترل داخلی و گزارش‌گری."
   },
   "brand": "SACE — Scientific Association of Computer Engineering",
-  "affiliation": "independent-student-learning-initiative"
+  "affiliation": "independent-student-learning-initiative",
+  "specialist_collaboration_tracks": [
+    {
+      "slug": "management-specialist",
+      "document": "06-research/interdisciplinary-management.md",
+      "status": "proposed-not-formally-partnered"
+    },
+    {
+      "slug": "law-specialist",
+      "document": "06-research/interdisciplinary-law.md",
+      "status": "proposed-not-formally-partnered"
+    },
+    {
+      "slug": "accounting-specialist",
+      "document": "06-research/interdisciplinary-accounting.md",
+      "status": "proposed-not-formally-partnered"
+    }
+  ]
 }
