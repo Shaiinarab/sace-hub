@@ -2,6 +2,7 @@ import Link from "next/link";
 import { JoinForm } from "@/components/hub/join-form";
 import { asset } from "@/lib/base";
 import { getGroupsWithDocs, getRoadmap, getStats } from "@/lib/content";
+import { GATHERINGS_1405, WORKSHOPS_1405 } from "@/lib/programme";
 
 const WZ_URL = "https://shaiinarab.github.io/workshop-zero/index.html";
 const BC_URL = "https://shaiinarab.github.io/bootcraft-workshops/";
@@ -73,12 +74,12 @@ export default function HubPage() {
   return (
     <>
       {/* ---------- hero: boot sequence ---------- */}
-      <section className="relative overflow-hidden border-b border-[#4FBFAE]/10">
+      <section className="relative overflow-hidden border-b border-[#123A3F]/10">
         <div aria-hidden className="grid-bg absolute inset-0" />
         <div aria-hidden className="scan absolute inset-0" />
         <div className="relative mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-2 md:items-center md:py-24">
           <div>
-            <p className="hub-mono mb-4 text-xs tracking-[0.3em] text-[#4FBFAE]">
+            <p className="hub-mono mb-4 text-xs tracking-[0.3em] text-[#123A3F]">
               ZAND CE / PROGRAM HUB — 002
             </p>
             <h1 className="text-4xl font-black leading-[1.3] md:text-5xl">
@@ -86,18 +87,18 @@ export default function HubPage() {
               <br />
               یک درگاه مشترک.
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-8 text-[#8FA3B0]">
-              انجمن مهندسی کامپیوتر مؤسسه آموزش عالی زند شیراز یک اکوسیستم یادگیری
-              دانشجومحور است: این پورتال مسیرها و سندها را یک‌جا می‌آورد؛ کارگاه صفر،
-              بوت‌کرفت و آخرین قطرات هایپ سه تجربه عملی مستقل‌اند؛ دیوار خروجی هم جای
-              نمایش دستاوردهای قابل بررسی است.
+            <p className="mt-5 max-w-xl text-base leading-8 text-[#4A4437]">
+              ما یک انجمن دانشجویی‌ایم، نه یک واحد اداری. سه تجربهٔ عملی داریم که هر
+              کدام با یک خروجی قابل بررسی تمام می‌شود، نه با اسلاید. برای آذر و دی
+              پنج کارگاه تازه و چهار آیین هفتگی اضافه کرده‌ایم — با تاریخ، همان‌جا
+              زیر همین صفحه، تا مجبور نباشی از گروه پیام‌رسان سراغشان را بگیری.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href={WZ_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-md bg-[#4FBFAE] px-5 py-3 text-sm font-bold text-[#0B111A] transition-transform hover:scale-[1.02]"
+                className="rounded-md bg-[#123A3F] px-5 py-3 text-sm font-bold text-[#F1E9D8] transition-transform hover:scale-[1.02]"
               >
                 مسیر هوش مصنوعی — کارگاه صفر
               </a>
@@ -105,19 +106,19 @@ export default function HubPage() {
                 href={BC_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-md border border-[#4FBFAE]/40 px-5 py-3 text-sm font-bold text-[#4FBFAE] transition-colors hover:bg-[#4FBFAE]/10"
+                className="rounded-md border border-[#123A3F]/40 px-5 py-3 text-sm font-bold text-[#123A3F] transition-colors hover:bg-[#123A3F]/10"
               >
                 مسیر سیستم‌ها — بوت‌کرفت
               </a>
               <Link
                 href="/programs/crypto-hype/"
-                className="rounded-md border border-[#4FBFAE]/30 px-5 py-3 text-sm font-bold text-[#DFE7EE] transition-colors hover:border-[#4FBFAE] hover:bg-[#4FBFAE]/10"
+                className="rounded-md border border-[#123A3F]/30 px-5 py-3 text-sm font-bold text-[#191713] transition-colors hover:border-[#123A3F] hover:bg-[#123A3F]/10"
               >
                 مسیر بلاکچین — آخرین قطرات هایپ
               </Link>
               <Link
                 href="/docs/"
-                className="rounded-md px-5 py-3 text-sm text-[#8FA3B0] underline-offset-4 hover:text-[#DFE7EE] hover:underline"
+                className="rounded-md px-5 py-3 text-sm text-[#4A4437] underline-offset-4 hover:text-[#191713] hover:underline"
               >
                 بسته کامل سندها
               </Link>
@@ -132,10 +133,10 @@ export default function HubPage() {
               ].map((item) => (
                 <div
                   key={item.k}
-                  className="rounded-lg border border-[#4FBFAE]/15 bg-[#0B111A] px-3 py-2.5"
+                  className="rounded-lg border border-[#123A3F]/15 bg-[#F1E9D8] px-3 py-2.5"
                 >
-                  <dt className="text-[11px] text-[#5A7A96]">{item.k}</dt>
-                  <dd className="hub-mono mt-0.5 text-xl font-bold text-[#4FBFAE]">
+                  <dt className="text-[11px] text-[#7A7060]">{item.k}</dt>
+                  <dd className="hub-mono mt-0.5 text-xl font-bold text-[#123A3F]">
                     {item.v}
                   </dd>
                 </div>
@@ -146,17 +147,17 @@ export default function HubPage() {
           {/* boot log */}
           <div
             dir="ltr"
-            className="rounded-xl border border-[#4FBFAE]/20 bg-[#0B111A] p-5 font-mono text-[13px] leading-7 shadow-[0_20px_60px_-25px_rgba(0,0,0,0.9)]"
+            className="rounded-xl border border-[#123A3F]/20 bg-[#F1E9D8] p-5 font-mono text-[13px] leading-7 shadow-[0_20px_60px_-25px_rgba(25,23,19,0.16)]"
           >
-            <p className="text-[#5A7A96]">root@zand-ce:~$ boot --chain --verbose</p>
+            <p className="text-[#7A7060]">root@zand-ce:~$ boot --chain --verbose</p>
             {BOOT_LINES.map((line, i) => (
-              <p key={line.n} className={`text-[#8FA3B0] bootline bootline-${i + 1}`}>
-                <span className="text-[#4FBFAE]">[{line.n}]</span> {line.sys}
-                <span className="text-[#5A7A96]"> → </span>
-                <span className="text-[#DFE7EE]">{line.fa}</span>
+              <p key={line.n} className={`text-[#4A4437] bootline bootline-${i + 1}`}>
+                <span className="text-[#123A3F]">[{line.n}]</span> {line.sys}
+                <span className="text-[#7A7060]"> → </span>
+                <span className="text-[#191713]">{line.fa}</span>
               </p>
             ))}
-            <p className="mt-2 text-[#4FBFAE] bootline bootline-5">
+            <p className="mt-2 text-[#123A3F] bootline bootline-5">
               status: chain understood <span className="boot-caret" aria-hidden />
             </p>
           </div>
@@ -165,11 +166,11 @@ export default function HubPage() {
 
       {/* ---------- programs ---------- */}
       <section id="programs" className="mx-auto max-w-6xl px-5 py-16">
-        <p className="hub-mono mb-2 text-xs tracking-[0.3em] text-[#4FBFAE]">01 / PROGRAMS</p>
+        <p className="hub-mono mb-2 text-xs tracking-[0.3em] text-[#123A3F]">01 / PROGRAMS</p>
         <h2 className="text-2xl font-black md:text-3xl">
           سه برنامه اجرایی؛ یک جایگاه آینده صادقانه.
         </h2>
-        <p className="mt-3 max-w-2xl text-sm leading-7 text-[#8FA3B0]">
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-[#4A4437]">
           سه مسیر مستقل با خروجی‌های مشخص در دسترس‌اند. برنامه‌های آینده فقط پس از
           تعیین مسئول، مجوز و حداقل پشتیبانی به این فهرست اضافه می‌شوند.
         </p>
@@ -177,28 +178,28 @@ export default function HubPage() {
           {PROGRAMS.map((program) => (
             <article
               key={program.code}
-              className="card-hover flex flex-col rounded-xl border border-[#4FBFAE]/15 bg-[#17212B] p-6"
+              className="card-hover flex flex-col rounded-xl border border-[#123A3F]/15 bg-[#FFFDF7] p-6"
             >
               <div className="flex items-center justify-between gap-3">
-                <span className="hub-mono text-[11px] tracking-[0.25em] text-[#5A7A96]">
+                <span className="hub-mono text-[11px] tracking-[0.25em] text-[#7A7060]">
                   {program.tag}
                 </span>
                 <span
                   className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${
                     program.status.live
-                      ? "bg-[#4FBFAE]/15 text-[#4FBFAE]"
-                      : "border border-[#5A7A96]/40 text-[#5A7A96]"
+                      ? "bg-[#123A3F]/15 text-[#123A3F]"
+                      : "border border-[#7A7060]/40 text-[#7A7060]"
                   }`}
                 >
                   {program.status.label}
                 </span>
               </div>
               <h3 className="mt-4 text-xl font-black">{program.title}</h3>
-              <p className="mt-3 flex-1 text-sm leading-7 text-[#8FA3B0]">{program.desc}</p>
-              <ul className="mt-4 space-y-1.5 text-[13px] text-[#8FA3B0]">
+              <p className="mt-3 flex-1 text-sm leading-7 text-[#4A4437]">{program.desc}</p>
+              <ul className="mt-4 space-y-1.5 text-[13px] text-[#4A4437]">
                 {program.meta.map((item) => (
                   <li key={item} className="flex items-center gap-2">
-                    <span aria-hidden className="text-[#4FBFAE]">
+                    <span aria-hidden className="text-[#123A3F]">
                       ▪
                     </span>
                     {item}
@@ -209,7 +210,7 @@ export default function HubPage() {
                 program.href === "/programs/crypto-hype/" ? (
                   <Link
                     href={program.href}
-                    className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#4FBFAE] hover:underline"
+                    className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#123A3F] hover:underline"
                   >
                     {program.cta}
                     <span aria-hidden>→</span>
@@ -219,14 +220,14 @@ export default function HubPage() {
                     href={program.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#4FBFAE] hover:underline"
+                    className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#123A3F] hover:underline"
                   >
                     {program.cta}
                     <span aria-hidden>↗</span>
                   </a>
                 )
               ) : (
-                <span className="mt-6 inline-flex items-center gap-2 text-sm text-[#5A7A96]">
+                <span className="mt-6 inline-flex items-center gap-2 text-sm text-[#7A7060]">
                   پس از تأیید شورا لینک می‌گیرد
                 </span>
               )}
@@ -236,13 +237,13 @@ export default function HubPage() {
       </section>
 
       {/* ---------- boot chain ---------- */}
-      <section id="bootchain" className="border-y border-[#4FBFAE]/10 bg-[#0B111A]">
+      <section id="bootchain" className="border-y border-[#123A3F]/10 bg-[#F1E9D8]">
         <div className="mx-auto max-w-6xl px-5 py-16">
-          <p className="hub-mono mb-2 text-xs tracking-[0.3em] text-[#4FBFAE]">
+          <p className="hub-mono mb-2 text-xs tracking-[0.3em] text-[#123A3F]">
             02 / BOOT_SEQUENCE.LOG
           </p>
           <h2 className="text-2xl font-black md:text-3xl">اکوسیستم هم مثل کامپیوتر بوت می‌شود.</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-[#8FA3B0]">
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-[#4A4437]">
             اگر جایی گیر کرد، همان‌جا عیب‌یابی کن که زنجیره قطع شده؛ بقیه مراحل خودشان
             بازیابی می‌شوند.
           </p>
@@ -250,9 +251,9 @@ export default function HubPage() {
             {BOOT_LINES.map((line) => (
               <li
                 key={line.n}
-                className="rounded-lg border border-[#4FBFAE]/15 bg-[#17212B] p-4"
+                className="rounded-lg border border-[#123A3F]/15 bg-[#FFFDF7] p-4"
               >
-                <p className="hub-mono text-[10px] tracking-[0.2em] text-[#4FBFAE]">
+                <p className="hub-mono text-[10px] tracking-[0.2em] text-[#123A3F]">
                   {line.n} / {line.sys}
                 </p>
                 <p className="mt-2 text-sm font-bold leading-6">{line.fa}</p>
@@ -264,9 +265,9 @@ export default function HubPage() {
 
       {/* ---------- system map ---------- */}
       <section id="system-map" className="mx-auto max-w-6xl px-5 py-16">
-        <p className="hub-mono mb-2 text-xs tracking-[0.3em] text-[#4FBFAE]">03 / SYSTEM MAP</p>
+        <p className="hub-mono mb-2 text-xs tracking-[0.3em] text-[#123A3F]">03 / SYSTEM MAP</p>
         <h2 className="text-2xl font-black md:text-3xl">هفت حوزه، یک بسته قابل اجرا.</h2>
-        <p className="mt-3 max-w-2xl text-sm leading-7 text-[#8FA3B0]">
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-[#4A4437]">
           هر سند همین‌جاست؛ بدون پوشه‌گشتن. شمارنده‌ها از خود فایل‌ها خوانده می‌شوند، نه از
           یک متن بازاریابی.
         </p>
@@ -275,52 +276,52 @@ export default function HubPage() {
             <Link
               key={group.id}
               href={`/docs/#${group.id}`}
-              className="card-hover group rounded-xl border border-[#4FBFAE]/15 bg-[#17212B] p-5"
+              className="card-hover group rounded-xl border border-[#123A3F]/15 bg-[#FFFDF7] p-5"
             >
               <div className="flex items-center justify-between">
-                <span aria-hidden className="text-2xl text-[#4FBFAE]">
+                <span aria-hidden className="text-2xl text-[#123A3F]">
                   {group.glyph}
                 </span>
-                <span className="hub-mono text-[10px] tracking-widest text-[#5A7A96]">
+                <span className="hub-mono text-[10px] tracking-widest text-[#7A7060]">
                   {group.en}
                 </span>
               </div>
-              <h3 className="mt-4 text-base font-black group-hover:text-[#4FBFAE]">
+              <h3 className="mt-4 text-base font-black group-hover:text-[#123A3F]">
                 {group.label}
               </h3>
-              <p className="mt-2 text-xs leading-6 text-[#8FA3B0]">{group.blurb}</p>
-              <p className="hub-mono mt-4 text-[11px] text-[#5A7A96]">
+              <p className="mt-2 text-xs leading-6 text-[#4A4437]">{group.blurb}</p>
+              <p className="hub-mono mt-4 text-[11px] text-[#7A7060]">
                 {String(group.docs.length).padStart(2, "0")} DOCS →
               </p>
             </Link>
           ))}
           <Link
             href="/terminal/"
-            className="card-hover group flex flex-col justify-between rounded-xl border border-[#4FBFAE]/30 bg-[#0B111A] p-5"
+            className="card-hover group flex flex-col justify-between rounded-xl border border-[#123A3F]/30 bg-[#F1E9D8] p-5"
           >
-            <span aria-hidden className="hub-mono text-lg text-[#4FBFAE]">
+            <span aria-hidden className="hub-mono text-lg text-[#123A3F]">
               :~$
             </span>
             <div>
-              <h3 className="mt-4 text-base font-black text-[#4FBFAE]">ترمینال پورتال</h3>
-              <p className="mt-2 text-xs leading-6 text-[#8FA3B0]">
+              <h3 className="mt-4 text-base font-black text-[#123A3F]">ترمینال پورتال</h3>
+              <p className="mt-2 text-xs leading-6 text-[#4A4437]">
                 با `ls` و `open` بین سندها حرکت کن؛ بدون ماوس.
               </p>
-              <p className="hub-mono mt-4 text-[11px] text-[#4FBFAE]">LAUNCH →</p>
+              <p className="hub-mono mt-4 text-[11px] text-[#123A3F]">LAUNCH →</p>
             </div>
           </Link>
         </div>
       </section>
 
       {/* ---------- playbook + terminal ---------- */}
-      <section className="border-y border-[#4FBFAE]/10 bg-[#0B111A]">
+      <section className="border-y border-[#123A3F]/10 bg-[#F1E9D8]">
         <div className="mx-auto grid max-w-6xl gap-8 px-5 py-16 md:grid-cols-2">
-          <div className="rounded-xl border border-[#4FBFAE]/20 bg-[#17212B] p-7">
-            <p className="hub-mono mb-3 text-xs tracking-[0.3em] text-[#4FBFAE]">
+          <div className="rounded-xl border border-[#123A3F]/20 bg-[#FFFDF7] p-7">
+            <p className="hub-mono mb-3 text-xs tracking-[0.3em] text-[#123A3F]">
               04 / CREATIVE PLAYBOOK
             </p>
             <h2 className="text-2xl font-black">پلی‌بوک خلاقیت، همین‌جا.</h2>
-            <p className="mt-3 text-sm leading-7 text-[#8FA3B0]">
+            <p className="mt-3 text-sm leading-7 text-[#4A4437]">
               نسخه PDF پلی‌بوک Zand CE همراه جلد و دارایی‌های بصری در مخزن است تا کارگاه‌ها
               با یک هویت واحد اجرا شوند، نه با اسلایدهای پراکنده.
             </p>
@@ -329,7 +330,7 @@ export default function HubPage() {
                 href={asset("/Zand-CE-Creative-Playbook.pdf")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-md bg-[#4FBFAE] px-4 py-2.5 text-sm font-bold text-[#0B111A]"
+                className="rounded-md bg-[#123A3F] px-4 py-2.5 text-sm font-bold text-[#F1E9D8]"
               >
                 دریافت PDF
               </a>
@@ -337,34 +338,34 @@ export default function HubPage() {
                 href={asset("/playbook-cover.html")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-md border border-[#4FBFAE]/40 px-4 py-2.5 text-sm font-bold text-[#4FBFAE]"
+                className="rounded-md border border-[#123A3F]/40 px-4 py-2.5 text-sm font-bold text-[#123A3F]"
               >
                 دیدن جلد
               </a>
             </div>
           </div>
-          <div className="rounded-xl border border-[#4FBFAE]/20 bg-[#0B111A] p-7">
-            <p className="hub-mono mb-3 text-xs tracking-[0.3em] text-[#4FBFAE]">
+          <div className="rounded-xl border border-[#123A3F]/20 bg-[#F1E9D8] p-7">
+            <p className="hub-mono mb-3 text-xs tracking-[0.3em] text-[#123A3F]">
               05 / OPERATOR MODE
             </p>
             <h2 className="text-2xl font-black">پورتال را از ترمینال بگرد.</h2>
-            <p className="mt-3 text-sm leading-7 text-[#8FA3B0]">
+            <p className="mt-3 text-sm leading-7 text-[#4A4437]">
               یک ترمینال محلی و بدون شبکه: `ls` حوزه‌ها را می‌آورد، `open` سند را باز
               می‌کند و `status` شمارنده‌های زنده را نشان می‌دهد.
             </p>
-            <div className="hub-mono mt-6 rounded-lg border border-[#4FBFAE]/20 bg-[#0F1620] p-4 text-[12px] leading-7 text-[#8FA3B0]">
+            <div className="hub-mono mt-6 rounded-lg border border-[#123A3F]/20 bg-[#F7F2E6] p-4 text-[12px] leading-7 text-[#4A4437]">
               <p>
-                <span className="text-[#4FBFAE]">:~$</span> ls governance
+                <span className="text-[#123A3F]">:~$</span> ls governance
               </p>
-              <p className="text-[#5A7A96]">01. charter-draft — منشور پیشنهادی</p>
-              <p className="text-[#5A7A96]">02. roles — نقش‌ها و مسئولیت‌ها</p>
+              <p className="text-[#7A7060]">01. charter-draft — منشور پیشنهادی</p>
+              <p className="text-[#7A7060]">02. roles — نقش‌ها و مسئولیت‌ها</p>
               <p>
-                <span className="text-[#4FBFAE]">:~$</span> open charter-draft
+                <span className="text-[#123A3F]">:~$</span> open charter-draft
               </p>
             </div>
             <Link
               href="/terminal/"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#4FBFAE] hover:underline"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#123A3F] hover:underline"
             >
               باز کردن ترمینال کامل <span aria-hidden>→</span>
             </Link>
@@ -374,9 +375,9 @@ export default function HubPage() {
 
       {/* ---------- output wall ---------- */}
       <section id="wall" className="mx-auto max-w-6xl px-5 py-16">
-        <p className="hub-mono mb-2 text-xs tracking-[0.3em] text-[#4FBFAE]">06 / OUTPUT WALL</p>
+        <p className="hub-mono mb-2 text-xs tracking-[0.3em] text-[#123A3F]">06 / OUTPUT WALL</p>
         <h2 className="text-2xl font-black md:text-3xl">هر جلسه، یک ساخته.</h2>
-        <p className="mt-3 max-w-2xl text-sm leading-7 text-[#8FA3B0]">
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-[#4A4437]">
           این چهار کارت، نمونه اول دیوار خروجی‌اند؛ بعد از پایلوت، همین بخش با خروجی‌های
           واقعی دانشجوها پر می‌شود و لینک هر کارت به اثر اصلی می‌رود.
         </p>
@@ -384,46 +385,115 @@ export default function HubPage() {
           {WALL.map((item) => (
             <article
               key={item.title}
-              className="card-hover rounded-lg border border-[#4FBFAE]/15 bg-[#17212B] p-5"
+              className="card-hover rounded-lg border border-[#123A3F]/15 bg-[#FFFDF7] p-5"
             >
-              <span className="hub-mono inline-block rounded bg-[#4FBFAE]/10 px-2 py-0.5 text-[10px] tracking-widest text-[#4FBFAE]">
+              <span className="hub-mono inline-block rounded bg-[#123A3F]/10 px-2 py-0.5 text-[10px] tracking-widest text-[#123A3F]">
                 {item.kind}
               </span>
               <h3 className="mt-3 text-sm font-bold leading-6">{item.title}</h3>
-              <p className="mt-2 text-xs text-[#5A7A96]">{item.from}</p>
+              <p className="mt-2 text-xs text-[#7A7060]">{item.from}</p>
             </article>
           ))}
         </div>
       </section>
 
       {/* ---------- calendar ---------- */}
-      <section id="calendar" className="border-t border-[#4FBFAE]/10 bg-[#0B111A]">
+      <section id="calendar" className="border-t border-[#123A3F]/10 bg-[#F1E9D8]">
         <div className="mx-auto max-w-6xl px-5 py-16">
-          <p className="hub-mono mb-2 text-xs tracking-[0.3em] text-[#4FBFAE]">07 / CALENDAR</p>
+          <p className="hub-mono mb-2 text-xs tracking-[0.3em] text-[#123A3F]">07 / CALENDAR</p>
           <h2 className="text-2xl font-black md:text-3xl">
-            پیش‌نویس تقویم ترم؛ تاریخ قطعی با شورا.
+            آذر و دی: پنج کارگاه، چهار آیین هفتگی.
           </h2>
-          <div className="mt-8 space-y-3">
+          <p className="mt-3 max-w-2xl text-sm leading-7 text-[#4A4437]">
+            کارگاه‌ها پنجشنبه‌ها برگزار می‌شوند — آخرین روز کاری هفته — و آیین‌ها
+            بین‌شان نفس می‌گیرند تا کسی دو تعهد هم‌پوشان نگیرد. تاریخ‌ها پیشنهادی‌اند
+            تا شورا تثبیتشان کند؛ هر تغییر همین‌جا به‌روز می‌شود، نه در چت.
+          </p>
+
+          <div className="programme-grid mt-8">
+            <div className="rounded-xl border border-[#123A3F]/15 bg-[#FFFDF7] p-5">
+              <div className="flex items-center justify-between gap-3">
+                <p className="hub-mono text-[11px] tracking-[0.25em] text-[#7A7060]">
+                  WORKSHOPS / W9—W13
+                </p>
+                <span className="stamp">پیشنهادی</span>
+              </div>
+              <ol className="mt-4 divide-y divide-[#123A3F]/10">
+                {WORKSHOPS_1405.map((workshop) => (
+                  <li
+                    key={workshop.code}
+                    className="grid gap-1 py-3 sm:grid-cols-[5.5rem_1fr] sm:gap-4"
+                  >
+                    <div className="hub-mono text-[11px] leading-6 text-[#123A3F]">
+                      <span className="block text-[13px] font-bold">{workshop.date}</span>
+                      <span className="block text-[#7A7060]">{workshop.iso}</span>
+                    </div>
+                    <div>
+                      <p className="text-sm font-bold leading-6">
+                        <span className="hub-mono me-2 text-[10px] tracking-widest text-[#7A7060]">
+                          {workshop.code}
+                        </span>
+                        {workshop.title}
+                      </p>
+                      <p className="mt-1 text-xs leading-6 text-[#4A4437]">{workshop.note}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="rounded-xl border border-[#123A3F]/15 bg-[#F7F2E6] p-5">
+              <div className="flex items-center justify-between gap-3">
+                <p className="hub-mono text-[11px] tracking-[0.25em] text-[#7A7060]">
+                  WEEKLY / G1—G4
+                </p>
+                <span className="stamp stamp-muted">هر هفته</span>
+              </div>
+              <ul className="mt-4 space-y-3">
+                {GATHERINGS_1405.map((gathering) => (
+                  <li key={gathering.code} className="datum-row">
+                    <span className="datum-key">{gathering.day}</span>
+                    <span className="text-sm font-bold">{gathering.format}</span>
+                    <span className="hub-mono text-[11px] text-[#4A4437]">
+                      {gathering.time}
+                    </span>
+                    <span className="col-span-3 text-xs leading-6 text-[#7A7060]">
+                      {gathering.note}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-xs leading-6 text-[#7A7060]">
+                آیین‌ها جای آزمون نیستند: کسی برای نیامدن جریمه نمی‌شود و کسی مجبور
+                نیست چیزی ارائه کند.
+              </p>
+            </div>
+          </div>
+
+          <p className="hub-mono mt-10 text-[11px] tracking-[0.25em] text-[#7A7060]">
+            GATES / 90-DAY ROADMAP
+          </p>
+          <div className="mt-3 space-y-3">
             {roadmap.map((gate) => (
               <div
                 key={gate.range}
-                className="flex flex-col gap-1 rounded-lg border border-[#4FBFAE]/15 bg-[#17212B] p-4 sm:flex-row sm:items-center sm:gap-5"
+                className="flex flex-col gap-1 rounded-lg border border-[#123A3F]/15 bg-[#FFFDF7] p-4 sm:flex-row sm:items-center sm:gap-5"
               >
-                <span className="hub-mono w-28 shrink-0 text-xs tracking-[0.2em] text-[#4FBFAE]">
+                <span className="hub-mono w-28 shrink-0 text-xs tracking-[0.2em] text-[#123A3F]">
                   {gate.range}
                 </span>
                 <span className="flex-1 text-sm font-bold">{gate.priority}</span>
-                <span className="text-xs text-[#5A7A96]">{gate.gate}</span>
+                <span className="text-xs text-[#7A7060]">{gate.gate}</span>
               </div>
             ))}
           </div>
-          <p className="mt-4 text-xs leading-6 text-[#5A7A96]">
+          <p className="mt-4 text-xs leading-6 text-[#7A7060]">
             مطابق قاعده توقف در نقشه راه انجمن: اگر مسئول، مجوز یا حداقل پشتیبانی فراهم
             نباشد، فعالیت عقب می‌افتد، نه اینکه بد اجرا شود.
           </p>
           <Link
             href="/roadmap/"
-            className="mt-5 inline-flex text-sm font-bold text-[#4FBFAE] hover:underline"
+            className="mt-5 inline-flex text-sm font-bold text-[#123A3F] hover:underline"
           >
             دیدن کل نقشه راه ۹۰ روزه →
           </Link>
@@ -432,9 +502,9 @@ export default function HubPage() {
 
       {/* ---------- join ---------- */}
       <section id="join" className="mx-auto max-w-4xl px-5 py-16">
-        <p className="hub-mono mb-2 text-xs tracking-[0.3em] text-[#4FBFAE]">08 / JOIN</p>
+        <p className="hub-mono mb-2 text-xs tracking-[0.3em] text-[#123A3F]">08 / JOIN</p>
         <h2 className="text-2xl font-black md:text-3xl">یک فرم برای همه برنامه‌ها.</h2>
-        <p className="mt-3 text-sm leading-7 text-[#8FA3B0]">
+        <p className="mt-3 text-sm leading-7 text-[#4A4437]">
           فقط سه چیز می‌خواهیم: اسم، یک راه تماس، و اینکه کدام مسیر کنجکاوت کرده. اگر
           دستگاهت آماده نیست، از همان اول بدانیم تا دستگاه جایگزین برنامه‌ریزی شود.
         </p>

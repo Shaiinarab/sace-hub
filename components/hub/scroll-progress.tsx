@@ -31,7 +31,7 @@ export function ScrollProgress() {
       className="fixed inset-x-0 top-[57px] z-30 h-0.5 bg-transparent no-print"
     >
       <div
-        className="h-full bg-[#4FBFAE] transition-[width] duration-150"
+        className="h-full bg-[#123A3F] transition-[width] duration-150"
         style={{ width: `${progress * 100}%` }}
       />
     </div>

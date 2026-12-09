@@ -202,15 +202,15 @@ export function HubTerminal({
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-[#4FBFAE]/25 bg-[#0B111A] shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)]">
-      <div className="flex items-center gap-2 border-b border-[#4FBFAE]/15 bg-[#0F1620] px-4 py-2.5">
-        <span className="h-2.5 w-2.5 rounded-full bg-[#FF7B72]" aria-hidden />
-        <span className="h-2.5 w-2.5 rounded-full bg-[#E3B341]" aria-hidden />
-        <span className="h-2.5 w-2.5 rounded-full bg-[#4FBFAE]" aria-hidden />
-        <span className="hub-mono ms-2 text-[11px] tracking-widest text-[#5A7A96]">
+    <div className="overflow-hidden rounded-xl border border-[#123A3F]/25 bg-[#F1E9D8] shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)]">
+      <div className="flex items-center gap-2 border-b border-[#123A3F]/15 bg-[#F7F2E6] px-4 py-2.5">
+        <span className="h-2.5 w-2.5 rounded-full bg-[#A8321C]" aria-hidden />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#B8862B]" aria-hidden />
+        <span className="h-2.5 w-2.5 rounded-full bg-[#123A3F]" aria-hidden />
+        <span className="hub-mono ms-2 text-[11px] tracking-widest text-[#7A7060]">
           root@zand-ce: ~/hub
         </span>
-        <span className="hub-mono ms-auto text-[10px] text-[#5A7A96]">LOCAL / READ-ONLY</span>
+        <span className="hub-mono ms-auto text-[10px] text-[#7A7060]">LOCAL / READ-ONLY</span>
       </div>
 
       <div
@@ -225,20 +225,20 @@ export function HubTerminal({
             key={`${i}-${line.text.slice(0, 12)}`}
             className={
               line.kind === "in"
-                ? "text-[#DFE7EE]"
+                ? "text-[#191713]"
                 : line.kind === "ok"
-                  ? "text-[#4FBFAE]"
+                  ? "text-[#123A3F]"
                   : line.kind === "warn"
-                    ? "text-[#E3B341]"
+                    ? "text-[#B8862B]"
                     : line.kind === "dim"
-                      ? "text-[#5A7A96]"
-                      : "text-[#8FA3B0]"
+                      ? "text-[#7A7060]"
+                      : "text-[#4A4437]"
             }
           >
             {line.kind === "in" ? (
               <>
-                <span className="text-[#5A7A96]">zand@ce</span>
-                <span className="text-[#4FBFAE]">:~$ </span>
+                <span className="text-[#7A7060]">zand@ce</span>
+                <span className="text-[#123A3F]">:~$ </span>
                 {line.text}
               </>
             ) : (
@@ -258,8 +258,8 @@ export function HubTerminal({
           <label htmlFor="hub-terminal-input" className="sr-only">
             دستور ترمینال
           </label>
-          <span className="text-[#5A7A96]">zand@ce</span>
-          <span className="text-[#4FBFAE]">:~$</span>
+          <span className="text-[#7A7060]">zand@ce</span>
+          <span className="text-[#123A3F]">:~$</span>
           <input
             id="hub-terminal-input"
             ref={inputRef}
@@ -269,7 +269,7 @@ export function HubTerminal({
             autoComplete="off"
             autoCapitalize="off"
             spellCheck={false}
-            className="min-w-0 flex-1 bg-transparent text-[#DFE7EE] outline-none placeholder:text-[#3d5568]"
+            className="min-w-0 flex-1 bg-transparent text-[#191713] outline-none placeholder:text-[#7a7060]"
             placeholder="help"
             aria-describedby="hub-terminal-hint"
           />
@@ -278,9 +278,9 @@ export function HubTerminal({
 
       <div
         id="hub-terminal-hint"
-        className="flex flex-wrap items-center gap-2 border-t border-[#4FBFAE]/15 px-4 py-3"
+        className="flex flex-wrap items-center gap-2 border-t border-[#123A3F]/15 px-4 py-3"
       >
-        <span className="hub-mono text-[10px] tracking-widest text-[#5A7A96]">QUICK:</span>
+        <span className="hub-mono text-[10px] tracking-widest text-[#7A7060]">QUICK:</span>
         {["help", "ls", "status", "boot", "roadmap"].map((cmd) => (
           <button
             key={cmd}
@@ -289,7 +289,7 @@ export function HubTerminal({
               run(cmd);
               inputRef.current?.focus();
             }}
-            className="hub-mono rounded border border-[#4FBFAE]/25 px-2 py-1 text-[11px] text-[#8FA3B0] transition-colors hover:border-[#4FBFAE] hover:text-[#4FBFAE]"
+            className="hub-mono rounded border border-[#123A3F]/25 px-2 py-1 text-[11px] text-[#4A4437] transition-colors hover:border-[#123A3F] hover:text-[#123A3F]"
           >
             {cmd}
           </button>

@@ -1,8 +1,25 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "@fontsource-variable/vazirmatn";
 import "./globals.css";
 import { SiteHeader } from "@/components/hub/site-header";
 import { SiteFooter } from "@/components/hub/site-footer";
+
+/**
+ * Estedad (OFL-1.1) is the display face only: Persian-first, variable 100-900,
+ * and its tall ascenders stay legible on a projector. Body copy stays Vazirmatn.
+ * Loaded through next/font/local so the exported site keeps working under the
+ * GitHub Pages base path — plain /fonts/... URLs would 404 there.
+ */
+const estedad = localFont({
+  src: [
+    { path: "../assets/fonts/estedad-arabic-wght-normal.woff2", weight: "100 900", style: "normal" },
+    { path: "../assets/fonts/estedad-latin-wght-normal.woff2", weight: "100 900", style: "normal" },
+  ],
+  variable: "--font-estedad",
+  display: "swap",
+  preload: false,
+});
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://shaiinarab.github.io/zand-ce-association").replace(
   /\/?$/,
@@ -10,8 +27,8 @@ const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://shaiinarab.github.
 );
 
 export const viewport: Viewport = {
-  themeColor: "#0F1620",
-  colorScheme: "dark",
+  themeColor: "#F7F2E6",
+  colorScheme: "light",
 };
 
 export const metadata: Metadata = {
@@ -52,8 +69,8 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fa" dir="rtl" suppressHydrationWarning>
-      <body className="min-h-screen bg-[#0F1620] text-[#DFE7EE] antialiased">
+    <html lang="fa" dir="rtl" className={estedad.variable} suppressHydrationWarning>
+      <body className="min-h-screen bg-[#F7F2E6] text-[#191713] antialiased">
         <a href="#main" className="skip-link">
           پرش به محتوای اصلی
         </a>

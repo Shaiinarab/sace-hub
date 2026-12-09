@@ -15,9 +15,15 @@ const ignored = new Set([".git", "node_modules", ".next", "out", ".vercel"]);
 const failures = [];
 const docs = [];
 
+// *.tsbuildinfo is a local build artefact (already gitignored). Counting it made
+// the manifest check fail right after any typecheck run, for a file nobody ships.
+function isIgnored(name) {
+  return ignored.has(name) || name.endsWith(".tsbuildinfo");
+}
+
 function listFiles(directory, prefix = "") {
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
-    if (ignored.has(entry.name)) return [];
+    if (isIgnored(entry.name)) return [];
     const relative = path.posix.join(prefix, entry.name);
     const absolute = path.join(directory, entry.name);
     return entry.isDirectory() ? listFiles(absolute, relative) : [relative];

@@ -20,7 +20,7 @@ export function CopyLink({ className = "" }: { className?: string }) {
       type="button"
       onClick={copy}
       className={
-        "rounded-md border border-[#4FBFAE]/30 px-3 py-1.5 text-xs font-bold text-[#4FBFAE] transition-colors hover:bg-[#4FBFAE]/10 " +
+        "rounded-md border border-[#123A3F]/30 px-3 py-1.5 text-xs font-bold text-[#123A3F] transition-colors hover:bg-[#123A3F]/10 " +
         className
       }
       aria-live="polite"

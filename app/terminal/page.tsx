@@ -19,11 +19,11 @@ export default function TerminalPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-5 py-14">
-      <p className="hub-mono mb-2 text-xs tracking-[0.3em] text-[#4FBFAE]">
+      <p className="hub-mono mb-2 text-xs tracking-[0.3em] text-[#123A3F]">
         ZAND CE / TERMINAL
       </p>
       <h1 className="text-3xl font-black md:text-4xl">پورتال را از ترمینال بگرد.</h1>
-      <p className="mt-3 max-w-2xl text-sm leading-7 text-[#8FA3B0]">
+      <p className="mt-3 max-w-2xl text-sm leading-7 text-[#4A4437]">
         همه‌چیز در مرورگر و بدون شبکه اجرا می‌شود. `ls` فهرست حوزه‌ها را می‌آورد،
         `open` سند را باز می‌کند و `status` شمارنده‌های زنده را نشان می‌دهد.
       </p>
@@ -40,10 +40,10 @@ export default function TerminalPage() {
         ].map((item) => (
           <div
             key={item.cmd}
-            className="rounded-lg border border-[#4FBFAE]/15 bg-[#17212B] p-4"
+            className="rounded-lg border border-[#123A3F]/15 bg-[#FFFDF7] p-4"
           >
-            <p className="hub-mono text-xs text-[#4FBFAE]">{item.cmd}</p>
-            <p className="mt-2 text-xs leading-6 text-[#8FA3B0]">{item.desc}</p>
+            <p className="hub-mono text-xs text-[#123A3F]">{item.cmd}</p>
+            <p className="mt-2 text-xs leading-6 text-[#4A4437]">{item.desc}</p>
           </div>
         ))}
       </div>
