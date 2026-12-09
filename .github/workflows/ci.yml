@@ -40,6 +40,9 @@ jobs:
           test -s dist/programs/rtd-roadmap/index.html
           test -s dist/programs/cyberpsychology/index.html
           test -s dist/programs/ctf/index.html
+          test -s dist/programs/management-specialist/index.html
+          test -s dist/programs/law-specialist/index.html
+          test -s dist/programs/accounting-specialist/index.html
           test -s dist/terminal/index.html
           test -s dist/docs/workshops/software-engineering/index.html
           test -s dist/docs/index.html
