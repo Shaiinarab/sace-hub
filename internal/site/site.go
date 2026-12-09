@@ -70,9 +70,9 @@ func shell(base, title, description, body string) string {
 </head><body>
 <a class="skip" href="#main">رفتن به محتوای اصلی</a>
 <header class="top"><a class="brand" href="%s/"><span class="brand-mark">S</span><span><b>SACE</b><small>COMPUTER ENGINEERING</small></span></a>
-<nav aria-label="ناوبری اصلی"><a href="%s/programs/">مسیرهای یادگیری</a><a href="%s/docs/">کتابخانه اسناد</a><a href="%s/roadmap/">نقشه راه</a><a class="nav-cta" href="https://github.com/Shaiinarab/zand-ce-association">مشارکت در GitHub ↗</a></nav></header>
+<nav aria-label="ناوبری اصلی"><a href="%s/programs/">مسیرهای یادگیری</a><a href="%s/docs/">کتابخانه اسناد</a><a href="%s/roadmap/">نقشه راه</a><a href="https://shaiinarab.github.io/SACE-calendar/">تقویم شمسی</a><a class="nav-cta" href="https://github.com/Shaiinarab/zand-ce-association">مشارکت در GitHub ↗</a></nav></header>
 <main id="main">%s</main>
-<footer class="footer"><div><b>SACE · SCIENTIFIC ASSOCIATION</b><p>درگاه مستقل یادگیری، مسیرهای تخصصی و پروژه‌های انجمن علمی مهندسی کامپیوتر (SACE)</p></div><div class="footer-links"><a href="%s/programs/">مسیرها</a><a href="%s/docs/">اسناد</a><a href="https://github.com/Shaiinarab/zand-ce-association">مخزن پروژه</a></div><p class="fine">وضعیت برنامه‌ها پیشنهادی است و به‌معنی تصویب رسمی، تأیید زمان‌بندی یا وابستگی به ACM/IEEE نیست.</p></footer>
+<footer class="footer"><div><b>SACE · SCIENTIFIC ASSOCIATION</b><p>درگاه مستقل یادگیری، مسیرهای تخصصی و پروژه‌های انجمن علمی مهندسی کامپیوتر (SACE)</p></div><div class="footer-links"><a href="%s/programs/">مسیرها</a><a href="%s/docs/">اسناد</a><a href="https://shaiinarab.github.io/SACE-calendar/">تقویم</a><a href="https://github.com/Shaiinarab/zand-ce-association">مخزن پروژه</a></div><p class="fine">وضعیت برنامه‌ها پیشنهادی است و به‌معنی تصویب رسمی، تأیید زمان‌بندی یا وابستگی به ACM/IEEE نیست.</p></footer>
 </body></html>`, esc(description), esc(title), base, base, base, base, base, base, base, body, base, base)
 }
 func card(p Path, base string) string {
@@ -103,7 +103,7 @@ func Export(root, out, base, siteURL string) error {
 <section class="section resources"><div><p class="eyebrow mono">OPEN KNOWLEDGE / START HERE</p><h2>منابعی برای عمیق‌تر شدن</h2><p class="muted">این‌ها مرجع مطالعه‌اند، نه محتوای کپی‌شده. مجوز و شرایط هر منبع را جداگانه رعایت کنید.</p></div><div class="resource-list"><a href="https://github.com/ossu/computer-science"><b>OSSU Computer Science</b><span>برنامه جامع علوم کامپیوتر ↗</span></a><a href="https://teachyourselfcs.com/"><b>Teach Yourself CS</b><span>راهنمای خودآموزی مبانی ↗</span></a><a href="https://missing.csail.mit.edu/"><b>MIT Missing Semester</b><span>ابزارهای ضروری کار با رایانه ↗</span></a><a href="https://github.com/sindresorhus/awesome"><b>Awesome Lists</b><span>فهرست منابع منتخب متن‌باز ↗</span></a><a href="https://www.open.edu/openlearn/"><b>OpenLearn</b><span>دوره‌های رایگان Open University ↗</span></a></div></section>`, href(base,"/programs"), href(base,"/docs"), href(base,"/programs"), href(base,"/api/search"), href(base,"/api/search"), cards.String())
 	if err := write(out, "index.html", shell(base, "درگاه یادگیری", "درگاه مستقل یادگیری و پروژه‌های انجمن علمی مهندسی کامپیوتر (SACE)", home)); err != nil { return err }
 
-	programBody := fmt.Sprintf(`<section class="page-hero"><p class="eyebrow mono">ZAND CE / LEARNING PATHS</p><h1>مسیرت را پیدا کن.<br><em>بعد چیزی بساز.</em></h1><p class="hero-lead">شانزده مسیر مستقل و متصل از مبانی برنامه‌نویسی تا هوش مصنوعی، امنیت، شبکه، مالی کمی و فین‌تک. وضعیت «طرح آموزشی» به معنی تصویب یا زمان‌بندی قطعی نیست.</p></section><section class="section"><div class="section-head"><div><p class="eyebrow mono">CATALOG / 001—016</p><h2>کاتالوگ مسیرها</h2></div><a class="text-link" href="%s/docs/">کتابخانه اسناد ←</a></div><div class="path-grid">%s</div></section>`, href(base,"/docs"), cards.String())
+	programBody := fmt.Sprintf(`<section class="page-hero"><p class="eyebrow mono">SACE / LEARNING PATHS</p><h1>مسیرت را پیدا کن.<br><em>بعد چیزی بساز.</em></h1><p class="hero-lead">شانزده مسیر مستقل و متصل از مبانی برنامه‌نویسی تا هوش مصنوعی، امنیت، شبکه، مالی کمی و فین‌تک. وضعیت «طرح آموزشی» به معنی تصویب یا زمان‌بندی قطعی نیست.</p></section><section class="section"><div class="section-head"><div><p class="eyebrow mono">CATALOG / 001—016</p><h2>کاتالوگ مسیرها</h2></div><a class="text-link" href="%s/docs/">کتابخانه اسناد ←</a></div><div class="path-grid">%s</div></section>`, href(base,"/docs"), cards.String())
 	if err := write(out, "programs/index.html", shell(base, "مسیرهای یادگیری", "کاتالوگ مسیرهای یادگیری SACE", programBody)); err != nil { return err }
 
 	// Keep stable URLs from the previous Next.js portal working after the migration.
@@ -144,7 +144,7 @@ func Export(root, out, base, siteURL string) error {
 		}
 	}
 	docsBody := fmt.Sprintf(`<section class="page-hero"><p class="eyebrow mono">KNOWLEDGE BASE / DOCUMENTS</p><h1>کتابخانه <em>اسناد</em></h1><p class="hero-lead">منشور، نقشه راه، طرح کارگاه‌ها، عملیات، پژوهش و مستندات اجرایی. هر سند از فایل اصلی مخزن تولید می‌شود.</p></section><section class="section">%s</section>`, docsCards)
-	if err := write(out,"docs/index.html",shell(base,"کتابخانه اسناد","کتابخانه اسناد انجمن مهندسی کامپیوتر زند",docsBody)); err != nil { return err }
+	if err := write(out,"docs/index.html",shell(base,"کتابخانه اسناد","کتابخانه اسناد SACE",docsBody)); err != nil { return err }
 
 	roadmapPath := filepath.Join(root,"00-governance","90-day-roadmap.md")
 	roadmap, err := os.ReadFile(roadmapPath); if err != nil { return err }
