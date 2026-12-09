@@ -28,7 +28,7 @@
 
 - Workshop Zero
 - Bootcraft
-- Zand Researcher
+- Researcher
 - CE English
 - Web3 & DeFi
 - Quantitative Finance
