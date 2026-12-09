@@ -1,5 +1,7 @@
 # SACE — Scientific Association of Computer Engineering
 
+![نشان رسمی SACE](public/sace-emblem.webp)
+
 **درگاه مستقل مسیرهای یادگیری و پروژه‌های انجمن علمی مهندسی کامپیوتر**
 
 [وب‌سایت](https://shaiinarab.github.io/zand-sace/) · [کاتالوگ مسیرها](https://shaiinarab.github.io/zand-sace/programs/) · [کتابخانه اسناد](https://shaiinarab.github.io/zand-sace/docs/) · [نقشه راه](https://shaiinarab.github.io/zand-sace/roadmap/) · [تقویم شمسی](https://shaiinarab.github.io/SACE-calendar/)
