@@ -54,6 +54,9 @@ jobs:
             dist/programs/rtd-roadmap/index.html \
             dist/programs/cyberpsychology/index.html \
             dist/programs/ctf/index.html \
+            dist/programs/management-specialist/index.html \
+            dist/programs/law-specialist/index.html \
+            dist/programs/accounting-specialist/index.html \
             dist/terminal/index.html \
             dist/docs/workshops/software-engineering/index.html \
             dist/docs/index.html \
