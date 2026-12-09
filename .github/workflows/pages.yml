@@ -1,4 +1,4 @@
-name: Deploy Zand CE Hub to GitHub Pages
+name: Build and deploy SACE Learning Hub
 
 on:
   push:
@@ -10,8 +10,6 @@ permissions:
   pages: write
   id-token: write
 
-# Do not cancel an in-progress Pages deployment: cancellation can leave
-# GitHub Pages stuck with a stale deployment and block subsequent releases.
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -21,51 +19,62 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/checkout@v5
+      - name: Setup Go
+        uses: actions/setup-go@v6
         with:
-          node-version: 22
-          cache: npm
-
+          go-version: "1.27.4"
+          cache: true
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
       - name: Configure Pages
         id: pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
-
-      - name: Install
-        run: npm ci
-
-      - name: Validate content and repository manifest
+      - name: Install Go dependencies
+        run: go mod download
+      - name: Validate content
         run: npm run check
-
-      - name: TypeScript validation
+      - name: TypeScript 7 validation
         run: npm run typecheck
-
-      - name: Build static export
-        run: npm run build
-        env:
-          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
-          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-
-      - name: Verify static export
+      - name: Build TypeScript and static site
         run: |
-          test -s out/index.html
-          test -s out/.nojekyll || touch out/.nojekyll
-          test -d out/docs
-          test -d out/roadmap
-          test -d out/terminal
-          test -s out/programs/crypto-hype/index.html
-          test -s out/sitemap.xml
-          test -s out/robots.txt
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+          npm run build:assets
+          go run ./cmd/export -out dist -base-path "${{ steps.pages.outputs.base_path }}" -site-url "${{ steps.pages.outputs.base_url }}"
+      - name: Verify generated site
+        run: |
+          set -eu
+          for path in \
+            dist/index.html \
+            dist/programs/index.html \
+            dist/programs/web3-roadmap/index.html \
+            dist/programs/quant-roadmap/index.html \
+            dist/programs/fintech-roadmap/index.html \
+            dist/programs/rtd-roadmap/index.html \
+            dist/programs/cyberpsychology/index.html \
+            dist/programs/ctf/index.html \
+            dist/terminal/index.html \
+            dist/docs/workshops/software-engineering/index.html \
+            dist/docs/index.html \
+            dist/roadmap/index.html \
+            dist/sitemap.xml \
+            dist/robots.txt \
+            dist/assets/app.js \
+            dist/assets/sace-emblem.webp \
+            dist/docs/06-research/technofan/index.html
+          do
+            if [ ! -s "$path" ]; then
+              echo "::error::Missing or empty required generated file: $path"
+              exit 1
+            fi
+          done
+          # .nojekyll is deliberately empty; verify existence, not file size.
+          test -f dist/.nojekyll
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
         with:
-          path: out
-
+          path: dist
   deploy:
     needs: build
     runs-on: ubuntu-latest

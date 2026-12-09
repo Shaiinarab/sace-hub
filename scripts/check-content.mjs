@@ -1,6 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 
+// Merged checker (2026-12-09): the local version-2 checks (manifest/routes/Pages
+// workflow) plus the upstream Go + learning-path architecture checks. The merge
+// kept both the local Next.js v2 tree and the upstream Go implementation, so both
+// sets of invariants have to hold until the stack decision is made.
+
 const root = process.cwd();
 const groups = [
   "00-governance",
@@ -30,6 +35,7 @@ function listFiles(directory, prefix = "") {
   });
 }
 
+// 1. Content inventory — shared by both stacks.
 for (const group of groups) {
   const dir = path.join(root, group);
   if (!fs.existsSync(dir)) {
@@ -47,15 +53,38 @@ for (const group of groups) {
   }
 }
 
+// 2. Upstream: every declared learning-path syllabus exists.
+const expectedPaths = [
+  "path-software-engineering.md",
+  "path-game-development.md",
+  "path-iot-embedded.md",
+  "path-robotics.md",
+  "path-cybersecurity.md",
+  "path-ctf.md",
+  "path-networking.md",
+];
+for (const file of expectedPaths) {
+  if (!fs.existsSync(path.join(root, "02-workshops", file))) {
+    failures.push(`missing learning path: ${file}`);
+  }
+}
+
+// 3. Roadmap gates (local invariant).
 const roadmap = fs.readFileSync(path.join(root, "00-governance/90-day-roadmap.md"), "utf8");
+// Upstream rewrote the 90-day roadmap as a stage document: the gates are now
+// "دروازه عبور" lines, not table rows. Count either shape so the check survives
+// both the local v2 and the upstream form.
 const gates = roadmap
   .split(/\r?\n/)
-  .filter((line) => line.trim().startsWith("|"))
-  .filter((line) => !/^\|\s*:?-{2,}/.test(line.trim()))
-  .filter((line) => !line.includes("|بازه|"))
+  .filter((line) => line.includes("دروازه عبور") || (
+    line.trim().startsWith("|") &&
+    !/^\|\s*:?-{2,}/.test(line.trim()) &&
+    !line.includes("|بازه|")
+  ))
   .length;
 if (gates < 5) failures.push(`expected at least 5 roadmap gates, found ${gates}`);
 
+// 4. Manifest matches the real (merged) tree.
 const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "utf8"));
 const actualFiles = listFiles(root).filter((file) => file !== "manifest.json").sort();
 const listedFiles = [...manifest.files].sort();
@@ -71,10 +100,10 @@ if (listedFiles.length !== actualFiles.length || missingFromManifest.length || m
 }
 if (new Set(listedFiles).size !== listedFiles.length) failures.push("manifest contains duplicate file paths");
 
+// 5. Local version-2 routes (app/robots.ts was deleted upstream, so not required here).
 const requiredFiles = [
   "app/programs/crypto-hype/page.tsx",
   "app/sitemap.ts",
-  "app/robots.ts",
   "02-workshops/workshop-03-last-drops.md",
   ".github/workflows/pages.yml",
   "public/Zand-CE-Creative-Playbook.pdf",
@@ -88,6 +117,15 @@ const programPage = fs.existsSync(path.join(root, "app/programs/crypto-hype/page
   ? fs.readFileSync(path.join(root, "app/programs/crypto-hype/page.tsx"), "utf8")
   : "";
 if (!programPage.includes("crypto-hype-last-drops")) failures.push("crypto program page does not link to the live workshop");
+
+// 6. Upstream build architecture: Go exporter + search endpoint + htmx/TS assets.
+const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
+if (!pkg.scripts.build.includes("go run ./cmd/export")) failures.push("Build script must use the Go static exporter");
+for (const file of ["go.mod", "api/search.go", "web/static/ts/app.ts", "web/static/site.css"]) {
+  if (!fs.existsSync(path.join(root, file))) failures.push(`missing upstream build file: ${file}`);
+}
+
+// 7. Pages workflow permissions (local invariant).
 const workflow = fs.readFileSync(path.join(root, ".github/workflows/pages.yml"), "utf8");
 for (const permission of ["pages: write", "id-token: write"]) {
   if (!workflow.includes(permission)) failures.push(`Pages workflow missing permission: ${permission}`);
@@ -97,9 +135,11 @@ const playbook = path.join(root, "public/Zand-CE-Creative-Playbook.pdf");
 const playbookBytes = fs.existsSync(playbook) ? fs.statSync(playbook).size : 0;
 
 console.log(`documents: ${docs.length}`);
+console.log(`learning paths checked: ${expectedPaths.length}`);
 console.log(`roadmap gates: ${gates}`);
 console.log(`manifest files: ${manifest.file_count_excluding_manifest}`);
 console.log(`playbook: ${playbookBytes} bytes`);
+console.log("stacks: Next.js v2 (local) + Go exporter (upstream)");
 
 if (failures.length > 0) {
   console.error("\nFAIL");
@@ -107,4 +147,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log("\nPASS: content, routes, workflow and manifest are consistent");
+console.log("\nPASS: content, manifest, routes, workflow and both build stacks are consistent");
