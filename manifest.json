@@ -6,21 +6,21 @@
   "site": {
     "name": "Zand CE Hub",
     "entrypoints": [
-      "app/page.tsx",
-      "app/programs/crypto-hype/page.tsx",
-      "app/docs/page.tsx",
-      "app/roadmap/page.tsx",
-      "app/terminal/page.tsx",
-      "app/sitemap.ts",
-      "app/robots.ts"
+      "cmd/export/main.go",
+      "cmd/serve/main.go",
+      "internal/site/site.go",
+      "api/search.go",
+      "web/static/ts/app.ts",
+      "web/static/site.css"
     ],
     "build": "npm run build",
-    "export_dir": "out",
+    "export_dir": "dist",
     "deploy_targets": [
       "github-pages"
-    ]
+    ],
+    "stack": "go"
   },
-  "file_count_excluding_manifest": 99,
+  "file_count_excluding_manifest": 102,
   "files": [
     ".github/ISSUE_TEMPLATE/activity-proposal.md",
     ".github/ISSUE_TEMPLATE/retrospective.md",
@@ -73,6 +73,7 @@
     "LICENSE-NOTICE.md",
     "README.md",
     "api/search.go",
+    "api/search_test.go",
     "app/admin/layout.tsx",
     "app/admin/page.tsx",
     "app/docs/[...slug]/page.tsx",
@@ -89,6 +90,7 @@
     "assets/fonts/estedad-arabic-wght-normal.woff2",
     "assets/fonts/estedad-latin-wght-normal.woff2",
     "cmd/export/main.go",
+    "cmd/serve/main.go",
     "components/hub/copy-link.tsx",
     "components/hub/doc-filter.tsx",
     "components/hub/join-form.tsx",
@@ -102,6 +104,7 @@
     "docs/hub-build-spec.md",
     "go.mod",
     "go.sum",
+    "internal/site/export_test.go",
     "internal/site/site.go",
     "internal/site/site_test.go",
     "lib/programme.ts",
@@ -168,5 +171,5 @@
       "status": "proposed-integration-current-editorial-status-unverified"
     }
   ],
-  "local_v2_note": "Local version-2 Next.js tree (app/, components/hub/, supabase/, workshops 09-13) kept alongside the upstream Go implementation during the 2026-12-09 merge; stack decision deferred."
+  "local_v2_note": "Stack decided 2026-12-09: Go owns the site (cmd/export + internal/site) and the htmx search endpoint (api/search.go). The Next.js v2 tree under app/ is no longer built by any command and is a candidate for archiving to _archive/."
 }

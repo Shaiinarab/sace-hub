@@ -47,24 +47,46 @@ TechnoFan به‌عنوان ظرفیت نشریه/انتشار علمی دانش
 - **GitHub Pages:** میزبانی رایگان خروجی استاتیک در `dist/`.
 - **Vercel:** انتشار خروجی استاتیک به‌همراه Go Function برای جست‌وجوی سروری.
 
-محتوای اصلی فقط یک‌بار در فایل‌های Markdown نگه‌داری می‌شود. `cmd/export` همان محتوا را برای GitHub Pages و Vercel به HTML تبدیل می‌کند. در GitHub Pages، جست‌وجو با TypeScript در مرورگر انجام می‌شود؛ در Vercel، htmx می‌تواند از API جست‌وجوی Go استفاده کند.
+محتوای اصلی فقط یک‌بار در فایل‌های Markdown نگه‌داری می‌شود. `cmd/export` همان محتوا را برای GitHub Pages و Vercel به HTML تبدیل می‌کند. کادر جست‌وجو در `/` و `/programs/` یک ورودی دارد و دو حالت را پوشش می‌دهد: htmx همان کادر را به `<base>/api/search` وصل می‌کند؛ اگر میزبان آن مسیر را نداشته باشد (GitHub Pages یا `python3 -m http.server`)، نخستین درخواست ناموفق باعث می‌شود TypeScript به فیلتر کارت‌ها در همان صفحه برگردد. پس جست‌وجو در هر دو حالت کار می‌کند و htmx فقط وقتی معنای کامل دارد که `cmd/serve` یا یک Function در دسترس باشد.
+
+### تصمیم پشته (۲۰۲۶-۱۲-۰۹)
+
+**Go تنها پشتهٔ سایت است.** این یک سازش نیست؛ تنها گزینه‌ای است که کل نیاز را با یک زبان
+پوشش می‌دهد:
+
+| نیاز | پاسخ در Go |
+|---|---|
+| میزبانی رایگان `github.io` | `cmd/export` یک سایت کاملاً استاتیک می‌سازد (۶۹ صفحه، آگاه به `base-path`) |
+| htmx 4 | `api/search.go` همان قطعهٔ HTML را برمی‌گرداند که htmx جای‌گذاری می‌کند |
+| backend | `cmd/serve` سایت و `/api/search` را با یک باینری اجرا می‌کند |
+| مرورگر | htmx 4 + حدود ۶۰ خط TypeScript (جست‌وجوی زنده با fallback استاتیک)؛ بدون فریم‌ورک |
+
+درخت Next.js نسخهٔ ۲ زیر `app/` دیگر توسط هیچ دستوری ساخته نمی‌شود و صرفاً وزن مرده است.
+پاک‌سازی آن یک قدم جداگانه و برگشت‌پذیر است (انتقال به `_archive/`)، نه حذف خاموش.
 
 ## شروع محلی
 
 نیازمندی‌ها: نسخه Go و Node.js مطابق workflow و فایل‌های پیکربندی پروژه.
 
 ```bash
-go mod download
-npm run check
-npm run typecheck
-npm run build
+go mod download          # یا: go mod vendor  (این ماشین GOFLAGS=-mod=vendor دارد)
+npm run check            # محتوا + manifest + قرارداد Go
+npm run typecheck        # TypeScript
+npm run test:go          # go vet + go test (مسیرها، base-path، نبودِ %!(EXTRA
+npm run build            # check + typecheck + assets + خروجی استاتیک در dist/
 ```
 
-پیش‌نمایش خروجی استاتیک:
+پیش‌نمایش کامل (سایت + endpoint جست‌وجوی htmx، بدون Node در زمان اجرا):
+
+```bash
+go run ./cmd/serve -dist dist          # http://127.0.0.1:8080
+```
+
+خروجی استاتیک تنها (همان چیزی که GitHub Pages سرو می‌کند):
 
 ```bash
 go run ./cmd/export -out dist
-python3 -m http.server 8080 --directory dist
+python3 -m http.server 8080 --directory dist   # بدون /api/search
 ```
 
 ## مسیرهای یادگیری

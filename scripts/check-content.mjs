@@ -1,10 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 
-// Merged checker (2026-12-09): the local version-2 checks (manifest/routes/Pages
-// workflow) plus the upstream Go + learning-path architecture checks. The merge
-// kept both the local Next.js v2 tree and the upstream Go implementation, so both
-// sets of invariants have to hold until the stack decision is made.
+// Checker (2026-12-09): content inventory, manifest integrity, Pages workflow and
+// the Go build architecture. The stack decision is settled — Go owns the site —
+// so the Next.js route assertions that used to live here are gone; keeping them
+// would have pinned a tree nothing builds.
 
 const root = process.cwd();
 const groups = [
@@ -16,7 +16,11 @@ const groups = [
   "05-operations",
   "06-research",
 ];
-const ignored = new Set([".git", "node_modules", ".next", "out", ".vercel"]);
+// `vendor/` and `dist/` are build inputs/outputs, not authored content: counting
+// them made the manifest check fail the moment anyone ran `go mod vendor` or an
+// export, which trains people to stop running the check.
+const ignored = new Set([".git", "node_modules", ".next", "out", ".vercel", "vendor", "dist"]);
+const ignoredPaths = ["web/static/js/"]; // compiled from web/static/ts by npm run build:assets
 const failures = [];
 const docs = [];
 
@@ -30,6 +34,7 @@ function listFiles(directory, prefix = "") {
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     if (isIgnored(entry.name)) return [];
     const relative = path.posix.join(prefix, entry.name);
+    if (ignoredPaths.some((p) => relative.startsWith(p))) return [];
     const absolute = path.join(directory, entry.name);
     return entry.isDirectory() ? listFiles(absolute, relative) : [relative];
   });
@@ -100,10 +105,8 @@ if (listedFiles.length !== actualFiles.length || missingFromManifest.length || m
 }
 if (new Set(listedFiles).size !== listedFiles.length) failures.push("manifest contains duplicate file paths");
 
-// 5. Local version-2 routes (app/robots.ts was deleted upstream, so not required here).
+// 5. Authored inputs that must never disappear with a refactor.
 const requiredFiles = [
-  "app/programs/crypto-hype/page.tsx",
-  "app/sitemap.ts",
   "02-workshops/workshop-03-last-drops.md",
   ".github/workflows/pages.yml",
   "public/Zand-CE-Creative-Playbook.pdf",
@@ -111,18 +114,29 @@ const requiredFiles = [
 for (const file of requiredFiles) {
   if (!fs.existsSync(path.join(root, file))) failures.push(`missing required file: ${file}`);
 }
-const homepage = fs.readFileSync(path.join(root, "app/page.tsx"), "utf8");
-if (!homepage.includes("/programs/crypto-hype/")) failures.push("homepage does not link to the crypto workshop");
-const programPage = fs.existsSync(path.join(root, "app/programs/crypto-hype/page.tsx"))
-  ? fs.readFileSync(path.join(root, "app/programs/crypto-hype/page.tsx"), "utf8")
-  : "";
-if (!programPage.includes("crypto-hype-last-drops")) failures.push("crypto program page does not link to the live workshop");
 
-// 6. Upstream build architecture: Go exporter + search endpoint + htmx/TS assets.
+// 6. Build architecture: Go owns the site (decided 2026-12-09), so the Go files
+// are the contract. Route coverage is asserted by internal/site/export_test.go,
+// which walks the same Paths table the exporter does — not by a list here that
+// nobody remembers to update (it had drifted to four impossible paths).
 const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
 if (!pkg.scripts.build.includes("go run ./cmd/export")) failures.push("Build script must use the Go static exporter");
-for (const file of ["go.mod", "api/search.go", "web/static/ts/app.ts", "web/static/site.css"]) {
-  if (!fs.existsSync(path.join(root, file))) failures.push(`missing upstream build file: ${file}`);
+for (const file of [
+  "go.mod",
+  "go.sum",
+  "cmd/export/main.go",
+  "internal/site/site.go",
+  "internal/site/export_test.go",
+  "api/search.go",
+  "web/static/ts/app.ts",
+  "web/static/site.css",
+]) {
+  if (!fs.existsSync(path.join(root, file))) failures.push(`missing Go build file: ${file}`);
+}
+// The Next.js tree is no longer built by anything. If it is still present, say so
+// loudly rather than letting it drift into looking load-bearing.
+if (fs.existsSync(path.join(root, "app"))) {
+  console.log("note: app/ (Next.js v2) still present but not built — candidate for archiving");
 }
 
 // 7. Pages workflow permissions (local invariant).
@@ -139,7 +153,7 @@ console.log(`learning paths checked: ${expectedPaths.length}`);
 console.log(`roadmap gates: ${gates}`);
 console.log(`manifest files: ${manifest.file_count_excluding_manifest}`);
 console.log(`playbook: ${playbookBytes} bytes`);
-console.log("stacks: Next.js v2 (local) + Go exporter (upstream)");
+console.log("stack: Go (exporter + search handler), htmx 4 + TypeScript 7 client");
 
 if (failures.length > 0) {
   console.error("\nFAIL");
@@ -147,4 +161,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log("\nPASS: content, manifest, routes, workflow and both build stacks are consistent");
+console.log("\nPASS: content, manifest, workflow and the Go build stack are consistent");

@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version: "1.27.4"
+          go-version: "1.27"
           cache: true
       - uses: actions/setup-node@v4
         with:
@@ -32,19 +32,15 @@ jobs:
         run: go vet ./...
       - name: Build browser assets and static website
         run: npm run build:assets && go run ./cmd/export -out dist
+      # Route coverage lives in internal/site/export_test.go, which walks the same
+      # Paths table the exporter does. This step only proves the real content folders
+      # (as opposed to the test fixtures) actually exported.
       - name: Smoke test generated routes
         run: |
           test -s dist/index.html
           test -s dist/programs/index.html
-          test -s dist/programs/crypto-hype/index.html
           test -s dist/programs/rtd-roadmap/index.html
-          test -s dist/programs/cyberpsychology/index.html
-          test -s dist/programs/ctf/index.html
-          test -s dist/programs/management-specialist/index.html
-          test -s dist/programs/law-specialist/index.html
-          test -s dist/programs/accounting-specialist/index.html
           test -s dist/terminal/index.html
-          test -s dist/docs/workshops/software-engineering/index.html
           test -s dist/docs/index.html
           test -s dist/roadmap/index.html
           test -s dist/docs/02-workshops/path-software-engineering/index.html
