@@ -12,7 +12,7 @@
       "vercel"
     ]
   },
-  "learning_paths": 19,
+  "learning_paths": 16,
   "independent_projects": [
     "https://github.com/Shaiinarab/workshop-zero",
     "https://github.com/Shaiinarab/bootcraft-workshops",
@@ -23,7 +23,8 @@
     "https://github.com/Shaiinarab/ce-english",
     "https://github.com/Shaiinarab/rtd-roadmap",
     "https://github.com/Shaiinarab/ctf-roadmap",
-    "https://github.com/Shaiinarab/cyberpsycology-roadmap"
+    "https://github.com/Shaiinarab/cyberpsycology-roadmap",
+    "https://github.com/Shaiinarab/zand-sace/tree/main/06-research/technofan.md"
   ],
   "approval_notice": "SACE in this repository means Scientific Association of Computer Engineering. This project is independent and does not represent Zand or another educational institution. Inter-association collaborations are proposals until formally agreed.",
   "project_descriptions": {
@@ -35,27 +36,9 @@
     "rtd-roadmap": "مسیر مستقل پژوهش و توسعه فناوری؛ از کشف مسئله و روش تا نمونه‌سازی، اعتبارسنجی و انتقال مسئولانه.",
     "ctf-roadmap": "مسیر مستقل CTF با رویکرد ایمنی، آزمایشگاه ایزوله و هدف دارای مجوز.",
     "cyberpsycology-roadmap": "مسیر مستقل روان‌شناسی سایبری با تمرکز بر UX، فناوری آموزشی و محصول میان‌رشته‌ای.",
-    "management-specialist": "مسیر پیشنهادی مدیریت محصول، بازار، مدل کسب‌وکار، عملیات و حکمرانی در تیم‌های فناور.",
-    "law-specialist": "مسیر پیشنهادی حقوق فناوری، قرارداد دیجیتال، داده، حریم خصوصی، حقوق مصرف‌کننده و مالکیت فکری.",
-    "accounting-specialist": "مسیر پیشنهادی حسابداری مالی و مدیریت، دفترکل، تسویه، تطبیق، کنترل داخلی و گزارش‌گری."
+    "technofan": "نشریه علمی دانشجویی؛ پرونده‌های فناوری، یادداشت فنی، مرور پژوهش و انتشار مسئولانه."
   },
   "brand": "SACE — Scientific Association of Computer Engineering",
   "affiliation": "independent-student-learning-initiative",
-  "specialist_collaboration_tracks": [
-    {
-      "slug": "management-specialist",
-      "document": "06-research/interdisciplinary-management.md",
-      "status": "proposed-not-formally-partnered"
-    },
-    {
-      "slug": "law-specialist",
-      "document": "06-research/interdisciplinary-law.md",
-      "status": "proposed-not-formally-partnered"
-    },
-    {
-      "slug": "accounting-specialist",
-      "document": "06-research/interdisciplinary-accounting.md",
-      "status": "proposed-not-formally-partnered"
-    }
-  ]
+  "collaboration_policy": "Management, Law and Accounting are potential contributors within individual FinTech, Quant and Web3 projects, not standalone SACE learning paths. Scope each collaboration with the relevant association if they opt in."
 }
