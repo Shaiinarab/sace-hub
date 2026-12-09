@@ -2,7 +2,7 @@
 
 **درگاه مستقل مسیرهای یادگیری و پروژه‌های انجمن علمی مهندسی کامپیوتر**
 
-[وب‌سایت](https://shaiinarab.github.io/zand-ce-association/) · [کاتالوگ مسیرها](https://shaiinarab.github.io/zand-ce-association/programs/) · [کتابخانه اسناد](https://shaiinarab.github.io/zand-ce-association/docs/) · [نقشه راه](https://shaiinarab.github.io/zand-ce-association/roadmap/)
+[وب‌سایت](https://shaiinarab.github.io/zand-ce-association/) · [کاتالوگ مسیرها](https://shaiinarab.github.io/zand-ce-association/programs/) · [کتابخانه اسناد](https://shaiinarab.github.io/zand-ce-association/docs/) · [نقشه راه](https://shaiinarab.github.io/zand-ce-association/roadmap/) · [تقویم شمسی](https://shaiinarab.github.io/SACE-calendar/)
 
 > این پروژه یک درگاه مستقل دانشجویی است و نماینده هیچ مؤسسه آموزشی یا انجمن رسمی دیگری نیست. مسیرها و همکاری‌ها پیشنهادی‌اند؛ هرگونه همکاری بین‌انجمنی یا استفاده از فضای دانشگاهی نیازمند توافق جداگانه است. انتشار سایت به‌معنی وابستگی به ACM/IEEE یا تصویب نهادی نیست.
 
@@ -16,7 +16,7 @@
 
 ## هویت و همکاری
 
-SACE در این مخزن به معنی Scientific Association of Computer Engineering است. پروژه، درگاه مستقل یادگیری و همکاری دانشجویی است و نباید به‌عنوان نماینده مؤسسه آموزش عالی زند یا هر نهاد دیگری معرفی شود. همکاری با انجمن‌های روان‌شناسی، علوم تربیتی، مدیریت، حقوق و حسابداری در سطح پیشنهاد و طراحی مسیر است؛ اعلام همکاری رسمی فقط پس از توافق نمایندگان مجاز است.
+SACE در این مخزن به معنی Scientific Association of Computer Engineering است. این یک درگاه مستقل یادگیری و همکاری دانشجویی است و نماینده هیچ مؤسسه آموزشی یا انجمن دیگری نیست. همکاری با انجمن‌های روان‌شناسی، علوم تربیتی، مدیریت، حقوق و حسابداری در سطح پیشنهاد و طراحی مسیر است؛ اعلام همکاری رسمی فقط پس از توافق نمایندگان مجاز است.
 
 ## مسیرهای همکاری میان‌رشته‌ای
 
