@@ -1,4 +1,4 @@
-name: Build and deploy Zand CE Hub
+name: Build and deploy SACE Learning Hub
 
 on:
   push:
