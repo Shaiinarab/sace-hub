@@ -16,7 +16,7 @@
 | ۸ | امنیت سایبری | دفاع، hardening، امنیت وب/شبکه و پاسخ رخداد | [طرح مسیر](path-cybersecurity.md) | طرح آموزشی |
 | ۹ | فتح پرچم (CTF) | Web، Crypto، Forensics، Reverse، Pwn و OSINT در محیط مجاز | [CTF Roadmap](https://github.com/Shaiinarab/ctf-roadmap) · [وب‌سایت](https://shaiinarab.github.io/ctf-roadmap/) | پروژه مستقل |
 | ۱۰ | شبکه و زیرساخت | TCP/IP، subnetting، routing، DNS و مجازی‌سازی | [طرح مسیر](path-networking.md) | طرح آموزشی |
-| ۱۱ | پژوهش آکادمیک | سواد پژوهش، مرور ادبیات و مقاله‌نویسی | [Zand Researcher](https://github.com/Shaiinarab/zand-researcher) | پروژه مستقل |
+| ۱۱ | پژوهش آکادمیک | سواد پژوهش، مرور ادبیات و مقاله‌نویسی | [Researcher](https://github.com/Shaiinarab/zand-researcher) | پروژه مستقل |
 | ۱۲ | انگلیسی تخصصی مهندسی کامپیوتر | مستندات، debugging، GitHub، ارتباط حرفه‌ای و مصاحبه | [CE English](https://github.com/Shaiinarab/ce-english) · [وب‌سایت](https://shaiinarab.github.io/ce-english/) | پروژه مستقل |
 | ۱۳ | روان‌شناسی سایبری و UX | رفتار دیجیتال، پژوهش UX، فناوری آموزشی و محصول مسئولانه | [Cyberpsychology Roadmap](https://github.com/Shaiinarab/cyberpsycology-roadmap) · [وب‌سایت](https://shaiinarab.github.io/cyberpsycology-roadmap/) | پروژه مستقل |
 
