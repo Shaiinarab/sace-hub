@@ -61,7 +61,7 @@ func shell(base, title, description, body string) string {
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a1018"><meta name="description" content="%s">
-<title>%s · SACE</title><link rel="icon" type="image/svg+xml" href="%s/favicon.svg">
+<title>%s · SACE</title><link rel="icon" type="image/webp" href="https://shaiinarab.github.io/zand-sace/assets/sace-emblem.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="%s/assets/site.css">
