@@ -1,5 +1,5 @@
 {
-  "version": "0.9",
+  "version": "1.0",
   "updated": "2026-12-09",
   "status": "draft-independent-not-institutionally-approved",
   "architecture": {
@@ -23,8 +23,7 @@
     "https://github.com/Shaiinarab/ce-english",
     "https://github.com/Shaiinarab/rtd-roadmap",
     "https://github.com/Shaiinarab/ctf-roadmap",
-    "https://github.com/Shaiinarab/cyberpsycology-roadmap",
-    "https://github.com/Shaiinarab/zand-sace/tree/main/06-research/technofan.md"
+    "https://github.com/Shaiinarab/cyberpsycology-roadmap"
   ],
   "approval_notice": "SACE in this repository means Scientific Association of Computer Engineering. This project is independent and does not represent Zand or another educational institution. Inter-association collaborations are proposals until formally agreed.",
   "project_descriptions": {
@@ -40,5 +39,13 @@
   },
   "brand": "SACE — Scientific Association of Computer Engineering",
   "affiliation": "independent-student-learning-initiative",
-  "collaboration_policy": "Management, Law and Accounting are potential contributors within individual FinTech, Quant and Web3 projects, not standalone SACE learning paths. Scope each collaboration with the relevant association if they opt in."
+  "collaboration_policy": "Management, Law and Accounting are potential contributors within individual FinTech, Quant and Web3 projects, not standalone SACE learning paths. Scope each collaboration with the relevant association if they opt in.",
+  "publications": [
+    {
+      "name": "TechnoFan",
+      "document": "06-research/technofan.md",
+      "type": "student-scientific-publication",
+      "status": "proposed-integration-current-editorial-status-unverified"
+    }
+  ]
 }
