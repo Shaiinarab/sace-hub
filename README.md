@@ -1,10 +1,10 @@
-# Zand CE Hub
+# SACE — Scientific Association of Computer Engineering
 
-**درگاه یادگیری انجمن مهندسی کامپیوتر مؤسسه آموزش عالی زند شیراز**
+**درگاه مستقل مسیرهای یادگیری و پروژه‌های انجمن علمی مهندسی کامپیوتر**
 
 [وب‌سایت](https://shaiinarab.github.io/zand-ce-association/) · [کاتالوگ مسیرها](https://shaiinarab.github.io/zand-ce-association/programs/) · [کتابخانه اسناد](https://shaiinarab.github.io/zand-ce-association/docs/) · [نقشه راه](https://shaiinarab.github.io/zand-ce-association/roadmap/)
 
-> وضعیت برنامه‌ها و اسناد پیشنهادی است. انتشار این وب‌سایت به‌معنی تصویب رسمی انجمن، تأیید زمان‌بندی، یا وابستگی به ACM/IEEE نیست. نام رسمی، مجوزها، استاد مشاور و مسئول هر فعالیت باید توسط مراجع مربوط تأیید شوند.
+> این پروژه یک درگاه مستقل دانشجویی است و نماینده هیچ مؤسسه آموزشی یا انجمن رسمی دیگری نیست. مسیرها و همکاری‌ها پیشنهادی‌اند؛ هرگونه همکاری بین‌انجمنی یا استفاده از فضای دانشگاهی نیازمند توافق جداگانه است. انتشار سایت به‌معنی وابستگی به ACM/IEEE یا تصویب نهادی نیست.
 
 ## مدل اجرای مشترک: دانشجویی + استاد مشاور
 
@@ -13,6 +13,10 @@
 هدف ۱۰۰ شرکت‌کننده برای هر کارگاه به‌صورت مجموع نوبت‌های ترم تعریف می‌شود، نه حضور هم‌زمان. کمتر از ۲۰ رایانه، تیم رسمی زیر ۵ نفر، بودجه صفر، تجهیزات ناقص و محل نامشخص در طراحی لحاظ شده‌اند. هیچ ظرفیت، سالن یا تجهیزی تا زمان تأیید، موجود فرض نمی‌شود.
 
 مرجع جزئیات، مدل نقش‌ها، نمونه زمان‌بندی، ظرفیت‌سنجی و منابع پژوهشی: [چارچوب برنامه‌ریزی پویا](06-research/program-planning.md).
+
+## هویت و همکاری
+
+SACE در این مخزن به معنی Scientific Association of Computer Engineering است. پروژه، درگاه مستقل یادگیری و همکاری دانشجویی است و نباید به‌عنوان نماینده مؤسسه آموزش عالی زند یا هر نهاد دیگری معرفی شود. همکاری با انجمن‌های روان‌شناسی، علوم تربیتی، مدیریت، حقوق و حسابداری در سطح پیشنهاد و طراحی مسیر است؛ اعلام همکاری رسمی فقط پس از توافق نمایندگان مجاز است.
 
 ## معماری
 
@@ -54,11 +58,12 @@ python3 -m http.server 8080 --directory dist
 ۸. امنیت سایبری و دفاع دیجیتال  
 ۹. رقابت‌های فتح پرچم (CTF)  
 ۱۰. شبکه و زیرساخت  
-۱۱. پژوهش آکادمیک و مقاله‌نویسی — [Zand Researcher](https://shaiinarab.github.io/zand-researcher/)  
+۱۱. پژوهش آکادمیک و مقاله‌نویسی — [Researcher](https://shaiinarab.github.io/zand-researcher/)  
 ۱۲. انگلیسی تخصصی مهندسی کامپیوتر — [CE English](https://shaiinarab.github.io/ce-english/)
 ۱۳. مالی کمی — [Quant Roadmap](https://shaiinarab.github.io/Quant-roadmap/)
 ۱۴. فین‌تک و استارتاپ — [FinTech Roadmap](https://shaiinarab.github.io/Fintech-roadmap/)  
-۱۵. پژوهش و توسعه فناوری — [RTD Roadmap](https://shaiinarab.github.io/rtd-roadmap/)
+۱۵. پژوهش و توسعه فناوری — [RTD Roadmap](https://shaiinarab.github.io/rtd-roadmap/)  
+۱۶. روان‌شناسی سایبری و UX — [Cyberpsychology Roadmap](https://shaiinarab.github.io/cyberpsycology-roadmap/)
 
 پروژه‌های مستقل، مرجع اجرایی و چرخه انتشار خود را حفظ می‌کنند. پورتال مرکزی مسیر کشف و دسترسی مشترک را فراهم می‌کند. معماری شایستگی‌ها، پیش‌نیازها و پروژه‌های میان‌رشته‌ای در [معماری یادگیری مشترک](06-research/learning-architecture.md) تعریف شده است.
 
