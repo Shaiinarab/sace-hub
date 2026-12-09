@@ -1,4 +1,4 @@
-# Zand Researcher
+# Researcher — مسیر مهارت‌های پژوهش
 
 - **مسیر:** پژوهش آکادمیک و مقاله‌نویسی در مهندسی کامپیوتر
 - **مخزن:** https://github.com/Shaiinarab/zand-researcher
