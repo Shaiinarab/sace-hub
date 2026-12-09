@@ -79,15 +79,16 @@ python3 -m http.server 8080 --directory dist
 ۱۴. فین‌تک و استارتاپ — [FinTech Roadmap](https://shaiinarab.github.io/Fintech-roadmap/)  
 ۱۵. پژوهش و توسعه فناوری — [RTD Roadmap](https://shaiinarab.github.io/rtd-roadmap/)  
 ۱۶. روان‌شناسی سایبری و UX — [Cyberpsychology Roadmap](https://shaiinarab.github.io/cyberpsycology-roadmap/)
-۱۷. مدیریت محصول، بازار و عملیات — [مسیر تخصصی مدیریت](docs/06-research/interdisciplinary-management.md)  
-۱۸. حقوق فناوری، داده و خدمات مالی — [مسیر تخصصی حقوق](docs/06-research/interdisciplinary-law.md)  
-۱۹. حسابداری، دفترکل و کنترل مالی — [مسیر تخصصی حسابداری](docs/06-research/interdisciplinary-accounting.md)
 
 پروژه‌های مستقل، مرجع اجرایی و چرخه انتشار خود را حفظ می‌کنند. پورتال مرکزی مسیر کشف و دسترسی مشترک را فراهم می‌کند. معماری شایستگی‌ها، پیش‌نیازها و پروژه‌های میان‌رشته‌ای در [معماری یادگیری مشترک](06-research/learning-architecture.md) تعریف شده است.
 
 ## مشارکت میان‌رشته‌ای در پروژه‌های مالی
 
 دانشجویان مدیریت، حقوق و حسابداری می‌توانند در FinTech، Quant و Web3 نقش تخصصی بگیرند؛ دامنه مشارکت در هر پروژه جداگانه تعریف می‌شود. هیچ مسیر یا نقشه‌راه جداگانه‌ای برای این رشته‌ها در SACE ساخته نشده است. یادداشت قابلیت‌ها صرفاً برای طراحی همکاری احتمالی نگه‌داری می‌شود: [یادداشت داخلی قابلیت‌های همکاران](06-research/archive/partner-capability-notes.md).
+
+## نشریه دانشجویی TechnoFan
+
+TechnoFan بستر نشر علمی دانشجویی در اکوسیستم است، نه مسیر آموزشی مستقل. طرح تحریریه، گردش‌کار انتشار و سیاست کیفیت در [طرح TechnoFan](06-research/technofan.md) آمده است.
 
 ## منابع آزاد برای طراحی مسیر
 
