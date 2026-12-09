@@ -8,7 +8,7 @@ Repository setting: **Settings → Pages → Build and deployment → GitHub Act
 
 ## Vercel
 
-Import `Shaiinarab/zand-ce-association` and keep the project root at the repository root. The repository's `vercel.json` runs `npm run build`, publishes `dist/`, and detects `api/search.go` as a Go Function.
+Import `Shaiinarab/zand-sace` and keep the project root at the repository root. The repository's `vercel.json` runs `npm run build`, publishes `dist/`, and detects `api/search.go` as a Go Function.
 
 The static pages work without server state. The Go endpoint only returns filtered HTML fragments; it does not collect personal data or persist user input.
 
@@ -30,7 +30,7 @@ python3 -m http.server 8080 --directory dist
 For GitHub Pages path simulation:
 
 ```bash
-go run ./cmd/export -out dist -base-path /zand-ce-association -site-url https://shaiinarab.github.io/zand-ce-association
+go run ./cmd/export -out dist -base-path /zand-sace -site-url https://shaiinarab.github.io/zand-sace
 ```
 
 ## Hosting caveat
