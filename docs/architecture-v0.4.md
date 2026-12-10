@@ -1,4 +1,4 @@
-# Zand CE Hub v0.4 — Architecture
+# SACE Hub v0.4 — Architecture
 
 ## Goals
 
