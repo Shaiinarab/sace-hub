@@ -8,7 +8,7 @@
 |---|---|---|---|---|
 | ۱ | کارگاه صفر | هوش مصنوعی، خلاقیت دیجیتال، Agent و پژوهش | [Workshop Zero](https://github.com/Shaiinarab/zand-ce-event-workshop-zero) | پایلوت پیشنهادی |
 | ۲ | Bootcraft | سیستم‌عامل، Firmware، بوت، لینوکس و بازیابی | [Bootcraft](https://github.com/Shaiinarab/zand-ce-event-bootcraft) | محتوای پایه آماده |
-| ۳ | آخرین قطرات هایپ | بلاکچین، DeFi و داده آن‌چین | [Crypto Hype](https://github.com/Shaiinarab/zand-ce-event-web3) | وب‌سایت آموزشی منتشرشده |
+| ۳ | آخرین قطرات هایپ | بلاکچین، DeFi و داده آن‌چین | [Crypto Hype](https://github.com/Shaiinarab/zand-ce-roadmap-web3) | وب‌سایت آموزشی منتشرشده |
 | ۴ | مهندسی نرم‌افزار و برنامه‌نویسی | الگوریتم، وب، Backend، API، داده، تست و معماری | [طرح مسیر](path-software-engineering.md) | طرح آموزشی |
 | ۵ | بازی‌سازی | طراحی بازی، Godot، Unity، فیزیک و انتشار | [طرح مسیر](path-game-development.md) | طرح آموزشی |
 | ۶ | اینترنت اشیا و سیستم‌های نهفته | ESP32، Arduino، سنسور، MQTT و امنیت دستگاه | [طرح مسیر](path-iot-embedded.md) | طرح آموزشی |

@@ -55,6 +55,6 @@
 
 ## وب‌سایت و تمرین تعاملی
 
-[ورود به کارگاه «آخرین قطرات هایپ ارز دیجیتال»](https://shaiinarab.github.io/zand-ce-event-web3/)
+[ورود به کارگاه «آخرین قطرات هایپ ارز دیجیتال»](https://shaiinarab.github.io/zand-ce-roadmap-web3/)
 
 این وب‌سایت شامل Blockchain Fit Check، Transaction Inspector، شبیه‌ساز AMM، محاسبه‌گر Impermanent Loss و راهنمای شاخص‌ها است. محاسبه‌گرها آموزشی و ساده‌سازی‌شده‌اند، نه مدل کامل بازار.

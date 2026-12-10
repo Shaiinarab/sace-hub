@@ -93,7 +93,7 @@ python3 -m http.server 8080 --directory dist   # بدون /api/search
 
 ۱. هوش مصنوعی و خلاقیت دیجیتال — [Workshop Zero](https://shaiinarab.github.io/zand-ce-event-workshop-zero/)  
 ۲. سیستم‌عامل و زیرساخت — [Bootcraft](https://shaiinarab.github.io/zand-ce-event-bootcraft/)  
-۳. وب۳ و DeFi — [Web3 Roadmap](https://shaiinarab.github.io/zand-ce-event-web3/)  
+۳. وب۳ و DeFi — [Web3 Roadmap](https://shaiinarab.github.io/zand-ce-roadmap-web3/)  
 ۴. مهندسی نرم‌افزار و برنامه‌نویسی  
 ۵. بازی‌سازی و تجربه تعاملی  
 ۶. اینترنت اشیا و سیستم‌های نهفته  

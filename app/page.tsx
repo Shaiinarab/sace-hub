@@ -6,7 +6,7 @@ import { GATHERINGS_1405, WORKSHOPS_1405 } from "@/lib/programme";
 
 const WZ_URL = "https://shaiinarab.github.io/zand-ce-event-workshop-zero/index.html";
 const BC_URL = "https://shaiinarab.github.io/zand-ce-event-bootcraft/";
-const CRYPTO_URL = "https://shaiinarab.github.io/zand-ce-event-web3/";
+const CRYPTO_URL = "https://shaiinarab.github.io/zand-ce-roadmap-web3/";
 
 const BOOT_LINES = [
   { n: "01", sys: "POWER ON", fa: "هویت مشترک — یک نام، یک زبان بصری" },

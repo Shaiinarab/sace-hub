@@ -2,7 +2,7 @@ import Link from "next/link";
 
 const WZ_URL = "https://shaiinarab.github.io/zand-ce-event-workshop-zero/index.html";
 const BC_URL = "https://shaiinarab.github.io/zand-ce-event-bootcraft/";
-const CRYPTO_URL = "https://shaiinarab.github.io/zand-ce-event-web3/";
+const CRYPTO_URL = "https://shaiinarab.github.io/zand-ce-roadmap-web3/";
 
 export function SiteFooter() {
   return (
