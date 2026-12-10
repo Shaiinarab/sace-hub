@@ -26,8 +26,8 @@
 
 هر مسیر مخزن و مسئول محتوای مستقل خود را حفظ می‌کند:
 
-- Workshop Zero
-- Bootcraft
+- Everyday AI
+- Linux & Windows
 - Researcher
 - CE English
 - Web3 & DeFi

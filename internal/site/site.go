@@ -19,7 +19,7 @@ type Path struct {
 }
 
 var Paths = []Path{
-	{"AI", "workshop-zero", "AI & INTELLIGENCE", "کارگاه صفر · آزمایشگاه هوش مصنوعی", "هوش مصنوعی کاربردی روزمره، آفرینش دیجیتال، توسعه Agent و پژوهش؛ نقطه ورود بی‌فشار برای تازه‌واردها با هسته مشترک و مسیرهای تخصصی.", "از صفر شروع می‌شود؛ ماژولار", "پروژه مستقل", "Workshop Zero", "https://shaiinarab.github.io/sace-roadmap-everyday-ai/index.html", true},
+	{"AI", "everyday-ai", "AI & INTELLIGENCE", "کارگاه صفر · آزمایشگاه هوش مصنوعی", "هوش مصنوعی کاربردی روزمره، آفرینش دیجیتال، توسعه Agent و پژوهش؛ نقطه ورود بی‌فشار برای تازه‌واردها با هسته مشترک و مسیرهای تخصصی.", "از صفر شروع می‌شود؛ ماژولار", "پروژه مستقل", "Everyday AI", "https://shaiinarab.github.io/sace-roadmap-everyday-ai/index.html", true},
 	{"OPS", "special-ops-roadmap", "DEVOPS & OPERATIONS", "Special Ops · عملیات ویژه", "DevOps و CI/CD، کانتینر، SRE و مشاهده‌پذیری، MLOps، LLMOps، AIOps و AgentOps؛ هر مرحله یک خروجی اجراشده در لاب.", "میانی تا پیشرفته؛ ورود امن از مرحله صفر", "پروژه مستقل", "Special Ops Roadmap", "https://shaiinarab.github.io/sace-roadmap-special-ops/", true},
 	{"WEB3", "web3-roadmap", "BLOCKCHAIN & DEFI", "Web3 & DeFi · زیرساخت و پروتکل", "قرارداد هوشمند، سازوکارهای DeFi، تحلیل آن‌چین و امنیت؛ بدون فعالیت مالی واقعی.", "میانی؛ ماژولار", "پروژه مستقل", "Web3 Roadmap", "https://shaiinarab.github.io/sace-roadmap-web3/", true},
 	{"QUANT", "quant-roadmap", "QUANTITATIVE FINANCE", "Quantitative Finance · مالی کمی", "آمار، داده مالی، اقتصادسنجی، مدیریت ریسک و اعتبارسنجی پژوهش.", "پیشرفته؛ آمار و داده لازم است", "پروژه مستقل", "Quant Roadmap", "https://shaiinarab.github.io/sace-roadmap-quant/", true},
@@ -47,7 +47,7 @@ func esc(s string) string { return template.HTMLEscapeString(s) }
 // Level banding keeps newcomers in flow: every path declares where a student
 // should enter (beginner/mid/advanced/all-levels) regardless of its ceiling.
 var bandOf = map[string][2]string{
-	"workshop-zero": {"all-levels", "چندسطحی · از صفر"}, "linux-roadmap": {"beginner", "مبتدی"}, "windows-roadmap": {"beginner", "مبتدی"}, "networking": {"beginner", "مبتدی"},
+	"everyday-ai": {"all-levels", "چندسطحی · از صفر"}, "linux-roadmap": {"beginner", "مبتدی"}, "windows-roadmap": {"beginner", "مبتدی"}, "networking": {"beginner", "مبتدی"},
 	"ce-english": {"all-levels", "چندسطحی"}, "software-engineering": {"beginner", "مبتدی"}, "game-development": {"beginner", "مبتدی"}, "zand-researcher": {"beginner", "مبتدی"},
 	"special-ops-roadmap": {"mid", "میانی تا پیشرفته"}, "web3-roadmap": {"mid", "میانی"}, "fintech-roadmap": {"mid", "میانی"}, "cyberpsychology": {"mid", "میانی"},
 	"iot-embedded": {"mid", "میانی"}, "robotics": {"mid", "میانی"}, "cybersecurity": {"mid", "میانی"},

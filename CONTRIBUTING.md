@@ -20,4 +20,4 @@ npm run build:assets
 go run ./cmd/export -out dist
 ```
 
-پروژه‌های Workshop Zero، Bootcraft، CTF، Cyberpsychology، RTD و سه نقشه‌راه مالی مخزن مستقل دارند. برای تغییر محتوای اجرایی آن‌ها، pull request را در مخزن مرجع همان پروژه ارسال کنید.
+پروژه‌های Everyday AI، Linux، Windows، CTF، Cyberpsychology، RTD و سه نقشه‌راه مالی مخزن مستقل دارند. برای تغییر محتوای اجرایی آن‌ها، pull request را در مخزن مرجع همان پروژه ارسال کنید.

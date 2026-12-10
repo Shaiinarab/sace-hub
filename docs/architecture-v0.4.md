@@ -5,7 +5,7 @@
 - Keep the existing Markdown curriculum and governance documents as the canonical content source.
 - Serve a Persian-first, accessible learning hub with a fast static-first experience.
 - Publish the same generated pages to GitHub Pages and Vercel.
-- Preserve Workshop Zero, Bootcraft and Crypto Hype as independent repositories and release units.
+- Preserve Everyday AI, Linux, Windows and Crypto Hype as independent repositories and release units.
 - Avoid accounts, student PII, databases and paid infrastructure in the MVP.
 
 ## Runtime and build
