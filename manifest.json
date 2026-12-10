@@ -137,16 +137,16 @@
   },
   "learning_paths": 16,
   "independent_projects": [
-    "https://github.com/Shaiinarab/workshop-zero",
-    "https://github.com/Shaiinarab/bootcraft-workshops",
-    "https://github.com/Shaiinarab/web3-roadmap",
-    "https://github.com/Shaiinarab/Quant-roadmap",
-    "https://github.com/Shaiinarab/Fintech-roadmap",
-    "https://github.com/Shaiinarab/zand-researcher",
-    "https://github.com/Shaiinarab/ce-english",
-    "https://github.com/Shaiinarab/rtd-roadmap",
-    "https://github.com/Shaiinarab/ctf-roadmap",
-    "https://github.com/Shaiinarab/cyberpsycology-roadmap"
+    "https://github.com/Shaiinarab/zand-ce-event-workshop-zero",
+    "https://github.com/Shaiinarab/zand-ce-event-bootcraft",
+    "https://github.com/Shaiinarab/zand-ce-event-web3",
+    "https://github.com/Shaiinarab/zand-ce-roadmap-quant",
+    "https://github.com/Shaiinarab/zand-ce-roadmap-fintech",
+    "https://github.com/Shaiinarab/zand-ce-roadmap-research",
+    "https://github.com/Shaiinarab/zand-ce-course-technical-english",
+    "https://github.com/Shaiinarab/zand-ce-roadmap-rtd",
+    "https://github.com/Shaiinarab/zand-ce-roadmap-ctf",
+    "https://github.com/Shaiinarab/zand-ce-roadmap-cyberpsychology"
   ],
   "approval_notice": "SACE in this repository means Scientific Association of Computer Engineering. This project is independent and does not represent Zand or another educational institution. Inter-association collaborations are proposals until formally agreed.",
   "project_descriptions": {

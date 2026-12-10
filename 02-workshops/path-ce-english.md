@@ -1,6 +1,6 @@
 # CE English — English for Computer Engineering
 
-**مرجع اجرایی:** [مخزن CE English](https://github.com/Shaiinarab/ce-english) · [وب‌سایت آموزشی](https://shaiinarab.github.io/ce-english/)
+**مرجع اجرایی:** [مخزن CE English](https://github.com/Shaiinarab/zand-ce-course-technical-english) · [وب‌سایت آموزشی](https://shaiinarab.github.io/zand-ce-course-technical-english/)
 
 ## هدف مسیر
 

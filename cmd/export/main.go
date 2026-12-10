@@ -7,13 +7,13 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/Shaiinarab/zand-ce-association/internal/site"
+	"github.com/Shaiinarab/zand-ce-hub/internal/site"
 )
 
 func main() {
 	out := flag.String("out", "dist", "directory for the static site")
 	basePath := flag.String("base-path", "", "URL prefix, e.g. /zand-ce-association for GitHub Pages")
-	siteURL := flag.String("site-url", "https://shaiinarab.github.io/zand-ce-association", "canonical site origin")
+	siteURL := flag.String("site-url", "https://shaiinarab.github.io/zand-ce-hub", "canonical site origin")
 	root := flag.String("root", ".", "repository root containing the content folders")
 	flag.Parse()
 

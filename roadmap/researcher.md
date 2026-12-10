@@ -1,8 +1,8 @@
 # Researcher — مسیر مهارت‌های پژوهش
 
 - **مسیر:** پژوهش آکادمیک و مقاله‌نویسی در مهندسی کامپیوتر
-- **مخزن:** https://github.com/Shaiinarab/zand-researcher
-- **وب‌سایت:** https://shaiinarab.github.io/zand-researcher/
+- **مخزن:** https://github.com/Shaiinarab/zand-ce-roadmap-research
+- **وب‌سایت:** https://shaiinarab.github.io/zand-ce-roadmap-research/
 - **مخاطب:** دانشجوی کارشناسی مهندسی کامپیوتر؛ از سطح آغازین
 - **هسته پیشنهادی:** ۸ هفته، خروجی‌محور و قابل تنظیم
 - **جلسات:** هفته‌ای ۱ تا ۳ نشست دانشجومحور ۶۰ تا ۹۰ دقیقه‌ای + یک جلسه گروهی ۴۵ تا ۶۰ دقیقه‌ای با استاد مشاور

@@ -19,7 +19,7 @@ import (
 	"path/filepath"
 	"time"
 
-	handler "github.com/Shaiinarab/zand-ce-association/api"
+	handler "github.com/Shaiinarab/zand-ce-hub/api"
 )
 
 func main() {

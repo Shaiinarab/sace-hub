@@ -3,7 +3,7 @@ import { getAllDocs } from "@/lib/content";
 
 export const dynamic = "force-static";
 
-const SITE_ROOT = `${(process.env.NEXT_PUBLIC_SITE_URL ?? "https://shaiinarab.github.io/zand-ce-association").replace(/\/+$/, "")}/`;
+const SITE_ROOT = `${(process.env.NEXT_PUBLIC_SITE_URL ?? "https://shaiinarab.github.io/zand-ce-hub").replace(/\/+$/, "")}/`;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

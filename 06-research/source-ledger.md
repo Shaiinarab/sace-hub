@@ -18,7 +18,7 @@
 
 ## لینک‌های کاربر — دریافت ناموفق
 - https://bootcraft-workshops.vercel.app/
-- https://shaiinarab.github.io/workshop-zero/index.html
+- https://shaiinarab.github.io/zand-ce-event-workshop-zero/index.html
 نتیجه دریافت ناموفق به معنی خرابی عمومی سایت نیست. محتوای طرح‌ها از روی نام یا URL استنباط نشده است.
 
 ## وضعیت منابع محلی
