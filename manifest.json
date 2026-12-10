@@ -146,7 +146,9 @@
     "https://github.com/Shaiinarab/zand-ce-course-technical-english",
     "https://github.com/Shaiinarab/zand-ce-roadmap-rtd",
     "https://github.com/Shaiinarab/zand-ce-roadmap-ctf",
-    "https://github.com/Shaiinarab/zand-ce-roadmap-cyberpsychology"
+    "https://github.com/Shaiinarab/zand-ce-roadmap-cyberpsychology",
+    "https://github.com/Shaiinarab/zand-ce-roadmap-linux",
+    "https://github.com/Shaiinarab/zand-ce-roadmap-windows"
   ],
   "approval_notice": "SACE in this repository means Scientific Association of Computer Engineering. This project is independent and does not represent Zand or another educational institution. Inter-association collaborations are proposals until formally agreed.",
   "project_descriptions": {
@@ -158,7 +160,9 @@
     "rtd-roadmap": "مسیر مستقل پژوهش و توسعه فناوری؛ از کشف مسئله و روش تا نمونه‌سازی، اعتبارسنجی و انتقال مسئولانه.",
     "ctf-roadmap": "مسیر مستقل CTF با رویکرد ایمنی، آزمایشگاه ایزوله و هدف دارای مجوز.",
     "cyberpsycology-roadmap": "مسیر مستقل روان‌شناسی سایبری با تمرکز بر UX، فناوری آموزشی و محصول میان‌رشته‌ای.",
-    "technofan": "نشریه علمی دانشجویی؛ پرونده‌های فناوری، یادداشت فنی، مرور پژوهش و انتشار مسئولانه."
+    "technofan": "نشریه علمی دانشجویی؛ پرونده‌های فناوری، یادداشت فنی، مرور پژوهش و انتشار مسئولانه.",
+    "linux-roadmap": "نقشه‌راه لینوکس از شل تا سرور آزمایشگاهی: systemd، شبکه، اسکریپت و سخت‌سازی.",
+    "windows-roadmap": "نقشه‌راه اکوسیستم مایکروسافت: PowerShell، ‎.NET، ‏WSL2، هویت سازمانی و Azure."
   },
   "brand": "SACE — Scientific Association of Computer Engineering",
   "affiliation": "independent-student-learning-initiative",

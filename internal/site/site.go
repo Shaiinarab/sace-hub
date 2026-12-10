@@ -34,7 +34,9 @@ var Paths = []Path{
 	{"ROB", "robotics", "ROBOTICS", "روباتیک و سامانه‌های خودمختار", "الکترونیک، موتور، حسگر، کنترل، ROS 2، شبیه‌سازی و حرکت ایمن.", "مقدماتی تا پیشرفته", "طرح آموزشی", "طرح مسیر", "/docs/02-workshops/path-robotics/", false},
 	{"SEC", "cybersecurity", "CYBER DEFENSE", "امنیت سایبری و دفاع دیجیتال", "مدل تهدید، سخت‌سازی، امنیت وب و شبکه، تحلیل رخداد و توسعه امن.", "مقدماتی تا پیشرفته", "طرح آموزشی", "طرح مسیر", "/docs/02-workshops/path-cybersecurity/", false},
 	{"CTF", "ctf", "SECURITY CHALLENGES", "فتح پرچم · CTF", "چالش‌های Web، Crypto، Forensics، Reverse، Pwn و OSINT در محیط مجاز و ایزوله.", "مقدماتی تا پیشرفته", "پروژه مستقل", "CTF Roadmap", "https://shaiinarab.github.io/zand-ce-roadmap-ctf/", true},
-	{"NET", "networking", "NETWORKS & INFRA", "شبکه و زیرساخت", "TCP/IP، subnetting، switching، routing، DNS، Linux Networking و مجازی‌سازی.", "مقدماتی تا پیشرفته", "طرح آموزشی", "طرح مسیر", "/docs/02-workshops/path-networking/", false},
+	{"NET", "networking", "NETWORKS & INFRA", "شبکه و زیرساخت", "TCP/IP، subnetting، switching، routing، DNS، Linux Networking و مجازی‌سازی.", "مقدماتی تا پیشرفته", "پروژه مستقل", "Networking Roadmap", "https://shaiinarab.github.io/zand-ce-roadmap-networking/", true},
+	{"LIN", "linux-roadmap", "OPERATING SYSTEMS", "لینوکس · مالکیت ماشین", "Shell و مجوزها، systemd، شبکه، اسکریپت‌نویسی Bash/Python و سرور آزمایشگاهی سخت‌شده.", "مقدماتی تا پیشرفته", "پروژه مستقل", "Linux Roadmap", "https://shaiinarab.github.io/zand-ce-roadmap-linux/", true},
+	{"WIN", "windows-roadmap", "OPERATING SYSTEMS", "ویندوز · اکوسیستم مایکروسافت", "PowerShell، ‎.NET و Visual Studio، ‏WSL2، Group Policy و Entra ID، Azure و حسابرسی.", "مقدماتی تا پیشرفته", "پروژه مستقل", "Windows Roadmap", "https://shaiinarab.github.io/zand-ce-roadmap-windows/", true},
 }
 
 var groups = []string{"00-governance", "01-orientation", "02-workshops", "03-podcast", "04-alumni-mentoring", "05-operations", "06-research"}
