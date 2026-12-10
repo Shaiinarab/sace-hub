@@ -15,6 +15,7 @@ func fixtureRoot(t *testing.T, withJS bool) string {
 	root := t.TempDir()
 	files := map[string]string{
 		"web/static/site.css":             "body{}",
+		"vendor/htmx/htmx.min.js":         "// vendored htmx (test fixture)\n",
 		"00-governance/90-day-roadmap.md": "# Roadmap\n\nphase one\n",
 	}
 	if withJS {
@@ -74,6 +75,7 @@ func TestExportProducesEveryRoute(t *testing.T) {
 		"robots.txt",
 		"assets/site.css",
 		"assets/app.js",
+		"assets/htmx.min.js",
 	}
 	for _, rel := range required {
 		if info, err := os.Stat(filepath.Join(out, filepath.FromSlash(rel))); err != nil || info.Size() == 0 {

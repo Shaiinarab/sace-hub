@@ -125,7 +125,7 @@ func shell(base, title, description, body string) string {
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="%s/assets/site.css">
-<script defer src="https://unpkg.com/htmx.org@4.0.2/dist/htmx.min.js"></script>
+<script defer src="%s/assets/htmx.min.js"></script>
 <script defer src="%s/assets/app.js"></script>
 </head><body>
 <a class="skip" href="#main">رفتن به محتوای اصلی</a>
@@ -133,7 +133,7 @@ func shell(base, title, description, body string) string {
 <nav aria-label="ناوبری اصلی"><a href="%s/programs/">مسیرهای یادگیری</a><a href="%s/docs/">کتابخانه اسناد</a><a href="%s/roadmap/">نقشه راه</a><a href="%s/quiz/">آزمون مسیر‌یابی</a><a href="https://shaiinarab.github.io/sace-calendar/">تقویم شمسی</a><a class="nav-cta" href="https://github.com/Shaiinarab/sace-hub">مشارکت در GitHub ↗</a></nav></header>
 <main id="main">%s</main>
 <footer class="footer"><div><b>SACE · SCIENTIFIC ASSOCIATION</b><p>درگاه مستقل یادگیری، مسیرهای تخصصی و پروژه‌های انجمن علمی مهندسی کامپیوتر (SACE)</p></div><div class="footer-links"><a href="%s/programs/">مسیرها</a><a href="%s/docs/">اسناد</a><a href="https://shaiinarab.github.io/sace-calendar/">تقویم</a><a href="https://github.com/Shaiinarab/sace-hub">مخزن پروژه</a></div><p class="fine">SACE یعنی انجمن علمی مستقل دانشجویان مهندسی کامپیوتر؛ نماینده گروه آموزشی هیچ مؤسسه‌ای نیستیم و این را شفاف می‌گوییم. وضعیت برنامه‌ها پیشنهادی است و به‌معنی تصویب رسمی یا وابستگی به ACM/IEEE نیست.</p></footer>
-</body></html>`, esc(description), esc(title), base, base, base, base, base, base, base, body, base, base)
+</body></html>`, esc(description), esc(title), base, base, base, base, base, base, base, base, body, base, base)
 }
 func card(p Path, base string) string {
 	target := href(base, p.Href)
@@ -162,7 +162,7 @@ func Export(root, out, base, siteURL string) error {
 		data []byte
 	}
 	var assets []asset
-	for _, spec := range []struct{ source, name string }{{"site.css", "site.css"}, {"js/app.js", "app.js"}} {
+	for _, spec := range []struct{ source, name string }{{"site.css", "site.css"}, {"js/app.js", "app.js"}, {"../../vendor/htmx/htmx.min.js", "htmx.min.js"}} {
 		src := filepath.Join(root, "web", "static", filepath.FromSlash(spec.source))
 		data, err := os.ReadFile(src)
 		if err != nil {
