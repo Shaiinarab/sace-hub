@@ -130,7 +130,7 @@
   ],
   "architecture": {
     "web": "Go 1.27.4 static exporter and serverless search endpoint",
-    "interactions": "htmx 4.0.0 with progressive TypeScript 7.0.2 enhancement",
+    "interactions": "htmx 4.0.2 with progressive TypeScript 7.0.2 enhancement",
     "content_source": "Markdown files in 00-governance through 06-research",
     "static_output": "dist/",
     "deploy_targets": [
@@ -138,11 +138,10 @@
       "vercel"
     ]
   },
-  "learning_paths": 19,
+  "learning_paths": 18,
   "independent_projects": [
     "https://github.com/Shaiinarab/sace-roadmap-everyday-ai",
-    "https://github.com/Shaiinarab/sace-event-bootcraft",
-    "https://github.com/Shaiinarab/sace-roadmap-web3",
+        "https://github.com/Shaiinarab/sace-roadmap-web3",
     "https://github.com/Shaiinarab/sace-roadmap-quant",
     "https://github.com/Shaiinarab/sace-roadmap-fintech",
     "https://github.com/Shaiinarab/sace-roadmap-research",
@@ -151,7 +150,9 @@
     "https://github.com/Shaiinarab/sace-roadmap-ctf",
     "https://github.com/Shaiinarab/sace-roadmap-cyberpsychology",
     "https://github.com/Shaiinarab/sace-roadmap-linux",
-    "https://github.com/Shaiinarab/sace-roadmap-windows"
+    "https://github.com/Shaiinarab/sace-roadmap-windows",
+    "https://github.com/Shaiinarab/sace-roadmap-networking",
+    "https://github.com/Shaiinarab/sace-roadmap-special-ops"
   ],
   "approval_notice": "SACE in this repository means Scientific Association of Computer Engineering. This project is independent and does not represent Zand or another educational institution. Inter-association collaborations are proposals until formally agreed.",
   "project_descriptions": {

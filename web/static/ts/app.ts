@@ -1,12 +1,15 @@
 // Search runs two ways. With a Go server (cmd/serve) htmx swaps in results from
 // /api/search. On GitHub Pages that route does not exist, so the first failed
-// request permanently downgrades to filtering the cards already on the page —
-// the box keeps working instead of swapping a 404 page into the results grid.
+// request permanently downgrades to filtering the cards already on the page.
+// htmx 4.0.2 event names: htmx:before:request / htmx:after:request, with
+// failures reported as htmx:error and htmx:response:error (the 3.x names
+// htmx:beforeRequest etc. no longer exist).
 const form = document.querySelector<HTMLFormElement>("form[hx-get]");
 const input = document.querySelector<HTMLInputElement>("#path-search");
 const results = document.querySelector<HTMLElement>("#path-results");
 
 let serverSearch = Boolean(form && results);
+const activeFilter: Record<string, string> = { band: "all", cat: "all" };
 
 function emptyState(): HTMLElement | null {
   if (!results) return null;
@@ -26,12 +29,15 @@ function filterLocally(query: string): void {
   const needle = query.trim().toLocaleLowerCase();
   let visible = 0;
   for (const card of results.querySelectorAll<HTMLElement>("[data-path-card]")) {
-    const matches = needle === "" || (card.textContent ?? "").toLocaleLowerCase().includes(needle);
+    const textMatches = needle === "" || (card.textContent ?? "").toLocaleLowerCase().includes(needle);
+    const bandOk = activeFilter.band === "all" || card.dataset.band === activeFilter.band;
+    const catOk = activeFilter.cat === "all" || card.dataset.cat === activeFilter.cat;
+    const matches = textMatches && bandOk && catOk;
     card.hidden = !matches;
     if (matches) visible += 1;
   }
   const empty = emptyState();
-  if (empty) empty.hidden = visible !== 0 || needle === "";
+  if (empty) empty.hidden = visible !== 0 || (needle === "" && activeFilter.band === "all" && activeFilter.cat === "all");
 }
 
 function fallBack(reason: string): void {
@@ -42,9 +48,7 @@ function fallBack(reason: string): void {
 }
 
 if (form) {
-  // Never let the browser navigate to a route the static host cannot serve, and
-  // never let htmx swap the host's 404 page into the results grid.
-  form.addEventListener("htmx:beforeRequest", (event) => {
+  form.addEventListener("htmx:before:request", (event) => {
     if (!serverSearch) event.preventDefault();
   });
   form.addEventListener("submit", (event) => {
@@ -52,14 +56,30 @@ if (form) {
     event.preventDefault();
     filterLocally(input?.value ?? "");
   });
-  for (const name of ["htmx:afterRequest", "htmx:sendError", "htmx:swapError", "htmx:timeout"]) {
-    document.body.addEventListener(name, (event) => {
-      const detail = (event as CustomEvent<{ failed?: boolean }>).detail;
-      if (name !== "htmx:afterRequest" || detail?.failed) fallBack(name);
-    });
+  document.body.addEventListener("htmx:after:request", (event) => {
+    const detail = (event as CustomEvent<{ failed?: boolean }>).detail;
+    if (detail?.failed) fallBack("htmx:after:request");
+  });
+  for (const name of ["htmx:error", "htmx:response:error"]) {
+    document.body.addEventListener(name, () => fallBack(name));
   }
 }
 
 input?.addEventListener("input", () => {
   if (!serverSearch) filterLocally(input.value);
 });
+
+// Level / category chips filter the cards in place on every host (static Pages
+// included), independent of the text search path above.
+for (const chip of document.querySelectorAll<HTMLButtonElement>(".chip[data-filter-group]")) {
+  chip.addEventListener("click", () => {
+    const group = chip.dataset.filterGroup;
+    const value = chip.dataset.filterValue;
+    if (!group || !value) return;
+    activeFilter[group] = value;
+    for (const sibling of document.querySelectorAll<HTMLButtonElement>(`.chip[data-filter-group="${group}"]`)) {
+      sibling.setAttribute("aria-pressed", String(sibling === chip));
+    }
+    filterLocally(input?.value ?? "");
+  });
+}
