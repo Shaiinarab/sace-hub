@@ -187,6 +187,46 @@ func TestSearchBoxIsWiredOncePerPage(t *testing.T) {
 	}
 }
 
+// TestExportNeverDoublePrefixesNavLinks pins the template/argument contract for
+// every "%s/programs/" and "%s/docs/" template: the caller must pass the bare base,
+// not href(base, "/programs"), or the emitted link repeats the segment
+// (/base/programs/programs/) and 404s in production while looking fine in tests
+// that only assert the base path appears somewhere.
+func TestExportNeverDoublePrefixesNavLinks(t *testing.T) {
+	root := fixtureRoot(t, true)
+	out := filepath.Join(t.TempDir(), "dist")
+	if err := Export(root, out, "/zand-ce-hub", "https://example.test"); err != nil {
+		t.Fatalf("Export: %v", err)
+	}
+	forbidden := []string{"/programs/programs/", "/docs/docs/"}
+	err := filepath.WalkDir(out, func(path string, entry os.DirEntry, walkErr error) error {
+		if walkErr != nil || entry.IsDir() || !strings.HasSuffix(entry.Name(), ".html") {
+			return walkErr
+		}
+		body, readErr := os.ReadFile(path)
+		if readErr != nil {
+			return readErr
+		}
+		for _, f := range forbidden {
+			if strings.Contains(string(body), f) {
+				return &sprintfGarbageError{path: path + " contains double-prefixed " + f}
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Positive control: the corrected links must actually be present, so this test
+	// cannot pass merely because the links vanished.
+	home := mustRead(t, filepath.Join(out, "index.html"))
+	for _, want := range []string{`/zand-ce-hub/programs/`, `/zand-ce-hub/docs/`} {
+		if !strings.Contains(home, want) {
+			t.Errorf("home is missing nav link %s", want)
+		}
+	}
+}
+
 // TestExportFailsBeforeDestroyingOutput pins the ordering fix: a missing input
 // must not leave a half-built site behind for Pages to publish.
 func TestExportFailsBeforeDestroyingOutput(t *testing.T) {
