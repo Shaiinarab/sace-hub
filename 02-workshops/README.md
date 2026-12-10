@@ -7,7 +7,7 @@
 | # | مسیر | تمرکز | مرجع محتوا / پروژه | وضعیت |
 |---|---|---|---|---|
 | ۱ | کارگاه صفر | هوش مصنوعی، خلاقیت دیجیتال، Agent و پژوهش | [Workshop Zero](https://github.com/Shaiinarab/sace-roadmap-everyday-ai) | پایلوت پیشنهادی |
-| ۲ | Bootcraft | سیستم‌عامل، Firmware، بوت، لینوکس و بازیابی | [Bootcraft](https://github.com/Shaiinarab/sace-event-bootcraft) | محتوای پایه آماده |
+| ۲ | Linux & Windows | سیستم‌عامل، Firmware، بوت، نصب، لینوکس و بازیابی | [Linux](https://github.com/Shaiinarab/sace-roadmap-linux) · [Windows](https://github.com/Shaiinarab/sace-roadmap-windows) | مسیرهای مستقل؛ بوت و نصب Bootcraft در مرحله ۱ هر دو ادغام شده |
 | ۳ | آخرین قطرات هایپ | بلاکچین، DeFi و داده آن‌چین | [Crypto Hype](https://github.com/Shaiinarab/sace-roadmap-web3) | وب‌سایت آموزشی منتشرشده |
 | ۴ | مهندسی نرم‌افزار و برنامه‌نویسی | الگوریتم، وب، Backend، API، داده، تست و معماری | [طرح مسیر](path-software-engineering.md) | طرح آموزشی |
 | ۵ | بازی‌سازی | طراحی بازی، Godot، Unity، فیزیک و انتشار | [طرح مسیر](path-game-development.md) | طرح آموزشی |

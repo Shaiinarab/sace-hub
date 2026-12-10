@@ -92,7 +92,7 @@ python3 -m http.server 8080 --directory dist   # بدون /api/search
 ## مسیرهای یادگیری
 
 ۱. هوش مصنوعی و خلاقیت دیجیتال — [Workshop Zero](https://shaiinarab.github.io/sace-roadmap-everyday-ai/)  
-۲. سیستم‌عامل و زیرساخت — [Bootcraft](https://shaiinarab.github.io/sace-event-bootcraft/)  
+۲. سیستم‌عامل و زیرساخت — [Linux Roadmap](https://shaiinarab.github.io/sace-roadmap-linux/) و [Windows Roadmap](https://shaiinarab.github.io/sace-roadmap-windows/) (بوت و نصب سابق Bootcraft در مرحله ۱ این دو مسیر ادغام شده است)  
 ۳. وب۳ و DeFi — [Web3 Roadmap](https://shaiinarab.github.io/sace-roadmap-web3/)  
 ۴. مهندسی نرم‌افزار و برنامه‌نویسی  
 ۵. بازی‌سازی و تجربه تعاملی  
