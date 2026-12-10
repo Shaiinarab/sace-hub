@@ -7,13 +7,13 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/Shaiinarab/zand-ce-hub/internal/site"
+	"github.com/Shaiinarab/sace-hub/internal/site"
 )
 
 func main() {
 	out := flag.String("out", "dist", "directory for the static site")
-	basePath := flag.String("base-path", "", "URL prefix, e.g. /zand-ce-association for GitHub Pages")
-	siteURL := flag.String("site-url", "https://shaiinarab.github.io/zand-ce-hub", "canonical site origin")
+	basePath := flag.String("base-path", "", "URL prefix, e.g. /sace-hub for GitHub Pages")
+	siteURL := flag.String("site-url", "https://shaiinarab.github.io/sace-hub", "canonical site origin")
 	root := flag.String("root", ".", "repository root containing the content folders")
 	flag.Parse()
 
@@ -23,7 +23,7 @@ func main() {
 	if err := copyPublic(filepath.Join(*root, "public"), *out); err != nil && !os.IsNotExist(err) {
 		log.Fatal(err)
 	}
-	log.Printf("Zand CE Hub exported to %s", *out)
+	log.Printf("SACE Hub exported to %s", *out)
 }
 
 func copyPublic(src, dst string) error {

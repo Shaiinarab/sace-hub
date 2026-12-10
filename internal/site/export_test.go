@@ -108,14 +108,14 @@ func TestExportProducesEveryRoute(t *testing.T) {
 func TestExportAppliesBasePath(t *testing.T) {
 	root := fixtureRoot(t, true)
 	out := filepath.Join(t.TempDir(), "dist")
-	if err := Export(root, out, "/zand-ce-association", "https://example.test"); err != nil {
+	if err := Export(root, out, "/sace-hub", "https://example.test"); err != nil {
 		t.Fatalf("Export: %v", err)
 	}
 	home := mustRead(t, filepath.Join(out, "index.html"))
-	if !strings.Contains(home, `/zand-ce-association/assets/site.css`) {
+	if !strings.Contains(home, `/sace-hub/assets/site.css`) {
 		t.Error("stylesheet URL is missing the base path")
 	}
-	if !strings.Contains(home, `/zand-ce-association/programs/`) {
+	if !strings.Contains(home, `/sace-hub/programs/`) {
 		t.Error("navigation URLs are missing the base path")
 	}
 }
@@ -160,11 +160,11 @@ func (e *sprintfGarbageError) Error() string { return e.path + " contains %!(EXT
 func TestSearchBoxIsWiredOncePerPage(t *testing.T) {
 	root := fixtureRoot(t, true)
 	out := filepath.Join(t.TempDir(), "dist")
-	if err := Export(root, out, "/zand-ce-association", "https://example.test"); err != nil {
+	if err := Export(root, out, "/sace-hub", "https://example.test"); err != nil {
 		t.Fatalf("Export: %v", err)
 	}
 
-	const endpoint = `/zand-ce-association/api/search`
+	const endpoint = `/sace-hub/api/search`
 	for _, rel := range []string{"index.html", "programs/index.html"} {
 		body := mustRead(t, filepath.Join(out, filepath.FromSlash(rel)))
 		for _, hook := range []string{`id="path-search"`, `id="path-results"`, `data-path-card`} {
@@ -195,7 +195,7 @@ func TestSearchBoxIsWiredOncePerPage(t *testing.T) {
 func TestExportNeverDoublePrefixesNavLinks(t *testing.T) {
 	root := fixtureRoot(t, true)
 	out := filepath.Join(t.TempDir(), "dist")
-	if err := Export(root, out, "/zand-ce-hub", "https://example.test"); err != nil {
+	if err := Export(root, out, "/sace-hub", "https://example.test"); err != nil {
 		t.Fatalf("Export: %v", err)
 	}
 	forbidden := []string{"/programs/programs/", "/docs/docs/"}
@@ -220,7 +220,7 @@ func TestExportNeverDoublePrefixesNavLinks(t *testing.T) {
 	// Positive control: the corrected links must actually be present, so this test
 	// cannot pass merely because the links vanished.
 	home := mustRead(t, filepath.Join(out, "index.html"))
-	for _, want := range []string{`/zand-ce-hub/programs/`, `/zand-ce-hub/docs/`} {
+	for _, want := range []string{`/sace-hub/programs/`, `/sace-hub/docs/`} {
 		if !strings.Contains(home, want) {
 			t.Errorf("home is missing nav link %s", want)
 		}

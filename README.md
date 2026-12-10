@@ -4,7 +4,7 @@
 
 **درگاه مستقل مسیرهای یادگیری و پروژه‌های انجمن علمی مهندسی کامپیوتر**
 
-[وب‌سایت](https://shaiinarab.github.io/zand-ce-hub/) · [کاتالوگ مسیرها](https://shaiinarab.github.io/zand-ce-hub/programs/) · [کتابخانه اسناد](https://shaiinarab.github.io/zand-ce-hub/docs/) · [نقشه راه](https://shaiinarab.github.io/zand-ce-hub/roadmap/) · [تقویم شمسی](https://shaiinarab.github.io/zand-ce-calendar/)
+[وب‌سایت](https://shaiinarab.github.io/sace-hub/) · [کاتالوگ مسیرها](https://shaiinarab.github.io/sace-hub/programs/) · [کتابخانه اسناد](https://shaiinarab.github.io/sace-hub/docs/) · [نقشه راه](https://shaiinarab.github.io/sace-hub/roadmap/) · [تقویم شمسی](https://shaiinarab.github.io/sace-calendar/)
 
 > این پروژه یک درگاه مستقل دانشجویی است و نماینده هیچ مؤسسه آموزشی یا انجمن رسمی دیگری نیست. مسیرها و همکاری‌ها پیشنهادی‌اند؛ هرگونه همکاری بین‌انجمنی یا استفاده از فضای دانشگاهی نیازمند توافق جداگانه است. انتشار سایت به‌معنی وابستگی به ACM/IEEE یا تصویب نهادی نیست.
 
@@ -91,22 +91,22 @@ python3 -m http.server 8080 --directory dist   # بدون /api/search
 
 ## مسیرهای یادگیری
 
-۱. هوش مصنوعی و خلاقیت دیجیتال — [Workshop Zero](https://shaiinarab.github.io/zand-ce-event-workshop-zero/)  
-۲. سیستم‌عامل و زیرساخت — [Bootcraft](https://shaiinarab.github.io/zand-ce-event-bootcraft/)  
-۳. وب۳ و DeFi — [Web3 Roadmap](https://shaiinarab.github.io/zand-ce-roadmap-web3/)  
+۱. هوش مصنوعی و خلاقیت دیجیتال — [Workshop Zero](https://shaiinarab.github.io/sace-roadmap-everyday-ai/)  
+۲. سیستم‌عامل و زیرساخت — [Bootcraft](https://shaiinarab.github.io/sace-event-bootcraft/)  
+۳. وب۳ و DeFi — [Web3 Roadmap](https://shaiinarab.github.io/sace-roadmap-web3/)  
 ۴. مهندسی نرم‌افزار و برنامه‌نویسی  
 ۵. بازی‌سازی و تجربه تعاملی  
 ۶. اینترنت اشیا و سیستم‌های نهفته  
 ۷. روباتیک و سامانه‌های خودمختار  
 ۸. امنیت سایبری و دفاع دیجیتال  
-۹. رقابت‌های فتح پرچم (CTF) — [CTF Roadmap](https://shaiinarab.github.io/zand-ce-roadmap-ctf/)  
+۹. رقابت‌های فتح پرچم (CTF) — [CTF Roadmap](https://shaiinarab.github.io/sace-roadmap-ctf/)  
 ۱۰. شبکه و زیرساخت  
-۱۱. پژوهش آکادمیک و مقاله‌نویسی — [Researcher](https://shaiinarab.github.io/zand-ce-roadmap-research/)  
-۱۲. انگلیسی تخصصی مهندسی کامپیوتر — [CE English](https://shaiinarab.github.io/zand-ce-course-technical-english/)
-۱۳. مالی کمی — [Quant Roadmap](https://shaiinarab.github.io/zand-ce-roadmap-quant/)
-۱۴. فین‌تک و استارتاپ — [FinTech Roadmap](https://shaiinarab.github.io/zand-ce-roadmap-fintech/)  
-۱۵. پژوهش و توسعه فناوری — [RTD Roadmap](https://shaiinarab.github.io/zand-ce-roadmap-rtd/)  
-۱۶. روان‌شناسی سایبری و UX — [Cyberpsychology Roadmap](https://shaiinarab.github.io/zand-ce-roadmap-cyberpsychology/)
+۱۱. پژوهش آکادمیک و مقاله‌نویسی — [Researcher](https://shaiinarab.github.io/sace-roadmap-research/)  
+۱۲. انگلیسی تخصصی مهندسی کامپیوتر — [CE English](https://shaiinarab.github.io/sace-course-technical-english/)
+۱۳. مالی کمی — [Quant Roadmap](https://shaiinarab.github.io/sace-roadmap-quant/)
+۱۴. فین‌تک و استارتاپ — [FinTech Roadmap](https://shaiinarab.github.io/sace-roadmap-fintech/)  
+۱۵. پژوهش و توسعه فناوری — [RTD Roadmap](https://shaiinarab.github.io/sace-roadmap-rtd/)  
+۱۶. روان‌شناسی سایبری و UX — [Cyberpsychology Roadmap](https://shaiinarab.github.io/sace-roadmap-cyberpsychology/)
 
 پروژه‌های مستقل، مرجع اجرایی و چرخه انتشار خود را حفظ می‌کنند. پورتال مرکزی مسیر کشف و دسترسی مشترک را فراهم می‌کند. معماری شایستگی‌ها، پیش‌نیازها و پروژه‌های میان‌رشته‌ای در [معماری یادگیری مشترک](06-research/learning-architecture.md) تعریف شده است.
 
@@ -135,7 +135,7 @@ TechnoFan بستر نشر علمی دانشجویی در اکوسیستم است
 - برای تصویر و صدای اشخاص، رضایت و مجوز لازم است.
 - آزمون‌های امنیتی و CTF فقط در آزمایشگاه ایزوله یا هدف دارای مجوز صریح انجام می‌شوند.
 - فعالیت فاقد مسئول، مجوز یا حداقل پشتیبانی متوقف یا به تعویق می‌افتد.
-- پیشنهادها را از طریق [GitHub Issues](https://github.com/Shaiinarab/zand-ce-hub/issues) ثبت کنید؛ کلید، رمز یا داده خصوصی منتشر نکنید.
+- پیشنهادها را از طریق [GitHub Issues](https://github.com/Shaiinarab/sace-hub/issues) ثبت کنید؛ کلید، رمز یا داده خصوصی منتشر نکنید.
 
 ## ساختار اصلی
 

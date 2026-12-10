@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-const WORKSHOP_URL = "https://shaiinarab.github.io/zand-ce-roadmap-web3/";
+const WORKSHOP_URL = "https://shaiinarab.github.io/sace-roadmap-web3/";
 
 export const metadata: Metadata = {
   title: "آخرین قطرات هایپ ارز دیجیتال",

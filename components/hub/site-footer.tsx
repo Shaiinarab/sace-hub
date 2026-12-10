@@ -1,8 +1,8 @@
 import Link from "next/link";
 
-const WZ_URL = "https://shaiinarab.github.io/zand-ce-event-workshop-zero/index.html";
-const BC_URL = "https://shaiinarab.github.io/zand-ce-event-bootcraft/";
-const CRYPTO_URL = "https://shaiinarab.github.io/zand-ce-roadmap-web3/";
+const WZ_URL = "https://shaiinarab.github.io/sace-roadmap-everyday-ai/index.html";
+const BC_URL = "https://shaiinarab.github.io/sace-event-bootcraft/";
+const CRYPTO_URL = "https://shaiinarab.github.io/sace-roadmap-web3/";
 
 export function SiteFooter() {
   return (

@@ -21,7 +21,7 @@ const estedad = localFont({
   preload: false,
 });
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://shaiinarab.github.io/zand-ce-hub").replace(
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://shaiinarab.github.io/sace-hub").replace(
   /\/?$/,
   "/",
 );

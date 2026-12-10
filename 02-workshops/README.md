@@ -6,19 +6,19 @@
 
 | # | مسیر | تمرکز | مرجع محتوا / پروژه | وضعیت |
 |---|---|---|---|---|
-| ۱ | کارگاه صفر | هوش مصنوعی، خلاقیت دیجیتال، Agent و پژوهش | [Workshop Zero](https://github.com/Shaiinarab/zand-ce-event-workshop-zero) | پایلوت پیشنهادی |
-| ۲ | Bootcraft | سیستم‌عامل، Firmware، بوت، لینوکس و بازیابی | [Bootcraft](https://github.com/Shaiinarab/zand-ce-event-bootcraft) | محتوای پایه آماده |
-| ۳ | آخرین قطرات هایپ | بلاکچین، DeFi و داده آن‌چین | [Crypto Hype](https://github.com/Shaiinarab/zand-ce-roadmap-web3) | وب‌سایت آموزشی منتشرشده |
+| ۱ | کارگاه صفر | هوش مصنوعی، خلاقیت دیجیتال، Agent و پژوهش | [Workshop Zero](https://github.com/Shaiinarab/sace-roadmap-everyday-ai) | پایلوت پیشنهادی |
+| ۲ | Bootcraft | سیستم‌عامل، Firmware، بوت، لینوکس و بازیابی | [Bootcraft](https://github.com/Shaiinarab/sace-event-bootcraft) | محتوای پایه آماده |
+| ۳ | آخرین قطرات هایپ | بلاکچین، DeFi و داده آن‌چین | [Crypto Hype](https://github.com/Shaiinarab/sace-roadmap-web3) | وب‌سایت آموزشی منتشرشده |
 | ۴ | مهندسی نرم‌افزار و برنامه‌نویسی | الگوریتم، وب، Backend، API، داده، تست و معماری | [طرح مسیر](path-software-engineering.md) | طرح آموزشی |
 | ۵ | بازی‌سازی | طراحی بازی، Godot، Unity، فیزیک و انتشار | [طرح مسیر](path-game-development.md) | طرح آموزشی |
 | ۶ | اینترنت اشیا و سیستم‌های نهفته | ESP32، Arduino، سنسور، MQTT و امنیت دستگاه | [طرح مسیر](path-iot-embedded.md) | طرح آموزشی |
 | ۷ | روباتیک | الکترونیک، کنترل، حسگر، ROS 2 و خودمختاری | [طرح مسیر](path-robotics.md) | طرح آموزشی |
 | ۸ | امنیت سایبری | دفاع، hardening، امنیت وب/شبکه و پاسخ رخداد | [طرح مسیر](path-cybersecurity.md) | طرح آموزشی |
-| ۹ | فتح پرچم (CTF) | Web، Crypto، Forensics، Reverse، Pwn و OSINT در محیط مجاز | [CTF Roadmap](https://github.com/Shaiinarab/zand-ce-roadmap-ctf) · [وب‌سایت](https://shaiinarab.github.io/zand-ce-roadmap-ctf/) | پروژه مستقل |
+| ۹ | فتح پرچم (CTF) | Web، Crypto، Forensics، Reverse، Pwn و OSINT در محیط مجاز | [CTF Roadmap](https://github.com/Shaiinarab/sace-roadmap-ctf) · [وب‌سایت](https://shaiinarab.github.io/sace-roadmap-ctf/) | پروژه مستقل |
 | ۱۰ | شبکه و زیرساخت | TCP/IP، subnetting، routing، DNS و مجازی‌سازی | [طرح مسیر](path-networking.md) | طرح آموزشی |
-| ۱۱ | پژوهش آکادمیک | سواد پژوهش، مرور ادبیات و مقاله‌نویسی | [Researcher](https://github.com/Shaiinarab/zand-ce-roadmap-research) | پروژه مستقل |
-| ۱۲ | انگلیسی تخصصی مهندسی کامپیوتر | مستندات، debugging، GitHub، ارتباط حرفه‌ای و مصاحبه | [CE English](https://github.com/Shaiinarab/zand-ce-course-technical-english) · [وب‌سایت](https://shaiinarab.github.io/zand-ce-course-technical-english/) | پروژه مستقل |
-| ۱۳ | روان‌شناسی سایبری و UX | رفتار دیجیتال، پژوهش UX، فناوری آموزشی و محصول مسئولانه | [Cyberpsychology Roadmap](https://github.com/Shaiinarab/zand-ce-roadmap-cyberpsychology) · [وب‌سایت](https://shaiinarab.github.io/zand-ce-roadmap-cyberpsychology/) | پروژه مستقل |
+| ۱۱ | پژوهش آکادمیک | سواد پژوهش، مرور ادبیات و مقاله‌نویسی | [Researcher](https://github.com/Shaiinarab/sace-roadmap-research) | پروژه مستقل |
+| ۱۲ | انگلیسی تخصصی مهندسی کامپیوتر | مستندات، debugging، GitHub، ارتباط حرفه‌ای و مصاحبه | [CE English](https://github.com/Shaiinarab/sace-course-technical-english) · [وب‌سایت](https://shaiinarab.github.io/sace-course-technical-english/) | پروژه مستقل |
+| ۱۳ | روان‌شناسی سایبری و UX | رفتار دیجیتال، پژوهش UX، فناوری آموزشی و محصول مسئولانه | [Cyberpsychology Roadmap](https://github.com/Shaiinarab/sace-roadmap-cyberpsychology) · [وب‌سایت](https://shaiinarab.github.io/sace-roadmap-cyberpsychology/) | پروژه مستقل |
 
 ## اتصال میان‌رشته‌ای
 

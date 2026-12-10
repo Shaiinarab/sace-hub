@@ -30,7 +30,7 @@ python3 -m http.server 8080 --directory dist
 For GitHub Pages path simulation:
 
 ```bash
-go run ./cmd/export -out dist -base-path /zand-sace -site-url https://shaiinarab.github.io/zand-ce-hub
+go run ./cmd/export -out dist -base-path /zand-sace -site-url https://shaiinarab.github.io/sace-hub
 ```
 
 ## Hosting caveat

@@ -1,4 +1,4 @@
-module github.com/Shaiinarab/zand-ce-hub
+module github.com/Shaiinarab/sace-hub
 
 go 1.27
 

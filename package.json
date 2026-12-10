@@ -1,5 +1,5 @@
 {
-  "name": "zand-ce-hub",
+  "name": "sace-hub",
   "version": "0.4.0",
   "private": true,
   "description": "Persian-first learning hub powered by Go, htmx 4 and TypeScript 7",

@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/Shaiinarab/zand-ce-hub/internal/site"
+	"github.com/Shaiinarab/sace-hub/internal/site"
 )
 
 func Handler(w http.ResponseWriter, r *http.Request) {
