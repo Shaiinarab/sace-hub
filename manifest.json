@@ -1,10 +1,10 @@
 {
   "version": "1.0",
   "created": "2026-11-16",
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "status": "draft-independent-not-institutionally-approved",
   "site": {
-    "name": "Zand CE Hub",
+    "name": "SACE Hub",
     "entrypoints": [
       "cmd/export/main.go",
       "cmd/serve/main.go",
@@ -20,7 +20,7 @@
     ],
     "stack": "go"
   },
-  "file_count_excluding_manifest": 102,
+  "file_count_excluding_manifest": 105,
   "files": [
     ".github/ISSUE_TEMPLATE/activity-proposal.md",
     ".github/ISSUE_TEMPLATE/retrospective.md",
@@ -117,9 +117,12 @@
     "public/playbook-cover.html",
     "public/playbook-diagram.html",
     "public/sace-emblem.webp",
+    "public/sace-logo.png",
+    "public/sace-logo.webp",
     "roadmap/researcher.md",
     "scripts/check-content.mjs",
     "supabase/schema.sql",
+    "todo.md",
     "tsconfig.json",
     "vercel.json",
     "web/static/site.css",
@@ -135,7 +138,7 @@
       "vercel"
     ]
   },
-  "learning_paths": 16,
+  "learning_paths": 19,
   "independent_projects": [
     "https://github.com/Shaiinarab/zand-ce-event-workshop-zero",
     "https://github.com/Shaiinarab/zand-ce-event-bootcraft",
