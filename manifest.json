@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "created": "2026-11-16",
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "status": "draft-independent-not-institutionally-approved",
   "site": {
     "name": "SACE Hub",
@@ -20,7 +20,7 @@
     ],
     "stack": "go"
   },
-  "file_count_excluding_manifest": 105,
+  "file_count_excluding_manifest": 109,
   "files": [
     ".github/ISSUE_TEMPLATE/activity-proposal.md",
     ".github/ISSUE_TEMPLATE/retrospective.md",
@@ -36,12 +36,16 @@
     "02-workshops/README.md",
     "02-workshops/curriculum.md",
     "02-workshops/gatherings.md",
+    "02-workshops/path-bioinformatics.md",
+    "02-workshops/path-biomedical.md",
     "02-workshops/path-ce-english.md",
     "02-workshops/path-ctf.md",
     "02-workshops/path-cybersecurity.md",
+    "02-workshops/path-electronics.md",
     "02-workshops/path-game-development.md",
     "02-workshops/path-iot-embedded.md",
     "02-workshops/path-networking.md",
+    "02-workshops/path-quantum.md",
     "02-workshops/path-robotics.md",
     "02-workshops/path-software-engineering.md",
     "02-workshops/safety-checklist.md",
@@ -138,7 +142,7 @@
       "vercel"
     ]
   },
-  "learning_paths": 18,
+  "learning_paths": 22,
   "independent_projects": [
     "https://github.com/Shaiinarab/sace-roadmap-everyday-ai",
     "https://github.com/Shaiinarab/sace-roadmap-web3",
