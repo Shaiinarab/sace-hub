@@ -100,8 +100,8 @@ func levelChips() string {
 }
 
 func ecosystemSVG(base string) string {
-	link := func(x int, label string) string { return fmt.Sprintf(`<a href="%s/programs/"><rect x="%d" y="18" width="128" height="44" rx="10"/><text x="%d" y="45">%s</text></a>`, base, x, x+64, label) }
-	return `<svg class="eco" viewBox="0 0 920 300" role="img" aria-label="نقشه اکوسیستم SACE: خوشه‌های مسیرها و پیوند آن‌ها">` +
+	link := func(x int, label string) string { return fmt.Sprintf(`<a href="%s/programs/" aria-hidden="true" tabindex="-1"><rect x="%d" y="18" width="128" height="44" rx="10"/><text x="%d" y="45">%s</text></a>`, base, x, x+64, label) }
+	return `<svg class="eco" viewBox="0 0 920 300" role="img" focusable="false" aria-label="نقشه اکوسیستم SACE: خوشه‌های مسیرها و پیوند آن‌ها">` +
 		`<text x="8" y="12">هوش مصنوعی و ساخت</text>` + link(8, "AI · کارگاه صفر") + link(144, "نرم‌افزار SE") + link(280, "بازی GAME") +
 		`<text x="424" y="12">سیستم‌ها و عملیات</text>` + link(424, "لینوکس LIN") + link(560, "شبکه NET") + link(696, "Special Ops") +
 		`<text x="8" y="108">امنیت و داده</text>` + link(8, "امنیت SEC") + link(144, "CTF") + link(280, "FinTech") + link(416, "Quant") + link(552, "Web3") +
