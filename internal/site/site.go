@@ -28,6 +28,10 @@ var Paths = []Path{
 	{"PSY", "cyberpsychology", "CYBERPSYCHOLOGY & UX", "Cyberpsychology · روان‌شناسی سایبری و تجربه کاربر", "رفتار انسان در محیط دیجیتال، پژوهش UX، طراحی مسئولانه، فناوری آموزشی و محصول.", "میانی؛ میان‌رشته‌ای", "پروژه مستقل", "Cyberpsychology Roadmap", "https://shaiinarab.github.io/sace-roadmap-cyberpsychology/", true},
 	{"RTD", "rtd-roadmap", "RESEARCH & TECHNOLOGY DEVELOPMENT", "RTD · پژوهش و توسعه فناوری", "از کشف مسئله و شواهد تا طراحی پژوهش، نمونه‌سازی، اعتبارسنجی و انتقال مسئولانه فناوری.", "پیشرفته؛ پژوهش و توسعه", "پروژه مستقل", "RTD Roadmap", "https://shaiinarab.github.io/sace-roadmap-rtd/", true},
 	{"ENG", "ce-english", "TECHNICAL ENGLISH", "CE English · انگلیسی مهندسی کامپیوتر", "مسیر ماژولار انگلیسی کاربردی برای مستندات، واژگان فنی، Git، نوشتن و ارائه پروژه.", "همه سطح‌ها؛ خودت سطحت را انتخاب می‌کنی", "پروژه مستقل", "CE English", "https://shaiinarab.github.io/sace-course-technical-english/", true},
+	{"QPU", "quantum-roadmap", "QUANTUM COMPUTING", "کوانتوم · محاسبات کوانتومی", "کیوبیت، گیت و مدار، درهم‌تنیدگی، نویز، Grover و VQE — کاملاً روی شبیه‌ساز محلی و بدون دسترسی به QPU.", "مبتدی با ریاضی پایه؛ از صفر", "پروژه مستقل", "Quantum Roadmap", "https://shaiinarab.github.io/sace-roadmap-quantum/", true},
+	{"BIO", "bioinformatics-roadmap", "BIOINFORMATICS", "بیوانفورماتیک · از نمونه تا داده", "جریان مرکزی، هم‌ترازی، NGS، واریانت، RNA-seq و آلفافولد؛ پل کد و آزمایشگاه زیست‌فناوری پردیس.", "مبتدی؛ زیست دبیرستان کافی است", "پروژه مستقل", "Bioinformatics Roadmap", "https://shaiinarab.github.io/sace-roadmap-bioinformatics/", true},
+	{"BME", "biomedical-roadmap", "BIOMEDICAL ENGINEERING", "مهندسی پزشکی · سیگنال و دستگاه", "ECG/EMG/EEG، پردازش سیگنال، DICOM، پوشیدنی و اعتبارسنجی؛ پژوهش و نمونه‌سازی، بدون ادعای تشخیص.", "مبتدی تا میانی؛ ایمنی مقدم است", "پروژه مستقل", "Biomedical Roadmap", "https://shaiinarab.github.io/sace-roadmap-biomedical/", true},
+	{"ELE", "electronics-roadmap", "ELECTRONICS & EMBEDDED", "الکترونیک و سیستم‌های نهفته", "بردبورد و اندازه‌گیری، آردوینو/ESP32، سنسور و پروتکل، KiCad و مدیریت انرژی؛ پایهٔ IoT، رباتیک و مهندسی پزشکی.", "مبتدی؛ با شبیه‌ساز رایگان", "پروژه مستقل", "Electronics Roadmap", "https://shaiinarab.github.io/sace-roadmap-electronics/", true},
 	{"SE", "software-engineering", "SOFTWARE", "مهندسی نرم‌افزار و برنامه‌نویسی", "از الگوریتم و Git تا وب، Backend، API، پایگاه داده، تست، CI و پروژه تیمی.", "از صفر تا پیشرفته؛ از مبتدی وارد شو", "طرح آموزشی", "طرح مسیر", "/docs/02-workshops/path-software-engineering/", false},
 	{"GAME", "game-development", "INTERACTIVE MEDIA", "بازی‌سازی و تجربه تعاملی", "طراحی بازی، Godot، Unity، ورودی، فیزیک، صدا، تست و انتشار بازی کوچک.", "از صفر؛ بازی کوچک اول", "طرح آموزشی", "طرح مسیر", "/docs/02-workshops/path-game-development/", false},
 	{"IOT", "iot-embedded", "EMBEDDED & CONNECTED", "اینترنت اشیا و سیستم‌های نهفته", "ESP32، Arduino، سنسورها، پروتکل‌ها، MQTT، داشبورد و امنیت دستگاه.", "میانی؛ سخت‌افزار پایه لازم است", "طرح آموزشی", "طرح مسیر", "/docs/02-workshops/path-iot-embedded/", false},
@@ -51,6 +55,7 @@ var bandOf = map[string][2]string{
 	"ce-english": {"all-levels", "چندسطحی"}, "software-engineering": {"beginner", "مبتدی"}, "game-development": {"beginner", "مبتدی"}, "zand-researcher": {"beginner", "مبتدی"},
 	"special-ops-roadmap": {"mid", "میانی تا پیشرفته"}, "web3-roadmap": {"mid", "میانی"}, "fintech-roadmap": {"mid", "میانی"}, "cyberpsychology": {"mid", "میانی"},
 	"iot-embedded": {"mid", "میانی"}, "robotics": {"mid", "میانی"}, "cybersecurity": {"mid", "میانی"},
+	"quantum-roadmap": {"beginner", "مبتدی با ریاضی پایه"}, "bioinformatics-roadmap": {"beginner", "مبتدی"}, "biomedical-roadmap": {"beginner", "مبتدی تا میانی"}, "electronics-roadmap": {"beginner", "مبتدی"},
 	"quant-roadmap": {"advanced", "پیشرفته"}, "rtd-roadmap": {"advanced", "پیشرفته"}, "ctf": {"advanced", "پیشرفته"},
 }
 
@@ -58,6 +63,7 @@ var catOf = map[string]string{
 	"AI": "ai", "OPS": "sys", "LIN": "sys", "WIN": "sys", "NET": "sys", "IOT": "sys", "ROB": "sys",
 	"SEC": "sec", "CTF": "sec", "WEB3": "fin", "QUANT": "fin", "FIN": "fin",
 	"SE": "web", "GAME": "web", "RES": "res", "RTD": "res", "PSY": "res", "ENG": "res",
+	"QPU": "sci", "BIO": "sci", "BME": "sci", "ELE": "sci",
 }
 
 func band(p Path) (string, string) {
@@ -87,7 +93,7 @@ func levelChips() string {
 		`<button type="button" class="chip" data-filter-group="cat" data-filter-value="ai" aria-pressed="false">هوش مصنوعی</button>` +
 		`<button type="button" class="chip" data-filter-group="cat" data-filter-value="fin" aria-pressed="false">مالی و وب۳</button>` +
 		`<button type="button" class="chip" data-filter-group="cat" data-filter-value="web" aria-pressed="false">نرم‌افزار و بازی</button>` +
-		`<button type="button" class="chip" data-filter-group="cat" data-filter-value="res" aria-pressed="false">پژوهش و مهارت</button></div>`
+		`<button type="button" class="chip" data-filter-group="cat" data-filter-value="res" aria-pressed="false">پژوهش و مهارت</button><button type="button" class="chip" data-filter-group="cat" data-filter-value="sci" aria-pressed="false">علم و مهندسی</button></div>`
 }
 
 func ecosystemSVG(base string) string {
@@ -121,19 +127,18 @@ func shell(base, title, description, body string) string {
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#021632"><meta name="description" content="%s">
-<title>%s · SACE</title><link rel="icon" type="image/webp" href="https://shaiinarab.github.io/sace-hub/assets/sace-emblem.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<title>%s · SACE</title><link rel="icon" type="image/webp" href="%s/assets/sace-emblem.webp">
+<link rel="preload" as="font" type="font/woff2" href="%s/assets/fonts/vazirmatn-variable.woff2" crossorigin>
 <link rel="stylesheet" href="%s/assets/site.css">
 <script defer src="%s/assets/htmx.min.js"></script>
 <script defer src="%s/assets/app.js"></script>
 </head><body>
 <a class="skip" href="#main">رفتن به محتوای اصلی</a>
-<header class="top"><a class="brand" href="%s/"><img class="brand-mark" src="https://shaiinarab.github.io/sace-hub/sace-logo.webp" alt="لوگوی SACE"><span><b>SACE</b><small>COMPUTER ENGINEERING</small></span></a>
-<nav aria-label="ناوبری اصلی"><a href="%s/programs/">مسیرهای یادگیری</a><a href="%s/docs/">کتابخانه اسناد</a><a href="%s/roadmap/">نقشه راه</a><a href="%s/quiz/">آزمون مسیر‌یابی</a><a href="https://shaiinarab.github.io/sace-calendar/">تقویم شمسی</a><a class="nav-cta" href="https://github.com/Shaiinarab/sace-hub">مشارکت در GitHub ↗</a></nav></header>
+<header class="top"><a class="brand" href="%s/"><img class="brand-mark" src="%s/sace-logo.webp" alt="لوگوی SACE"><span><b>SACE</b><small>COMPUTER ENGINEERING</small></span></a>
+<nav aria-label="ناوبری اصلی"><a href="%s/programs/">مسیرهای یادگیری</a><a href="%s/docs/">کتابخانه اسناد</a><a href="%s/roadmap/">نقشه راه</a><a href="%s/quiz/">آزمون مسیر‌یابی</a><a href="%s/workshops/">کارگاه‌ها و رأی‌گیری</a><a href="https://shaiinarab.github.io/sace-calendar/">تقویم شمسی</a><a class="nav-cta" href="https://github.com/Shaiinarab/sace-hub">مشارکت در GitHub ↗</a></nav></header>
 <main id="main">%s</main>
 <footer class="footer"><div><b>SACE · SCIENTIFIC ASSOCIATION</b><p>درگاه مستقل یادگیری، مسیرهای تخصصی و پروژه‌های انجمن علمی مهندسی کامپیوتر (SACE)</p></div><div class="footer-links"><a href="%s/programs/">مسیرها</a><a href="%s/docs/">اسناد</a><a href="https://shaiinarab.github.io/sace-calendar/">تقویم</a><a href="https://github.com/Shaiinarab/sace-hub">مخزن پروژه</a></div><p class="fine">SACE یعنی انجمن علمی مستقل دانشجویان مهندسی کامپیوتر؛ نماینده گروه آموزشی هیچ مؤسسه‌ای نیستیم و این را شفاف می‌گوییم. وضعیت برنامه‌ها پیشنهادی است و به‌معنی تصویب رسمی یا وابستگی به ACM/IEEE نیست.</p></footer>
-</body></html>`, esc(description), esc(title), base, base, base, base, base, base, base, base, body, base, base)
+</body></html>`, esc(description), esc(title), base, base, base, base, base, base, base, base, base, base, base, base, body, base, base)
 }
 func card(p Path, base string) string {
 	target := href(base, p.Href)
@@ -162,7 +167,10 @@ func Export(root, out, base, siteURL string) error {
 		data []byte
 	}
 	var assets []asset
-	for _, spec := range []struct{ source, name string }{{"site.css", "site.css"}, {"js/app.js", "app.js"}, {"../../vendor/htmx/htmx.min.js", "htmx.min.js"}} {
+	for _, spec := range []struct{ source, name string }{{"site.css", "site.css"}, {"js/app.js", "app.js"}, {"../../vendor/htmx/htmx.min.js", "htmx.min.js"},
+		{"../../vendor/fonts/vazirmatn-variable.woff2", "fonts/vazirmatn-variable.woff2"},
+		{"../../vendor/fonts/space-mono-400.ttf", "fonts/space-mono-400.ttf"},
+		{"../../vendor/fonts/space-mono-700.ttf", "fonts/space-mono-700.ttf"}} {
 		src := filepath.Join(root, "web", "static", filepath.FromSlash(spec.source))
 		data, err := os.ReadFile(src)
 		if err != nil {
@@ -241,11 +249,55 @@ func Export(root, out, base, siteURL string) error {
 	roadmapBody := fmt.Sprintf(`<section class="doc-hero"><p class="eyebrow mono">OPERATIONS / ROADMAP</p><h1>نقشه راه <em>مرحله‌ای</em></h1><p class="hero-lead">این نقشه پیشنهادی و نسبی است؛ زمان‌بندی با امتحانات، مسئولیت‌ها و مجوزها تنظیم می‌شود.</p></section><article class="prose">%s</article>`, markdown(string(roadmap)))
 	if err := write(out,"roadmap/index.html",shell(base,"نقشه راه","نقشه راه مرحله‌ای انجمن",roadmapBody)); err != nil { return err }
 
+
+	// /workshops/ — vote-ready catalogue: paths x workshops x proposed events.
+	var newPathCards strings.Builder
+	for _, p := range Paths {
+		if p.Code == "QPU" || p.Code == "BIO" || p.Code == "BME" || p.Code == "ELE" { newPathCards.WriteString(card(p, base)) }
+	}
+	var workshopDocs strings.Builder
+	if entries, err := os.ReadDir(filepath.Join(root, "02-workshops")); err == nil {
+		for _, e := range entries {
+			if e.IsDir() || !strings.HasSuffix(e.Name(), ".md") { continue }
+			slug := strings.TrimSuffix(e.Name(), ".md")
+			raw, rerr := os.ReadFile(filepath.Join(root, "02-workshops", e.Name()))
+			if rerr != nil { continue }
+			title := slug
+			for _, line := range strings.Split(string(raw), "\n") { if strings.HasPrefix(line, "# ") { title = strings.TrimSpace(strings.TrimPrefix(line, "# ")); break } }
+			workshopDocs.WriteString(fmt.Sprintf(`<a class="doc-link" href="%s"><span>02-workshops</span><b>%s</b><i>خواندن ←</i></a>`, esc(href(base, "/docs/02-workshops/"+slug+"/")), esc(title)))
+		}
+	}
+	type idea struct{ Title, Format, Band, Why string }
+	ideas := []idea{
+		{"بوتکمپ کوانتوم با شبیه‌ساز", "بوتکمپ ۳ روزه", "مبتدی با ریاضی پایه", "بدون QPU و بدون هزینه؛ خروجی هر تیم یک نوت‌بوک بازتولیدپذیر."},
+		{"پل نمونه تا داده", "سری کارگاه مشترک", "مبتدی تا میانی", "آزمایشگاه زیست‌فناوری + کامپیوتر: یک نمونهٔ واقعی تا گزارش تحلیل."},
+		{"لابراتوار سیگنال زیستی", "کارگاه ۲ روزه", "میانی", "ECG/EMG با AD8232 و دادهٔ PhysioNet؛ ایمنی و اعتبارسنجی."},
+		{"الکترونیک بدون آزمایشگاه", "سری ۴ جلسه‌ای", "مبتدی", "Wokwi/Tinkercad تا KiCad؛ ساخت گرهٔ IoT با قطعات کم‌هزینه."},
+		{"AI برای گردش‌کار پژوهش", "کارگاه یک‌روزه", "همه سطوح", "از جست‌وجوی ادبیات تا ارزیابی خروجی؛ با ابزارهای آزاد."},
+		{"امنیت خط لوله و زنجیرهٔ تأمین", "کارگاه ۲ روزه", "میانی تا پیشرفته", "SBOM، امضای بسته، CI امن؛ روی مخزن واقعی."},
+		{"دادهٔ شهر و محیط", "رویداد داده‌باز", "میانی", "دادهٔ آزاد شهری شیراز؛ تحلیل و داشبورد عمومی."},
+		{"وب مقاوم و آفلاین", "کارگاه یک‌روزه", "مبتدی", "سایت/سرویس مستقل، کش و کار بدون اینترنت پایدار."},
+		{"حاکمیت دادهٔ سلامت", "نشست تخصصی", "پیشرفته", "رضایت، گمنام‌سازی و مرز پژوهش/بالین با همکاری مهندسی پزشکی."},
+		{"شبکهٔ کوچک واقعی", "کارگاه عملی", "مبتدی تا میانی", "از شبیه‌ساز تا روتر خانه/خوابگاه با مجوز."},
+		{"انگلیسی فنی در کار واقعی", "سری ۶ جلسه‌ای", "همه سطوح", "Issue، review و ارائه؛ خروجی: یک PR مستندشده."},
+		{"مهارت مطالعهٔ مقاله", "کارگاه ۳ جلسه‌ای", "مبتدی", "خواندن ساختاریافته، ارزیابی شواهد و خلاصهٔ یک‌صفحه‌ای."},
+	}
+	var ideaRows strings.Builder
+	for i, it := range ideas {
+		ideaRows.WriteString(fmt.Sprintf(`<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>`, faNum(i+1), esc(it.Title), esc(it.Format), esc(it.Band), esc(it.Why)))
+	}
+	workshopBody := fmt.Sprintf(`<section class="page-hero"><p class="eyebrow mono">WORKSHOPS / VOTE-READY CATALOGUE</p><h1>کارگاه‌ها و رویدادها<br><em>برای رأی‌گیری شما.</em></h1><p class="hero-lead">این صفحه فهرست چیزهایی است که <b>می‌توانیم</b> برگزار کنیم، نه چیزهایی که تصویب شده‌اند. هر مورد با قالب، سطح ورود و ابزار آزادش نوشته شده تا انتخاب آگاهانه باشد. رأی‌گیری در issue مخزن انجام می‌شود؛ واکنش 👍 روی هر مورد = تقاضا.</p><p><a class="button primary" href="https://github.com/Shaiinarab/sace-hub/issues">رأی‌دادن در GitHub ←</a> <a class="button ghost" href="%s/programs/">کاتالوگ مسیرها</a></p></section>
+<section class="section"><div class="section-head"><div><p class="eyebrow mono">NEW PATHS / 04</p><h2>مسیرهای تازه اضافه‌شده</h2></div></div><p class="muted">این چهار مسیر تازه با همان استاندارد ساخته شده‌اند: کارت شروع، آزمون تشخیصی مرحله‌ای و مسیر ادامه. هر کدام روی ابزار آزاد و بدون هزینه بنا شده‌اند.</p><div class="path-grid">%s</div></section>
+<section class="section"><div class="section-head"><div><p class="eyebrow mono">PROPOSED EVENTS / %s</p><h2>رویدادهای پیشنهادی</h2></div></div><p class="muted">هیچ‌کدام قطعی نیست. ترتیب اجرا را رأی شما تعیین می‌کند؛ موارد با پیش‌نیاز کمتر اولویت اجرایی بالاتری دارند.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>عنوان</th><th>قالب</th><th>سطح ورود</th><th>چرا این رویداد</th></tr></thead><tbody>%s</tbody></table></div></section>
+<section class="section"><div class="section-head"><div><p class="eyebrow mono">WORKSHOP DOCUMENTS</p><h2>طرح‌های کارگاهی موجود</h2></div></div><div class="doc-list">%s</div></section>
+<section class="section"><div class="section-head"><div><p class="eyebrow mono">HOW VOTING WORKS</p><h2>رأی‌گیری چطور کار می‌کند</h2></div></div><div class="sace-links"><div class="sace-link"><b>۱. یک issue برای هر رویداد</b><span>هر رویداد یک issue جدا دارد؛ 👍 یعنی «این را می‌خواهم».</span></div><div class="sace-link"><b>۲. آستانهٔ اجرا</b><span>رویدادی که رأی کافی بگیرد، وارد تقویم می‌شود؛ بقیه در فهرست انتظار می‌مانند.</span></div><div class="sace-link"><b>۳. شفافیت کامل</b><span>نتیجه و ظرفیت هر رویداد عمومی اعلام می‌شود؛ رأی شما ذخیرهٔ شخصی ندارد.</span></div></div></section>`, base, newPathCards.String(), faNum(len(ideas)), ideaRows.String(), workshopDocs.String())
+	if err := write(out, "workshops/index.html", shell(base, "کارگاه‌ها و رأی‌گیری", "کاتالوگ آمادهٔ رأی‌گیری کارگاه‌ها، رویدادها و مسیرهای تازهٔ SACE", workshopBody)); err != nil { return err }
+
 	notFound := fmt.Sprintf(`<section class="page-hero"><p class="eyebrow mono">404 / NOT FOUND</p><h1>این مسیر پیدا نشد.</h1><p class="hero-lead">احتمالاً لینک قدیمی است یا آدرس را اشتباه وارد کرده‌اید.</p><a class="button primary" href="%s">بازگشت به خانه</a></section>`, href(base, ""))
 	if err := write(out,"404.html",shell(base,"صفحه پیدا نشد","صفحه موردنظر پیدا نشد",notFound)); err != nil { return err }
 
 	var urls []string
-	urls = append(urls, siteURL+"/", siteURL+"/programs/", siteURL+"/docs/", siteURL+"/roadmap/", siteURL+"/quiz/")
+	urls = append(urls, siteURL+"/", siteURL+"/programs/", siteURL+"/docs/", siteURL+"/roadmap/", siteURL+"/quiz/", siteURL+"/workshops/")
 	for _, group := range groups {
 		entries,_ := os.ReadDir(filepath.Join(root,group))
 		for _, e := range entries { if !e.IsDir() && strings.HasSuffix(e.Name(),".md") { urls=append(urls,siteURL+"/docs/"+group+"/"+strings.TrimSuffix(e.Name(),".md")+"/") } }

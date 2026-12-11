@@ -16,6 +16,9 @@ func fixtureRoot(t *testing.T, withJS bool) string {
 	files := map[string]string{
 		"web/static/site.css":             "body{}",
 		"vendor/htmx/htmx.min.js":         "// vendored htmx (test fixture)\n",
+		"vendor/fonts/vazirmatn-variable.woff2": "wOF2-fixture",
+		"vendor/fonts/space-mono-400.ttf":       "ttf-fixture",
+		"vendor/fonts/space-mono-700.ttf":       "ttf-fixture",
 		"00-governance/90-day-roadmap.md": "# Roadmap\n\nphase one\n",
 	}
 	if withJS {
@@ -76,6 +79,9 @@ func TestExportProducesEveryRoute(t *testing.T) {
 		"assets/site.css",
 		"assets/app.js",
 		"assets/htmx.min.js",
+		"assets/fonts/vazirmatn-variable.woff2",
+		"assets/fonts/space-mono-400.ttf",
+		"workshops/index.html",
 	}
 	for _, rel := range required {
 		if info, err := os.Stat(filepath.Join(out, filepath.FromSlash(rel))); err != nil || info.Size() == 0 {
