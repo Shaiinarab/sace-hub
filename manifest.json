@@ -20,7 +20,7 @@
     ],
     "stack": "go"
   },
-  "file_count_excluding_manifest": 109,
+  "file_count_excluding_manifest": 111,
   "files": [
     ".github/ISSUE_TEMPLATE/activity-proposal.md",
     ".github/ISSUE_TEMPLATE/retrospective.md",
@@ -38,8 +38,10 @@
     "02-workshops/gatherings.md",
     "02-workshops/path-bioinformatics.md",
     "02-workshops/path-biomedical.md",
+    "02-workshops/path-ai.md",
     "02-workshops/path-ce-english.md",
     "02-workshops/path-ctf.md",
+    "02-workshops/path-cloud.md",
     "02-workshops/path-cybersecurity.md",
     "02-workshops/path-electronics.md",
     "02-workshops/path-game-development.md",
@@ -142,7 +144,7 @@
       "vercel"
     ]
   },
-  "learning_paths": 22,
+  "learning_paths": 24,
   "independent_projects": [
     "https://github.com/Shaiinarab/sace-roadmap-everyday-ai",
     "https://github.com/Shaiinarab/sace-roadmap-web3",

@@ -32,6 +32,8 @@ var Paths = []Path{
 	{"BIO", "bioinformatics-roadmap", "BIOINFORMATICS", "بیوانفورماتیک · از نمونه تا داده", "جریان مرکزی، هم‌ترازی، NGS، واریانت، RNA-seq و آلفافولد؛ پل کد و آزمایشگاه زیست‌فناوری پردیس.", "مبتدی؛ زیست دبیرستان کافی است", "پروژه مستقل", "Bioinformatics Roadmap", "https://shaiinarab.github.io/sace-roadmap-bioinformatics/", true},
 	{"BME", "biomedical-roadmap", "BIOMEDICAL ENGINEERING", "مهندسی پزشکی · سیگنال و دستگاه", "ECG/EMG/EEG، پردازش سیگنال، DICOM، پوشیدنی و اعتبارسنجی؛ پژوهش و نمونه‌سازی، بدون ادعای تشخیص.", "مبتدی تا میانی؛ ایمنی مقدم است", "پروژه مستقل", "Biomedical Roadmap", "https://shaiinarab.github.io/sace-roadmap-biomedical/", true},
 	{"ELE", "electronics-roadmap", "ELECTRONICS & EMBEDDED", "الکترونیک و سیستم‌های نهفته", "بردبورد و اندازه‌گیری، آردوینو/ESP32، سنسور و پروتکل، KiCad و مدیریت انرژی؛ پایهٔ IoT، رباتیک و مهندسی پزشکی.", "مبتدی؛ با شبیه‌ساز رایگان", "پروژه مستقل", "Electronics Roadmap", "https://shaiinarab.github.io/sace-roadmap-electronics/", true},
+	{"AIM", "ai-roadmap", "AI & MACHINE LEARNING", "هوش مصنوعی · از داده تا سرویس", "پایتون و داده، ریاضی به‌اندازهٔ نیاز، یادگیری نظارت‌شده، ارزیابی صادقانه، شبکهٔ عصبی، ترنسفورمر، RAG و عامل‌ها؛ بدون GPU هم اجرا می‌شود.", "مبتدی؛ پایتون مقدماتی", "پروژه مستقل", "AI Roadmap", "https://shaiinarab.github.io/sace-roadmap-ai/", true},
+	{"CLD", "cloud-roadmap", "CLOUD & INFRASTRUCTURE", "ابر و زیرساخت · با فرض ایران", "لینوکس و شبکه، کانتینر، آینه‌های داخلی و رجیستری خصوصی، compose تا k3s، CI/CD، پایش و SLO، بکاپ و بازیابی واقعی.", "مبتدی تا میانی", "پروژه مستقل", "Cloud Roadmap", "https://shaiinarab.github.io/sace-roadmap-cloud/", true},
 	{"SE", "software-engineering", "SOFTWARE", "مهندسی نرم‌افزار و برنامه‌نویسی", "از الگوریتم و Git تا وب، Backend، API، پایگاه داده، تست، CI و پروژه تیمی.", "از صفر تا پیشرفته؛ از مبتدی وارد شو", "طرح آموزشی", "طرح مسیر", "/docs/02-workshops/path-software-engineering/", false},
 	{"GAME", "game-development", "INTERACTIVE MEDIA", "بازی‌سازی و تجربه تعاملی", "طراحی بازی، Godot، Unity، ورودی، فیزیک، صدا، تست و انتشار بازی کوچک.", "از صفر؛ بازی کوچک اول", "طرح آموزشی", "طرح مسیر", "/docs/02-workshops/path-game-development/", false},
 	{"IOT", "iot-embedded", "EMBEDDED & CONNECTED", "اینترنت اشیا و سیستم‌های نهفته", "ESP32، Arduino، سنسورها، پروتکل‌ها، MQTT، داشبورد و امنیت دستگاه.", "میانی؛ سخت‌افزار پایه لازم است", "طرح آموزشی", "طرح مسیر", "/docs/02-workshops/path-iot-embedded/", false},
@@ -55,6 +57,7 @@ var bandOf = map[string][2]string{
 	"ce-english": {"all-levels", "چندسطحی"}, "software-engineering": {"beginner", "مبتدی"}, "game-development": {"beginner", "مبتدی"}, "zand-researcher": {"beginner", "مبتدی"},
 	"special-ops-roadmap": {"mid", "میانی تا پیشرفته"}, "web3-roadmap": {"mid", "میانی"}, "fintech-roadmap": {"mid", "میانی"}, "cyberpsychology": {"mid", "میانی"},
 	"iot-embedded": {"mid", "میانی"}, "robotics": {"mid", "میانی"}, "cybersecurity": {"mid", "میانی"},
+	"ai-roadmap": {"beginner", "مبتدی"}, "cloud-roadmap": {"beginner", "مبتدی تا میانی"},
 	"quantum-roadmap": {"beginner", "مبتدی با ریاضی پایه"}, "bioinformatics-roadmap": {"beginner", "مبتدی"}, "biomedical-roadmap": {"beginner", "مبتدی تا میانی"}, "electronics-roadmap": {"beginner", "مبتدی"},
 	"quant-roadmap": {"advanced", "پیشرفته"}, "rtd-roadmap": {"advanced", "پیشرفته"}, "ctf": {"advanced", "پیشرفته"},
 }
@@ -63,7 +66,7 @@ var catOf = map[string]string{
 	"AI": "ai", "OPS": "sys", "LIN": "sys", "WIN": "sys", "NET": "sys", "IOT": "sys", "ROB": "sys",
 	"SEC": "sec", "CTF": "sec", "WEB3": "fin", "QUANT": "fin", "FIN": "fin",
 	"SE": "web", "GAME": "web", "RES": "res", "RTD": "res", "PSY": "res", "ENG": "res",
-	"QPU": "sci", "BIO": "sci", "BME": "sci", "ELE": "sci",
+	"QPU": "sci", "BIO": "sci", "BME": "sci", "ELE": "sci", "AIM": "ai", "CLD": "sys",
 }
 
 func band(p Path) (string, string) {
