@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "created": "2026-11-16",
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "status": "draft-independent-not-institutionally-approved",
   "site": {
     "name": "SACE Hub",
@@ -20,7 +20,7 @@
     ],
     "stack": "go"
   },
-  "file_count_excluding_manifest": 120,
+  "file_count_excluding_manifest": 122,
   "files": [
     ".github/ISSUE_TEMPLATE/activity-proposal.md",
     ".github/ISSUE_TEMPLATE/retrospective.md",
@@ -112,12 +112,14 @@
     "components/hub/site-footer.tsx",
     "components/hub/site-header.tsx",
     "components/hub/terminal.tsx",
+    "data/curriculum.json",
     "docs/architecture-v0.4.md",
     "docs/ci-verification.md",
     "docs/deployment.md",
     "docs/hub-build-spec.md",
     "go.mod",
     "go.sum",
+    "internal/site/curriculum.go",
     "internal/site/export_test.go",
     "internal/site/pages.go",
     "internal/site/site.go",

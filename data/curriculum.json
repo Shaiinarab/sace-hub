@@ -1,0 +1,94 @@
+{
+  "version": "1.0",
+  "updated": "2026-12-13",
+  "status": "proposal-not-institutionally-approved",
+  "note": "The machine-readable spine of the SACE self-taught system. One node per learning track; relations are the prereqs/feeds edges. The 4-year sequence is the semester field, not a separate document. Read by internal/site (the /plan/ page) and by check-content.mjs.",
+  "years": [
+    {
+      "year": 1,
+      "role": "پایه و انتخاب",
+      "commit": "یک مسیر پایه + آزمون مسیریابی",
+      "output": "یک ابزار کوچک که نفر بعد هم بتواند اجرا کند",
+      "courses": ["مبانی برنامه‌نویسی", "ریاضی عمومی", "آزمایشگاه کامپیوتر"]
+    },
+    {
+      "year": 2,
+      "role": "عمق",
+      "commit": "انتخاب یک حوزه از میان چهار خوشه + یک مسیر فرعی",
+      "output": "یک پروژه با اندازه‌گیری، و فهرست چیزهایی که شکست خورد",
+      "courses": ["ساختمان داده", "پایگاه داده", "سیستم‌عامل"]
+    },
+    {
+      "year": 3,
+      "role": "تیم",
+      "commit": "یک پروژه تیمی با نقش مشخص + نگهداری یک مسیر",
+      "output": "یک سرویس یا دستگاه که بدون تو هم جلو می‌رود",
+      "courses": ["مهندسی نرم‌افزار", "شبکه", "درس تخصصی حوزه"]
+    },
+    {
+      "year": 4,
+      "role": "تحویل",
+      "commit": "پروژه پایانی + یک جلسه آموزش برای نفر بعد",
+      "output": "یک اثر عمومی و یک حلقهٔ یادگیری که خودش را ادامه می‌دهد",
+      "courses": ["پروژه پایانی", "کارآموزی"]
+    }
+  ],
+  "rungs": [
+    {
+      "rung": 0,
+      "name": "یادگیرنده",
+      "fa": "یادگیرنده",
+      "earn": "شروع هر مسیر",
+      "duty": "یک خروجی قابل نمایش در هر مرحله؛ حضور در حلقه اجباری نیست"
+    },
+    {
+      "rung": 1,
+      "name": "همراه",
+      "fa": "همراه",
+      "earn": "دو مرحله تمام‌شده + یک بازبینی برای نفر دیگر",
+      "duty": "پاسخ به پرسش‌های حلقه؛ نه تدریس، فقط همراهی در همان مسیری که خودش رفته"
+    },
+    {
+      "rung": 2,
+      "name": "تسهیلگر",
+      "fa": "تسهیل‌گر",
+      "earn": "یک خروجی سالانه منتشرشده + سه بازبینی",
+      "duty": "اداره یک حلقه شش‌هفته‌ای روی یک مرحله؛ نوشتن صورت‌جلسه و تحویل‌ها"
+    },
+    {
+      "rung": 3,
+      "name": "نگه‌دار",
+      "fa": "نگه‌دار",
+      "earn": "یک حلقهٔ کامل‌شده + یک تغییر ادغام‌شده در مخزن مسیر",
+      "duty": "مالکیت به‌روزبودن یک مسیر: لینک‌ها، نسخه ابزار، و تربیت تسهیلگر بعدی"
+    }
+  ],
+  "tracks": [
+    {"id":"linux-roadmap","code":"LIN","title":"لینوکس","category":"OPERATING SYSTEMS","band":"beginner","year":1,"semesters":["both"],"status":"repo","prereqs":[],"feeds":["networking","cloud-roadmap","special-ops-roadmap","cybersecurity"],"circle":"حلقهٔ ماشین: شش هفته، هر هفته یک زیرسیستم","output":"یک سرور آزمایشگاهی که از صفر بالا می‌آید"},
+    {"id":"windows-roadmap","code":"WIN","title":"ویندوز","category":"OPERATING SYSTEMS","band":"beginner","year":1,"semesters":["both"],"status":"repo","prereqs":[],"feeds":["networking","cybersecurity"],"circle":"حلقهٔ اکوسیستم: PowerShell و مدیریت","output":"یک ماشین مدیریت‌شده با Group Policy"},
+    {"id":"software-engineering","code":"SE","title":"مهندسی نرم‌افزار","category":"SOFTWARE","band":"beginner","year":1,"semesters":["both"],"status":"repo","prereqs":[],"feeds":["ai-roadmap","cloud-roadmap","game-development","data-sql","special-ops-roadmap","fintech-roadmap","robotics"],"circle":"حلقهٔ ساخت: هر هفته یک تحویل روی مخزن مشترک","output":"یک برنامه با تست، CI و README که غریبه هم اجرا کند"},
+    {"id":"ce-english","code":"ENG","title":"انگلیسی تخصصی","category":"TECHNICAL ENGLISH","band":"all-levels","year":1,"semesters":["both"],"status":"repo","prereqs":[],"feeds":["zand-researcher","rtd-roadmap","special-ops-roadmap"],"circle":"حلقهٔ خواندن: هر هفته یک صفحه مستند واقعی","output":"یک README و یک ارائهٔ فنی به انگلیسی"},
+    {"id":"networking","code":"NET","title":"شبکه","category":"NETWORKS & INFRA","band":"beginner","year":1,"semesters":["2"],"status":"repo","prereqs":["linux-roadmap"],"feeds":["cybersecurity","cloud-roadmap","iot-embedded","special-ops-roadmap"],"circle":"حلقهٔ بسته: یک بسته از مبدأ تا مقصد را دنبال کن","output":"یک شبکهٔ کوچک با DNS و فایروال مستند"},
+    {"id":"data-sql","code":"DAT","title":"داده و SQL","category":"DATA & SQL","band":"beginner","year":1,"semesters":["2"],"status":"repo","prereqs":[],"feeds":["ai-roadmap","quant-roadmap","fintech-roadmap","bioinformatics-roadmap","rtd-roadmap","cyberpsychology"],"circle":"حلقهٔ داده: یک سؤال، یک مجموعه‌داده، یک نمودار","output":"یک گزارش داده که کسی بر اساسش تصمیم بگیرد"},
+    {"id":"everyday-ai","code":"AI","title":"کارگاه صفر · AI روزمره","category":"AI & INTELLIGENCE","band":"all-levels","year":1,"semesters":["both"],"status":"repo","prereqs":[],"feeds":["ai-roadmap","cyberpsychology","rtd-roadmap"],"circle":"حلقهٔ استفادهٔ مسئولانه: ابزار، مرز، ارزیابی","output":"یک ابزار کوچک ساخته‌شده با مدل و یک سیاست استفاده"},
+    {"id":"ai-roadmap","code":"AIM","title":"یادگیری ماشین","category":"AI & MACHINE LEARNING","band":"beginner","year":2,"semesters":["1","2"],"status":"repo","prereqs":["software-engineering","data-sql"],"feeds":["special-ops-roadmap","cloud-roadmap","bioinformatics-roadmap","rtd-roadmap"],"circle":"حلقهٔ مدل: هر دو هفته یک ارزیابی","output":"یک سرویس با مجموعه آزمون و گزارش شکست"},
+    {"id":"cloud-roadmap","code":"CLD","title":"ابر و زیرساخت","category":"CLOUD & INFRASTRUCTURE","band":"beginner","year":2,"semesters":["1","2"],"status":"repo","prereqs":["linux-roadmap","networking"],"feeds":["special-ops-roadmap","cybersecurity"],"circle":"حلقهٔ استقرار: هر هفته یک سرویس بالا و پایین","output":"یک سرویس با بکاپ و بازیابی تمرین‌شده"},
+    {"id":"game-development","code":"GAME","title":"بازی‌سازی","category":"INTERACTIVE MEDIA","band":"beginner","year":2,"semesters":["1","2"],"status":"repo","prereqs":["software-engineering"],"feeds":["cyberpsychology","ai-roadmap"],"circle":"حلقهٔ بازی: هر دو هفته یک بازی قابل بازی","output":"یک بازی کوچک منتشرشده با صفحه و بازخورد"},
+    {"id":"cybersecurity","code":"SEC","title":"امنیت سایبری","category":"CYBER DEFENSE","band":"mid","year":2,"semesters":["1","2"],"status":"proposal","prereqs":["networking","linux-roadmap"],"feeds":["ctf","special-ops-roadmap"],"circle":"حلقهٔ دفاع: یک سیستم را سخت کن، بعد بشکن","output":"یک گزارش ارزیابی با مدل تهدید"},
+    {"id":"quant-roadmap","code":"QUANT","title":"مالی کمی","category":"QUANTITATIVE FINANCE","band":"advanced","year":2,"semesters":["2"],"status":"repo","prereqs":["data-sql"],"feeds":["fintech-roadmap","rtd-roadmap"],"circle":"حلقهٔ اعتبارسنجی: یک ادعا، یک آزمون بیرون‌نمونه","output":"یک پژوهش با تقسیم زمانی و گزارش خطا"},
+    {"id":"fintech-roadmap","code":"FIN","title":"فین‌تک","category":"FINTECH & STARTUPS","band":"mid","year":2,"semesters":["2"],"status":"repo","prereqs":["data-sql"],"feeds":["special-ops-roadmap"],"circle":"حلقهٔ محصول: یک مسئله واقعی، یک نمونه","output":"یک نمونهٔ محصول با مصاحبهٔ کاربر"},
+    {"id":"bioinformatics-roadmap","code":"BIO","title":"بیوانفورماتیک","category":"BIOINFORMATICS","band":"beginner","year":2,"semesters":["1","2"],"status":"repo","prereqs":["data-sql"],"feeds":["rtd-roadmap"],"circle":"حلقهٔ نمونه: از فایل خام تا واریانت","output":"یک خط لولهٔ بازتولیدپذیر روی دادهٔ آزاد"},
+    {"id":"electronics-roadmap","code":"ELE","title":"الکترونیک","category":"ELECTRONICS & EMBEDDED","band":"beginner","year":2,"semesters":["1","2"],"status":"repo","prereqs":[],"feeds":["iot-embedded","robotics","biomedical-roadmap"],"circle":"حلقهٔ برد: هر دو هفته یک مدار اندازه‌گیری‌شده","output":"یک برد با اندازه‌گیری و گزارش خطا"},
+    {"id":"biomedical-roadmap","code":"BME","title":"مهندسی پزشکی","category":"BIOMEDICAL ENGINEERING","band":"beginner","year":3,"semesters":["1","2"],"status":"repo","prereqs":["electronics-roadmap"],"feeds":["rtd-roadmap"],"circle":"حلقهٔ سیگنال: از الکترود تا گزارش","output":"یک زنجیرهٔ اندازه‌گیری با مرز اخلاقی مستند"},
+    {"id":"iot-embedded","code":"IOT","title":"اینترنت اشیا","category":"EMBEDDED & CONNECTED","band":"mid","year":3,"semesters":["1","2"],"status":"proposal","prereqs":["electronics-roadmap","networking"],"feeds":["special-ops-roadmap"],"circle":"حلقهٔ دستگاه: یک دستگاه متصل و پایدار","output":"یک دستگاه با داشبورد و امنیت پایه"},
+    {"id":"robotics","code":"ROB","title":"روباتیک","category":"ROBOTICS","band":"mid","year":3,"semesters":["1","2"],"status":"proposal","prereqs":["electronics-roadmap","software-engineering"],"feeds":["rtd-roadmap"],"circle":"حلقهٔ حرکت: یک رفتار، ایمن و تکرارپذیر","output":"یک ربات شبیه‌سازی‌شده با حرکت مستند"},
+    {"id":"quantum-roadmap","code":"QPU","title":"محاسبات کوانتومی","category":"QUANTUM COMPUTING","band":"beginner","year":3,"semesters":["1","2"],"status":"repo","prereqs":[],"feeds":["rtd-roadmap"],"circle":"حلقهٔ مدار: هر هفته یک مدار روی شبیه‌ساز","output":"یک الگوریتم شبیه‌سازی‌شده با تحلیل نویز"},
+    {"id":"special-ops-roadmap","code":"OPS","title":"عملیات ویژه","category":"DEVOPS & OPERATIONS","band":"mid","year":3,"semesters":["1","2"],"status":"repo","prereqs":["cloud-roadmap","software-engineering"],"feeds":["rtd-roadmap"],"circle":"حلقهٔ قابلیت اطمینان: یک سیستم را بشکن و برگردان","output":"یک سرویس با SLO، پایش و پس‌مرگی نوشته‌شده"},
+    {"id":"web3-roadmap","code":"WEB3","title":"Web3 و DeFi","category":"BLOCKCHAIN & DEFI","band":"mid","year":3,"semesters":["2"],"status":"repo","prereqs":["software-engineering"],"feeds":["cybersecurity"],"circle":"حلقهٔ پروتکل: یک قرارداد، یک حمله، یک اصلاح","output":"یک قرارداد آزمایشی با گزارش آسیب‌پذیری"},
+    {"id":"ctf","code":"CTF","title":"فتح پرچم","category":"SECURITY CHALLENGES","band":"advanced","year":3,"semesters":["1","2"],"status":"repo","prereqs":["cybersecurity"],"feeds":[],"circle":"حلقهٔ چالش: یک دسته در ماه، در محیط مجاز","output":"یک writeup منتشرشده"},
+    {"id":"cyberpsychology","code":"PSY","title":"روان‌شناسی سایبری","category":"CYBERPSYCHOLOGY & UX","band":"mid","year":3,"semesters":["1","2"],"status":"repo","prereqs":["data-sql"],"feeds":["rtd-roadmap"],"circle":"حلقهٔ تجربه: یک مصاحبه، یک اصلاح طراحی","output":"یک مطالعهٔ کوچک UX با رضایت‌نامه"},
+    {"id":"zand-researcher","code":"RES","title":"مهارت پژوهش","category":"RESEARCH & ACADEMIC SKILLS","band":"beginner","year":4,"semesters":["1","2"],"status":"repo","prereqs":["ce-english"],"feeds":["rtd-roadmap"],"circle":"حلقهٔ خواندن مقاله: یک مقاله در هفته","output":"یک مرور کوتاه با فهرست منابع"},
+    {"id":"rtd-roadmap","code":"RTD","title":"پژوهش و توسعه فناوری","category":"RESEARCH & TECHNOLOGY DEVELOPMENT","band":"advanced","year":4,"semesters":["1","2"],"status":"repo","prereqs":["zand-researcher"],"feeds":[],"circle":"حلقهٔ انتقال: از نمونه به کاربرد مسئولانه","output":"یک بستهٔ اعتبارسنجی و انتقال"},
+    {"id":"math-foundations","code":"MTH","title":"ریاضی مهندسی","category":"MATHEMATICS","band":"beginner","year":1,"semesters":["1","2"],"status":"proposal","prereqs":[],"feeds":["ai-roadmap","quantum-roadmap","quant-roadmap","rtd-roadmap"],"circle":"حلقهٔ ریاضی: یک مسئله در هفته، با کد","output":"یک دفتر محاسبات با اثبات شهودی"}
+  ]
+}

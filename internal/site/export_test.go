@@ -13,7 +13,19 @@ import (
 func fixtureRoot(t *testing.T, withJS bool) string {
 	t.Helper()
 	root := t.TempDir()
+	// The curriculum graph is a required input of Export (it renders /plan/),
+	// so the fixture carries a small valid one: one edge, all four years.
+	curriculumFixture := `{"version":"1.0","years":[` +
+		`{"year":1,"role":"پایه","commit":"یک تعهد","output":"یک خروجی"},` +
+		`{"year":2,"role":"عمق","commit":"یک تعهد","output":"یک خروجی"},` +
+		`{"year":3,"role":"تیم","commit":"یک تعهد","output":"یک خروجی"},` +
+		`{"year":4,"role":"تحویل","commit":"یک تعهد","output":"یک خروجی"}],` +
+		`"rungs":[{"rung":0,"name":"یادگیرنده","fa":"یادگیرنده","earn":"شروع","duty":"خروجی"}],` +
+		`"tracks":[` +
+		`{"id":"software-engineering","code":"SE","title":"ساخت","category":"SOFTWARE","band":"beginner","status":"repo","year":1,"prereqs":[],"feeds":["data-sql"],"output":"ابزار"},` +
+		`{"id":"data-sql","code":"DAT","title":"داده","category":"DATA & SQL","band":"beginner","status":"repo","year":2,"prereqs":["software-engineering"],"feeds":[],"output":"گزارش"}]}`
 	files := map[string]string{
+		"data/curriculum.json":                  curriculumFixture,
 		"web/static/site.css":                   "body{}",
 		"vendor/htmx/htmx.min.js":               "// vendored htmx (test fixture)\n",
 		"vendor/fonts/vazirmatn-variable.woff2": "wOF2-fixture",
@@ -73,6 +85,7 @@ func TestExportProducesEveryRoute(t *testing.T) {
 
 	required := []string{
 		"index.html",
+		"plan/index.html",
 		"programs/index.html",
 		"docs/index.html",
 		"roadmap/index.html",

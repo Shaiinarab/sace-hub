@@ -34,8 +34,9 @@ var Paths = []Path{
 	{"ELE", "electronics-roadmap", "ELECTRONICS & EMBEDDED", "الکترونیک و سیستم‌های نهفته", "بردبورد و اندازه‌گیری، آردوینو/ESP32، سنسور و پروتکل، KiCad و مدیریت انرژی؛ پایهٔ IoT، رباتیک و مهندسی پزشکی.", "مبتدی؛ با شبیه‌ساز رایگان", "پروژه مستقل", "Electronics Roadmap", "https://shaiinarab.github.io/sace-roadmap-electronics/", true},
 	{"AIM", "ai-roadmap", "AI & MACHINE LEARNING", "هوش مصنوعی · از داده تا سرویس", "پایتون و داده، ریاضی به‌اندازهٔ نیاز، یادگیری نظارت‌شده، ارزیابی صادقانه، شبکهٔ عصبی، ترنسفورمر، RAG و عامل‌ها؛ بدون GPU هم اجرا می‌شود.", "مبتدی؛ پایتون مقدماتی", "پروژه مستقل", "AI Roadmap", "https://shaiinarab.github.io/sace-roadmap-ai/", true},
 	{"CLD", "cloud-roadmap", "CLOUD & INFRASTRUCTURE", "ابر و زیرساخت · با فرض ایران", "لینوکس و شبکه، کانتینر، آینه‌های داخلی و رجیستری خصوصی، compose تا k3s، CI/CD، پایش و SLO، بکاپ و بازیابی واقعی.", "مبتدی تا میانی", "پروژه مستقل", "Cloud Roadmap", "https://shaiinarab.github.io/sace-roadmap-cloud/", true},
-	{"SE", "software-engineering", "SOFTWARE", "مهندسی نرم‌افزار و برنامه‌نویسی", "از الگوریتم و Git تا وب، Backend، API، پایگاه داده، تست، CI و پروژه تیمی.", "از صفر تا پیشرفته؛ از مبتدی وارد شو", "طرح آموزشی", "طرح مسیر", "/docs/02-workshops/path-software-engineering/", false},
-	{"GAME", "game-development", "INTERACTIVE MEDIA", "بازی‌سازی و تجربه تعاملی", "طراحی بازی، Godot، Unity، ورودی، فیزیک، صدا، تست و انتشار بازی کوچک.", "از صفر؛ بازی کوچک اول", "طرح آموزشی", "طرح مسیر", "/docs/02-workshops/path-game-development/", false},
+	{"SE", "software-engineering", "SOFTWARE", "کارگاه ساخت نرم‌افزار", "هشت مرحله از ترمینال تا تحویل: Git، تست، API، پایگاه داده، CI و پروژه‌ای که یک غریبه اجرا کند.", "از صفر؛ بدون پیش‌نیاز", "پروژه مستقل", "Software Craft Roadmap", "https://shaiinarab.github.io/sace-roadmap-software-engineering/", true},
+	{"GAME", "game-development", "INTERACTIVE MEDIA", "بازی‌سازی", "هشت مرحله با گودو؛ هر مرحله یک بیلد قابل بازی، تا انتشار و بازخورد بازیکن واقعی.", "از صفر؛ بازی کوچک اول", "پروژه مستقل", "Game Development Roadmap", "https://shaiinarab.github.io/sace-roadmap-game-development/", true},
+	{"DAT", "data-sql", "DATA & SQL", "داده و SQL", "از فایل اکسل تا گزارشی که کسی بر اساسش تصمیم می‌گیرد؛ SQL، مدل داده، کیفیت داده، نمودار صادقانه و خط لولهٔ تکرارپذیر.", "از صفر؛ بدون پیش‌نیاز", "پروژه مستقل", "Data Roadmap", "https://shaiinarab.github.io/sace-roadmap-data/", true},
 	{"IOT", "iot-embedded", "EMBEDDED & CONNECTED", "اینترنت اشیا و سیستم‌های نهفته", "ESP32، Arduino، سنسورها، پروتکل‌ها، MQTT، داشبورد و امنیت دستگاه.", "میانی؛ سخت‌افزار پایه لازم است", "طرح آموزشی", "طرح مسیر", "/docs/02-workshops/path-iot-embedded/", false},
 	{"ROB", "robotics", "ROBOTICS", "روباتیک و سامانه‌های خودمختار", "الکترونیک، موتور، حسگر، کنترل، ROS 2، شبیه‌سازی و حرکت ایمن.", "میانی؛ گام‌به‌گام با سخت‌افزار", "طرح آموزشی", "طرح مسیر", "/docs/02-workshops/path-robotics/", false},
 	{"SEC", "cybersecurity", "CYBER DEFENSE", "امنیت سایبری و دفاع دیجیتال", "مدل تهدید، سخت‌سازی، امنیت وب و شبکه، تحلیل رخداد و توسعه امن.", "میانی؛ شبکه پایه کمک می‌کند", "طرح آموزشی", "طرح مسیر", "/docs/02-workshops/path-cybersecurity/", false},
@@ -54,7 +55,7 @@ func esc(s string) string { return template.HTMLEscapeString(s) }
 // should enter (beginner/mid/advanced/all-levels) regardless of its ceiling.
 var bandOf = map[string][2]string{
 	"everyday-ai": {"all-levels", "چندسطحی · از صفر"}, "linux-roadmap": {"beginner", "مبتدی"}, "windows-roadmap": {"beginner", "مبتدی"}, "networking": {"beginner", "مبتدی"},
-	"ce-english": {"all-levels", "چندسطحی"}, "software-engineering": {"beginner", "مبتدی"}, "game-development": {"beginner", "مبتدی"}, "zand-researcher": {"beginner", "مبتدی"},
+	"ce-english": {"all-levels", "چندسطحی"}, "software-engineering": {"beginner", "مبتدی"}, "game-development": {"beginner", "مبتدی"}, "data-sql": {"beginner", "مبتدی"}, "zand-researcher": {"beginner", "مبتدی"},
 	"special-ops-roadmap": {"mid", "میانی تا پیشرفته"}, "web3-roadmap": {"mid", "میانی"}, "fintech-roadmap": {"mid", "میانی"}, "cyberpsychology": {"mid", "میانی"},
 	"iot-embedded": {"mid", "میانی"}, "robotics": {"mid", "میانی"}, "cybersecurity": {"mid", "میانی"},
 	"ai-roadmap": {"beginner", "مبتدی"}, "cloud-roadmap": {"beginner", "مبتدی تا میانی"},
@@ -154,10 +155,10 @@ func shell(base, title, description, body string) string {
 </head><body>
 <a class="skip" href="#main">رفتن به محتوای اصلی</a>
 <header class="top"><a class="brand" href="%s/"><img class="brand-mark" src="%s/sace-logo.webp" alt="لوگوی SACE"><span><b>SACE</b><small>COMPUTER ENGINEERING</small></span></a>
-<nav aria-label="ناوبری اصلی"><a href="%s/programs/">مسیرهای یادگیری</a><a href="%s/docs/">کتابخانه اسناد</a><a href="%s/roadmap/">نقشه راه</a><a href="%s/quiz/">آزمون مسیر‌یابی</a><a href="%s/workshops/">کارگاه‌ها و رأی‌گیری</a><a href="https://shaiinarab.github.io/sace-calendar/">تقویم شمسی</a><a class="nav-cta" href="https://github.com/Shaiinarab/sace-hub">مشارکت در GitHub ↗</a></nav></header>
+<nav aria-label="ناوبری اصلی"><a href="%s/programs/">مسیرهای یادگیری</a><a href="%s/docs/">کتابخانه اسناد</a><a href="%s/roadmap/">نقشه راه</a><a href="%s/plan/">برنامهٔ چهارساله</a><a href="%s/quiz/">آزمون مسیر‌یابی</a><a href="%s/workshops/">کارگاه‌ها و رأی‌گیری</a><a href="https://shaiinarab.github.io/sace-calendar/">تقویم شمسی</a><a class="nav-cta" href="https://github.com/Shaiinarab/sace-hub">مشارکت در GitHub ↗</a></nav></header>
 <main id="main">%s</main>
 <footer class="footer"><div><b>SACE · SCIENTIFIC ASSOCIATION</b><p>درگاه مستقل یادگیری، مسیرهای تخصصی و پروژه‌های انجمن علمی مهندسی کامپیوتر (SACE)</p></div><div class="footer-links"><a href="%s/programs/">مسیرها</a><a href="%s/docs/">اسناد</a><a href="https://shaiinarab.github.io/sace-calendar/">تقویم</a><a href="https://github.com/Shaiinarab/sace-hub">مخزن پروژه</a></div><p class="fine">SACE یعنی انجمن علمی مستقل دانشجویان مهندسی کامپیوتر؛ نماینده گروه آموزشی هیچ مؤسسه‌ای نیستیم و این را شفاف می‌گوییم. وضعیت برنامه‌ها پیشنهادی است و به‌معنی تصویب رسمی یا وابستگی به ACM/IEEE نیست.</p></footer>
-</body></html>`, esc(description), esc(title), base, base, base, base, base, base, base, base, base, base, base, base, body, base, base)
+</body></html>`, esc(description), esc(title), base, base, base, base, base, base, base, base, base, base, base, base, base, body, base, base)
 }
 func card(p Path, base string) string {
 	target := href(base, p.Href)
@@ -329,6 +330,17 @@ func Export(root, out, base, siteURL string) error {
 	}
 	roadmapBody := roadmapPage(docMarkdown(string(spine), "07-roadmap", "README", base), docMarkdown(string(sideways), "07-roadmap", "sideways", base), docMarkdown(string(roadmap), "00-governance", "90-day-roadmap", base))
 	if err := write(out, "roadmap/index.html", shell(base, "نقشه راه", "نقشهٔ چهارساله و مسیرهای فرعی", roadmapBody)); err != nil {
+		return err
+	}
+
+	// /plan/ renders the curriculum graph itself. The roadmap page above stays
+	// the human-written spine; this one cannot disagree with the track data
+	// because it IS the track data.
+	curr, err := loadCurriculum(root)
+	if err != nil {
+		return err
+	}
+	if err := write(out, "plan/index.html", shell(base, "برنامهٔ چهارساله", "ترتیب مسیرها، پیش‌نیازها و خروجی هر سال", planPage(curr, base))); err != nil {
 		return err
 	}
 

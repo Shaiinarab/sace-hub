@@ -130,6 +130,48 @@ if (new Set(listedFiles).size !== listedFiles.length) failures.push("manifest co
   }
 }
 
+// 4b. The curriculum graph must be internally consistent. A dangling edge is
+// the failure that matters: it promises a track that does not exist, and the
+// /plan/ page renders it as a card leading nowhere.
+{
+  const graphPath = path.join(root, "data", "curriculum.json");
+  if (!fs.existsSync(graphPath)) {
+    failures.push("missing data/curriculum.json");
+  } else {
+    let graph = null;
+    try {
+      graph = JSON.parse(fs.readFileSync(graphPath, "utf8"));
+    } catch (error) {
+      failures.push(`data/curriculum.json is not valid JSON: ${error.message}`);
+    }
+    if (graph) {
+      const tracks = graph.tracks ?? [];
+      const ids = new Set(tracks.map((t) => t.id));
+      if (ids.size < 20) failures.push(`curriculum graph has only ${ids.size} tracks`);
+      if (ids.size !== tracks.length) failures.push("curriculum graph has duplicate track ids");
+      for (const t of tracks) {
+        for (const field of ["id", "code", "title", "band", "status", "year", "output"]) {
+          if (!t[field]) failures.push(`curriculum track ${t.id ?? "?"} missing ${field}`);
+        }
+        if (![1, 2, 3, 4].includes(t.year)) failures.push(`curriculum track ${t.id} has year ${t.year}`);
+        for (const edge of ["prereqs", "feeds"]) {
+          for (const ref of t[edge] ?? []) {
+            if (!ids.has(ref)) failures.push(`curriculum ${t.id}.${edge} points at unknown track ${ref}`);
+            if (ref === t.id) failures.push(`curriculum ${t.id} ${edge} points at itself`);
+          }
+        }
+      }
+      for (const y of [1, 2, 3, 4]) {
+        if (!(graph.years ?? []).some((x) => x.year === y)) failures.push(`curriculum missing year ${y}`);
+      }
+      const placed = new Set(tracks.map((t) => t.year));
+      for (const y of placed) {
+        if (!tracks.some((t) => t.year === y)) failures.push(`curriculum year ${y} has no tracks`);
+      }
+    }
+  }
+}
+
 // 5. Authored inputs that must never disappear with a refactor.
 const requiredFiles = [
   "02-workshops/workshop-03-last-drops.md",

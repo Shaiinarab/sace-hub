@@ -72,7 +72,7 @@ func homePage(base, cards, chips, eco, search string) string {
 
 		`<section class="band">` +
 		`<div class="band-inner">` +
-		`<h2>۲۴ مسیر را نمی‌شود همه را تمام کرد. چهار سال را می‌شود.</h2>` +
+		`<h2>` + faNum(len(Paths)) + ` مسیر را نمی‌شود همه را تمام کرد. چهار سال را می‌شود.</h2>` +
 		`<p>این درگاه یک فهرست نیست که آدم را سرگردان کند. یک ترتیب است: هر سال یک تعهد اصلی، حداکثر یک مسیر فرعی، و یک خروجی که می‌شود نشانش داد. اگر عقب افتادی، خروجی را کوچک می‌کنیم، نه سال را.</p>` +
 		`<a class="button primary" href="` + base + `/roadmap/">نقشه چهارساله <span>←</span></a>` +
 		`</div>` +
@@ -198,6 +198,7 @@ var catFa = map[string]string{
 	"CLOUD & INFRASTRUCTURE":            "ابر و زیرساخت",
 	"SOFTWARE":                          "مهندسی نرم‌افزار",
 	"INTERACTIVE MEDIA":                 "رسانه تعاملی",
+	"DATA & SQL":                        "داده و SQL",
 	"EMBEDDED & CONNECTED":              "نهفته و متصل",
 	"ROBOTICS":                          "روباتیک",
 	"CYBER DEFENSE":                     "دفاع سایبری",
