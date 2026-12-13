@@ -78,6 +78,13 @@ func statusFa(status string) string {
 	}
 }
 
+// apiBase is the deployed sace-api worker. The calendar it serves is the single
+// source of the association's dates: the hub, the roadmaps and the chat bot all
+// read that one feed, so a corrected deadline cannot be right on one page and
+// wrong in another. Moving the deployment means changing this line and nothing
+// else — the URL appears in exactly one place.
+const apiBase = "https://sace-api.shahino3ozone1353.workers.dev"
+
 // planPage renders the graph as a four-year sequence plus the two relations
 // that make it a graph rather than a list: what a track needs (prereqs) and
 // what it unlocks (feeds).
@@ -97,6 +104,14 @@ func planPage(c *curriculum, base string) string {
 	b.WriteString(` مسیر در یک گراف. هر مسیر می‌گوید پیش‌نیازش چیست، چه چیزی را باز می‌کند و در کدام سال جا می‌گیرد. `)
 	b.WriteString(`هدف این نیست که کسی همه را تمام کند؛ هدف این است که بدانی سال بعد چه چیزی روی چه چیزی سوار می‌شود.</p>`)
 	b.WriteString(`<p><a class="button ghost" href="` + base + `/roadmap/">نقشهٔ اصلی و مسیرهای فرعی</a></p></section>`)
+
+	// The dates are not repeated here as text: a date typed into a page goes stale
+	// the first time it is corrected. The feed is subscribed to once and updates
+	// itself, which is the only version that stays true for four years.
+	b.WriteString(`<section class="section"><div class="section-head"><h2>تقویم زنده</h2><span class="muted">یک منبع برای همه</span></div>`)
+	b.WriteString(`<p class="section-note">مهلت ساخت، جلسه‌های حلقه و انتشار نهایی از یک خوراک خوانده می‌شوند. یک بار مشترک شو؛ هر تغییری خودش در تقویمت به‌روز می‌شود.</p>`)
+	b.WriteString(`<p><a class="button primary" href="` + apiBase + `/v1/calendar.ics">افزودن به تقویم (ICS)</a>`)
+	b.WriteString(`<a class="button ghost" href="` + apiBase + `/v1/plan">برنامه به شکل داده (JSON)</a></p></section>`)
 
 	for _, y := range c.Years {
 		count := 0
