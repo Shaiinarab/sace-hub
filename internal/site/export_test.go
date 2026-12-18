@@ -101,6 +101,7 @@ func TestExportProducesEveryRoute(t *testing.T) {
 		"assets/fonts/vazirmatn-variable.woff2",
 		"assets/fonts/space-mono-400.ttf",
 		"workshops/index.html",
+		"bootcamp/index.html",
 	}
 	for _, rel := range required {
 		if info, err := os.Stat(filepath.Join(out, filepath.FromSlash(rel))); err != nil || info.Size() == 0 {

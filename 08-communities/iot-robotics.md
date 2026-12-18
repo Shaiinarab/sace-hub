@@ -1,6 +1,6 @@
 # اینترنت اشیا و رباتیک
 
-**برای:** IoT & Embedded · Robotics · Electronics · Biomedical (بخش دستگاه).
+**برای:** IoT & Embedded · Robotics.
 
 ## چرا این حوزه
 

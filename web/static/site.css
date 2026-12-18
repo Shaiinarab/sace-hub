@@ -1071,3 +1071,25 @@ svg.eco line { stroke: var(--line); stroke-dasharray: 4 4; }
   color: var(--muted-2);
   letter-spacing: 0;
 }
+
+/* ---------- bootcamp page ---------- */
+.path-card.static:hover { transform: none; box-shadow: none; border-color: var(--line-soft); }
+.path-card.static::after { display: none; }
+.path-card .note { line-height: 1.7; }
+.sace-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: .9rem;
+  margin: 1rem 0;
+}
+.sace-link {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  padding: .95rem 1rem;
+  background: var(--panel);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+}
+.sace-link b { font-size: .92rem; }
+.sace-link span { color: var(--muted); font-size: .86rem; line-height: 1.75; }

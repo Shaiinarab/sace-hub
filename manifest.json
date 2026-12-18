@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "created": "2026-11-16",
-  "updated": "2026-12-13",
+  "updated": "2026-12-18",
   "status": "draft-independent-not-institutionally-approved",
   "site": {
     "name": "SACE Hub",
@@ -34,16 +34,15 @@
     "01-orientation/run-of-show.md",
     "01-orientation/slides-outline.md",
     "02-workshops/README.md",
+    "02-workshops/bootcamps.md",
     "02-workshops/curriculum.md",
     "02-workshops/gatherings.md",
     "02-workshops/path-ai.md",
     "02-workshops/path-bioinformatics.md",
-    "02-workshops/path-biomedical.md",
     "02-workshops/path-ce-english.md",
     "02-workshops/path-cloud.md",
     "02-workshops/path-ctf.md",
     "02-workshops/path-cybersecurity.md",
-    "02-workshops/path-electronics.md",
     "02-workshops/path-game-development.md",
     "02-workshops/path-iot-embedded.md",
     "02-workshops/path-networking.md",
@@ -67,7 +66,7 @@
     "05-operations/forms.md",
     "05-operations/metrics-and-budget.md",
     "05-operations/privacy-and-ai.md",
-    "06-research/archive/partner-capability-notes.md",
+    "06-research/coaching-guide.md",
     "06-research/learning-architecture.md",
     "06-research/open-questions.md",
     "06-research/program-planning.md",
@@ -120,6 +119,7 @@
     "go.mod",
     "go.sum",
     "internal/site/curriculum.go",
+    "internal/site/bootcamps.go",
     "internal/site/export_test.go",
     "internal/site/pages.go",
     "internal/site/site.go",
@@ -155,11 +155,11 @@
       "vercel"
     ]
   },
-  "learning_paths": 24,
+  "learning_paths": 21,
   "learning_paths_breakdown": {
-    "hub_syllabi": 14,
-    "independent_only": 10,
-    "note": "learning_paths = hub path-*.md syllabi (14) + independent_projects without a hub syllabus (10 of 13; CE English, CTF and Networking have both). Enforced by scripts/check-content.mjs."
+    "hub_syllabi": 12,
+    "independent_only": 9,
+    "note": "learning_paths = hub path-*.md syllabi (12) + independent_projects without a hub syllabus (9 of 12; CE English, CTF and Networking have both). Enforced by scripts/check-content.mjs."
   },
   "independent_projects": [
     "https://github.com/Shaiinarab/sace-roadmap-everyday-ai",
@@ -170,7 +170,6 @@
     "https://github.com/Shaiinarab/sace-course-technical-english",
     "https://github.com/Shaiinarab/sace-roadmap-rtd",
     "https://github.com/Shaiinarab/sace-roadmap-ctf",
-    "https://github.com/Shaiinarab/sace-roadmap-cyberpsychology",
     "https://github.com/Shaiinarab/sace-roadmap-linux",
     "https://github.com/Shaiinarab/sace-roadmap-windows",
     "https://github.com/Shaiinarab/sace-roadmap-networking",
@@ -185,14 +184,13 @@
     "ce-english": "مسیر مستقل و ماژولار انگلیسی کاربردی برای مهندسی کامپیوتر؛ مستندات، Git، واژگان و ارائه پروژه.",
     "rtd-roadmap": "مسیر مستقل پژوهش و توسعه فناوری؛ از کشف مسئله و روش تا نمونه‌سازی، اعتبارسنجی و انتقال مسئولانه.",
     "ctf-roadmap": "مسیر مستقل CTF با رویکرد ایمنی، آزمایشگاه ایزوله و هدف دارای مجوز.",
-    "cyberpsycology-roadmap": "مسیر مستقل روان‌شناسی سایبری با تمرکز بر UX، فناوری آموزشی و محصول میان‌رشته‌ای.",
     "technofan": "نشریه علمی دانشجویی؛ پرونده‌های فناوری، یادداشت فنی، مرور پژوهش و انتشار مسئولانه.",
     "linux-roadmap": "نقشه‌راه لینوکس از شل تا سرور آزمایشگاهی: systemd، شبکه، اسکریپت و سخت‌سازی.",
     "windows-roadmap": "نقشه‌راه اکوسیستم مایکروسافت: PowerShell، ‎.NET، ‏WSL2، هویت سازمانی و Azure."
   },
   "brand": "SACE — Scientific Association of Computer Engineering",
   "affiliation": "independent-student-learning-initiative",
-  "collaboration_policy": "Management, Law and Accounting are potential contributors within individual FinTech, Quant and Web3 projects, not standalone SACE learning paths. Scope each collaboration with the relevant association if they opt in.",
+  "collaboration_policy": "Each CS/CE roadmap states its own interdisciplinary potential with other majors in its syllabus and catalog card. SACE does not publish separate tracks for other majors; no collaboration is implied until formally agreed.",
   "publications": [
     {
       "name": "TechnoFan",

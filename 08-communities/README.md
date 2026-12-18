@@ -21,11 +21,11 @@
 
 | حوزه | فایل | مقصد شاخص | مناسب برای |
 |---|---|---|---|
-| استارتاپ و فین‌تک | [startup-fintech.md](startup-fintech.md) | YC Startup School · Stripe Atlas | FinTech، Quant، Web3، مدیریت |
+| استارتاپ و فین‌تک | [startup-fintech.md](startup-fintech.md) | YC Startup School · Stripe Atlas | FinTech، Quant، Web3 |
 | شبکه و امنیت | [networking-security.md](networking-security.md) | OWASP · PortSwigger Academy | Networking، Cybersecurity، CTF، Linux |
 | هوش مصنوعی و عامل‌ها | [ai-agents.md](ai-agents.md) | Hugging Face · MLOps Community | Everyday AI، AI Roadmap، Special Ops |
 | پژوهش و فناوری | [research-technology.md](research-technology.md) | arXiv · OpenAlex · Papers with Code | Researcher، RTD، Bioinformatics |
-| اینترنت اشیا و رباتیک | [iot-robotics.md](iot-robotics.md) | Arduino · ROS Discourse · Hackaday | IoT، Robotics، Electronics، Biomedical |
+| اینترنت اشیا و رباتیک | [iot-robotics.md](iot-robotics.md) | Arduino · ROS Discourse · Hackaday | IoT، Robotics |
 
 ## چطور یک جامعه انتخاب شود
 

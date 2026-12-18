@@ -33,7 +33,7 @@ func homePage(base, cards, chips, eco, search string) string {
 	return `<section class="hero">` +
 		`<div class="hero-copy">` +
 		`<h1>هر سال یک مسیر.<br>هر سال <em>یک خروجی</em>.</h1>` +
-		`<p class="hero-lead">` + faNum(len(Paths)) + ` مسیر یادگیری برای دانشجوی مهندسی کامپیوتر، از خط فرمان تا رباتیک. هر مسیر می‌گوید از کجا شروع کنی، چه بسازی و کار کِی تمام است. ثبت‌نام ندارد و همه محتوا آزاد است.</p>` +
+		`<p class="hero-lead">` + faNum(len(Paths)) + ` مسیر یادگیری برای دانشجویان کامپیوتر و مهندسی کامپیوتر؛ ساده، خودآموز و با ابزارهای آزاد. هر مسیر می‌گوید از کجا شروع کنی، چه بسازی و کار کِی تمام است. ثبت‌نام ندارد و هیچ ابزار پولی پیش‌نیاز نیست.</p>` +
 		`<div class="hero-actions"><a class="button primary" href="` + base + `/programs/">مسیرها را ببین <span>←</span></a><a class="button ghost" href="` + base + `/quiz/">نمی‌دانم از کجا شروع کنم</a></div>` +
 		`</div>` +
 		yearsPanel(base) +
@@ -94,7 +94,7 @@ func homePage(base, cards, chips, eco, search string) string {
 func programsPage(base, cards, chips, search string) string {
 	return `<section class="page-hero">` +
 		`<h1>مسیرها</h1>` +
-		`<p class="hero-lead">` + faNum(len(Paths)) + ` مسیر مستقل. بعضی‌ها مخزن و سایت خودشان را دارند، بعضی‌ها طرح آموزشی همین درگاه‌اند. برچسب سطح روی هر کارت نقطه ورود امن را می‌گوید.</p>` +
+		`<p class="hero-lead">` + faNum(len(Paths)) + ` مسیر مستقل. بعضی‌ها مخزن و سایت خودشان را دارند، بعضی‌ها طرح آموزشی همین درگاه‌اند. برچسب سطح روی هر کارت نقطه ورود امن را می‌گوید و خط میان‌رشته‌ای هر کارت می‌گوید این مسیر با چه رشته‌ای پیوند دارد.</p>` +
 		`</section>` +
 		`<section class="section">` +
 		`<div class="section-head"><h2>کاتالوگ</h2><a class="text-link" href="` + base + `/docs/">اسناد هر مسیر ←</a></div>` +
@@ -111,7 +111,7 @@ func workshopsPage(base, newPaths, rows, docs, count string) string {
 		`</section>` +
 		`<section class="section">` +
 		`<div class="section-head"><h2>مسیرهای تازه</h2></div>` +
-		`<p class="section-note">چهار مسیری که تازه اضافه شده‌اند و هر چهارتایشان روی ابزار آزاد و بدون هزینه بنا شده‌اند.</p>` +
+		`<p class="section-note">مسیرهای تازه‌تر که روی ابزار آزاد و بدون هزینه بنا شده‌اند؛ بدون پیش‌نیاز پولی و بدون خرید تجهیزات.</p>` +
 		`<div class="path-grid">` + newPaths + `</div>` +
 		`</section>` +
 		`<section class="section">` +
@@ -122,6 +122,7 @@ func workshopsPage(base, newPaths, rows, docs, count string) string {
 		`<section class="section">` +
 		`<div class="section-head"><h2>طرح‌های نوشته‌شده</h2></div>` +
 		`<div class="doc-list">` + docs + `</div>` +
+		`<p class="section-note">بوت‌کمپ‌های پیشنهادی (۵ ضروری + ۱۰ میان‌رشته‌ای، تخصصی، هنری و پرطرفدار) صفحهٔ جدا دارند: <a class="text-link" href="` + base + `/bootcamp/">دیدن بوت‌کمپ‌ها ←</a></p>` +
 		`</section>` +
 		`<section class="section">` +
 		`<div class="section-head"><h2>رأی‌گیری چطور کار می‌کند</h2></div>` +
@@ -187,13 +188,10 @@ var catFa = map[string]string{
 	"QUANTITATIVE FINANCE":              "مالی کمی",
 	"FINTECH & STARTUPS":                "فین‌تک و استارتاپ",
 	"RESEARCH & ACADEMIC SKILLS":        "پژوهش و مهارت آکادمیک",
-	"CYBERPSYCHOLOGY & UX":              "روان‌شناسی سایبری و تجربه کاربر",
 	"RESEARCH & TECHNOLOGY DEVELOPMENT": "پژوهش و توسعه فناوری",
 	"TECHNICAL ENGLISH":                 "انگلیسی تخصصی",
 	"QUANTUM COMPUTING":                 "محاسبات کوانتومی",
 	"BIOINFORMATICS":                    "بیوانفورماتیک",
-	"BIOMEDICAL ENGINEERING":            "مهندسی پزشکی",
-	"ELECTRONICS & EMBEDDED":            "الکترونیک و سیستم نهفته",
 	"AI & MACHINE LEARNING":             "هوش مصنوعی و یادگیری ماشین",
 	"CLOUD & INFRASTRUCTURE":            "ابر و زیرساخت",
 	"SOFTWARE":                          "مهندسی نرم‌افزار",
