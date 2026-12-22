@@ -104,6 +104,10 @@ python3 -m http.server 8080 --directory dist   # بدون /api/search
 ۱۴. فین‌تک و استارتاپ؛ [FinTech Roadmap](https://shaiinarab.github.io/sace-roadmap-fintech/)  
 ۱۵. پژوهش و توسعه فناوری؛ [RTD Roadmap](https://shaiinarab.github.io/sace-roadmap-rtd/)
 
+## بوت‌کمپ‌ها و رویدادها
+
+- [شب‌ساخت ۲ — بوت‌کمپ شبانهٔ مهندسی نرم‌افزار](https://shaiinarab.github.io/sace-event-bootcamp-nights/) — ده شب ساخت + یک شب‌نمایش، با سه کارگاه موازی؛ فهرست بوت‌کمپ‌ها: [بوت‌کمپ‌ها](https://shaiinarab.github.io/sace-hub/bootcamp/).
+
 پروژه‌های مستقل، مرجع اجرایی و چرخه انتشار خود را حفظ می‌کنند. پورتال مرکزی مسیر کشف و دسترسی مشترک را فراهم می‌کند. معماری شایستگی‌ها، پیش‌نیازها و پروژه‌های میان‌رشته‌ای در [معماری یادگیری مشترک](06-research/learning-architecture.md) تعریف شده است.
 
 ## یادگیری آزاد، ساده و مربی‌گری دانشجویان

@@ -49,6 +49,13 @@ func bootcampPage(base string) string {
 		`<p><a class="button primary" href="` + base + `/workshops/">رأی و پیشنهاد در کارگاه‌ها <span>←</span></a> <a class="button ghost" href="` + base + `/docs/02-workshops/bootcamps/">سند کامل بوت‌کمپ‌ها</a></p>` +
 		`</section>` +
 		`<section class="section">` +
+		`<div class="section-head"><h2>شب‌ساخت ۲ — بوت‌کمپ شبانهٔ مهندسی نرم‌افزار</h2></div>` +
+		`<p class="section-note">ده شب ساخت + یک شب‌نمایش، ۱۹:۰۰–۲۲:۰۰، دونفره؛ هستهٔ مشترک از نقشهٔ راه کارگاه ساخت نرم‌افزار و سه کارگاه موازی (هوش مصنوعی، لینوکس، امنیت و CTF) در بلوک B شب‌های ۳، ۵، ۷ و ۹. سایت جداگانه دارد:</p>` +
+		`<div class="sace-links">` +
+		`<a class="sace-link" href="https://shaiinarab.github.io/sace-event-bootcamp-nights/"><b>سایت شب‌ساخت ۲ — برنامهٔ کامل ده شب</b><span>برنامهٔ هر شب، کارگاه‌های موازی، تقویم دو دور، روبریک شب‌نمایش و ثبت‌نام.</span></a>` +
+		`</div>` +
+		`</section>` +
+		`<section class="section">` +
 		`<div class="section-head"><h2>دو حالت اجرا، یک سرفصل</h2></div>` +
 		`<div class="sace-links">` +
 		`<div class="sace-link"><b>آنلاین — پیش‌فرض</b><span>جلسهٔ زنده + ضبط + بستهٔ آفلاین + تمرین و بازخورد در GitHub یا فرم. بدون پیش‌نیاز پولی و بدون نصب سنگین؛ برای هر بوت‌کمپ از هر شهر و با اینترنت ضعیف هم قابل پیگیری است.</span></div>` +
