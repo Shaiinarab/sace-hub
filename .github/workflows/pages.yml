@@ -55,7 +55,7 @@ jobs:
             dist/programs/quant-roadmap/index.html \
             dist/programs/fintech-roadmap/index.html \
             dist/programs/rtd-roadmap/index.html \
-            dist/programs/cyberpsychology/index.html \
+            dist/bootcamp/index.html \
             dist/programs/ctf/index.html \
             dist/terminal/index.html \
             dist/plan/index.html \
