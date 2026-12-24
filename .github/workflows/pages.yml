@@ -23,7 +23,7 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v6
         with:
-          go-version: "1.27"
+          go-version: "1.27.5"
           cache: true
       - name: Setup Node
         uses: actions/setup-node@v5
@@ -36,7 +36,7 @@ jobs:
         run: go mod download
       - name: Validate content
         run: npm run check
-      - name: TypeScript 7 validation
+      - name: TypeScript 7.1 validation
         run: npm run typecheck
       - name: Build TypeScript and static site
         run: |
@@ -73,7 +73,6 @@ jobs:
               exit 1
             fi
           done
-          # .nojekyll is deliberately empty; verify existence, not file size.
           test -f dist/.nojekyll
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
