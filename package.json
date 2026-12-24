@@ -2,11 +2,11 @@
   "name": "sace-hub",
   "version": "0.4.0",
   "private": true,
-  "description": "Persian-first learning hub powered by Go, htmx 4 and TypeScript 7",
+  "description": "Persian-first learning hub powered by Go 1.27.5, htmx 4.0.2 and TypeScript 7.1.2",
   "scripts": {
     "check": "node scripts/check-content.mjs",
-    "typecheck": "npx --yes --package=typescript@7.0.2 tsc --noEmit",
-    "build:assets": "npx --yes --package=typescript@7.0.2 tsc --noEmit false --rootDir web/static/ts --outDir web/static/js",
+    "typecheck": "npx --yes --package=typescript@7.1.2 tsc --noEmit",
+    "build:assets": "npx --yes --package=typescript@7.1.2 tsc --noEmit false --rootDir web/static/ts --outDir web/static/js",
     "build": "npm run check && npm run typecheck && npm run build:assets && go run ./cmd/export -out dist",
     "serve": "go run ./cmd/serve -dist dist",
     "test:go": "go vet ./... && go test ./..."

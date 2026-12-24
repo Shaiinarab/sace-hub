@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "created": "2026-11-16",
-  "updated": "2026-12-18",
+  "updated": "2026-12-25",
   "status": "draft-independent-not-institutionally-approved",
   "site": {
     "name": "SACE Hub",
@@ -20,7 +20,7 @@
     ],
     "stack": "go"
   },
-  "file_count_excluding_manifest": 122,
+  "file_count_excluding_manifest": 127,
   "files": [
     ".github/ISSUE_TEMPLATE/activity-proposal.md",
     ".github/ISSUE_TEMPLATE/retrospective.md",
@@ -81,6 +81,7 @@
     "08-communities/networking-security.md",
     "08-communities/research-technology.md",
     "08-communities/startup-fintech.md",
+    "AI-LEARNING.md",
     "CODE_OF_CONDUCT.md",
     "CONTRIBUTING.md",
     "LICENSE-NOTICE.md",
@@ -118,14 +119,15 @@
     "docs/hub-build-spec.md",
     "go.mod",
     "go.sum",
-    "internal/site/curriculum.go",
     "internal/site/bootcamps.go",
+    "internal/site/curriculum.go",
     "internal/site/export_test.go",
     "internal/site/pages.go",
     "internal/site/site.go",
     "internal/site/site_test.go",
     "lib/programme.ts",
     "lib/signups.ts",
+    "llms.txt",
     "package.json",
     "public/.nojekyll",
     "public/Zand-CE-Creative-Playbook.pdf",
@@ -142,17 +144,19 @@
     "todo.md",
     "tsconfig.json",
     "vercel.json",
+    "wants/README.md",
+    "wants/answers/.gitkeep",
+    "wants/wants.json",
     "web/static/site.css",
     "web/static/ts/app.ts"
   ],
   "architecture": {
-    "web": "Go 1.27.4 static exporter and serverless search endpoint",
-    "interactions": "htmx 4.0.2 with progressive TypeScript 7.0.2 enhancement",
-    "content_source": "Markdown files in 00-governance through 06-research",
+    "web": "Go 1.27.5 static exporter and local search handler",
+    "interactions": "htmx 4.0.2 with progressive TypeScript 7.1.2 enhancement",
+    "content_source": "Markdown files in 00-governance through 08-communities",
     "static_output": "dist/",
     "deploy_targets": [
-      "github-pages",
-      "vercel"
+      "github-pages"
     ]
   },
   "learning_paths": 21,
@@ -199,7 +203,7 @@
       "status": "proposed-integration-current-editorial-status-unverified"
     }
   ],
-  "local_v2_note": "Stack decided 2026-12-09: Go owns the site (cmd/export + internal/site) and the htmx search endpoint (api/search.go). The Next.js v2 tree under app/ is no longer built by any command and is a candidate for archiving to _archive/.",
+  "local_v2_note": "The Go exporter in cmd/export and local Go server in cmd/serve are the active implementation. The legacy Next.js tree under app/ is not built or deployed; archive or remove it only in a separately reviewed change.",
   "communities": [
     {
       "id": "startup-fintech",

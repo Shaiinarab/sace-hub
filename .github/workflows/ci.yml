@@ -12,19 +12,19 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
         with:
-          go-version: "1.27"
+          go-version: "1.27.5"
           cache: true
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version: 24
       - name: Download Go modules
         run: go mod download
       - name: Check content inventory
         run: npm run check
-      - name: TypeScript 7 typecheck
+      - name: TypeScript 7.1 validation
         run: npm run typecheck
       - name: Go tests
         run: go test ./...
@@ -32,9 +32,6 @@ jobs:
         run: go vet ./...
       - name: Build browser assets and static website
         run: npm run build:assets && go run ./cmd/export -out dist
-      # Route coverage lives in internal/site/export_test.go, which walks the same
-      # Paths table the exporter does. This step only proves the real content folders
-      # (as opposed to the test fixtures) actually exported.
       - name: Smoke test generated routes
         run: |
           test -s dist/index.html
