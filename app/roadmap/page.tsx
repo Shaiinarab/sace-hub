@@ -48,7 +48,7 @@ export default function RoadmapPage() {
       <div className="mt-10 rounded-xl border border-[#B8862B]/30 bg-[#B8862B]/5 p-5">
         <p className="hub-mono text-[10px] tracking-[0.25em] text-[#B8862B]">STOP RULE</p>
         <p className="mt-2 text-sm leading-7 text-[#191713]">
-          اگر مسئول، مجوز یا حداقل پشتیبانی فراهم نیست، فعالیت تعویق می‌افتد. ایده‌ها در
+          اگر مسوول، مجوز یا حداقل پشتیبانی فراهم نیست، فعالیت تعویق می‌افتد. ایده‌ها در
           backlog می‌مانند. هیچ فعالیتی برای «پر کردن تقویم» شروع نمی‌شود.
         </p>
       </div>

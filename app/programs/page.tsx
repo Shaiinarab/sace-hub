@@ -105,7 +105,7 @@ export default function ProgramsPage() {
         </h2>
         <p className="mt-3 max-w-2xl text-sm leading-7 text-[#4A4437]">
           کارگاه مهارت می‌دهد؛ آیین عادت می‌سازد. رایگان، بدون ثبت‌نام قبلی و بدون
-          اسلاید. کسی برای نیامدن جریمه نمی‌شود و کسی مجبور نیست چیزی ارائه کند.
+          اسلاید. کسی برای نیامدن جریمه نمی‌شود و کسی مجبور نیست چیزی ارایه کند.
         </p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           {GATHERINGS_1405.map((gathering) => (
@@ -129,7 +129,7 @@ export default function ProgramsPage() {
       <section aria-labelledby="all-docs" className="mt-14">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <h2 id="all-docs" className="text-xl font-black">
-            همهٔ طرح‌های کارگاه
+            همه طرح‌های کارگاه
           </h2>
           <Link href="/docs/#workshops" className="text-xs font-bold text-[#123A3F] hover:underline">
             دیدن در بخش سندها →
@@ -159,7 +159,7 @@ export default function ProgramsPage() {
       </section>
 
       <p className="mt-12 rounded-lg border border-[#123A3F]/15 bg-[#F1E9D8] p-4 text-xs leading-6 text-[#7A7060]">
-        قاعدهٔ ترتیب: هر کارگاه فقط به پیش‌نیاز خودش وابسته است. W9، W10 و W13 هیچ
+        قاعده ترتیب: هر کارگاه فقط به پیش‌نیاز خودش وابسته است. W9، W10 و W13 هیچ
         پیش‌نیازی ندارند؛ W11 بعد از رویداد ۶ (مهندسی نرم‌افزار) و W12 بعد از رویداد ۵
         (داده) معنا پیدا می‌کنند.
       </p>

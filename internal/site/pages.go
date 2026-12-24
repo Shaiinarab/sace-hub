@@ -33,7 +33,7 @@ func homePage(base, cards, chips, eco, search string) string {
 	return `<section class="hero">` +
 		`<div class="hero-copy">` +
 		`<h1>هر سال یک مسیر.<br>هر سال <em>یک خروجی</em>.</h1>` +
-		`<p class="hero-lead">` + faNum(len(Paths)) + ` مسیر یادگیری برای دانشجویان کامپیوتر و مهندسی کامپیوتر؛ ساده، خودآموز و با ابزارهای آزاد. هر مسیر می‌گوید از کجا شروع کنی، چه بسازی و کار کِی تمام است. ثبت‌نام ندارد و هیچ ابزار پولی پیش‌نیاز نیست.</p>` +
+		`<p class="hero-lead">` + faNum(len(Paths)) + ` مسیر یادگیری برای دانشجویان کامپیوتر و مهندسی کامپیوتر؛ ساده، خودآموز و با ابزارهای آزاد. هر مسیر می‌گوید از کجا شروع کنی، چه بسازی و کار کی تمام است. ثبت‌نام ندارد و هیچ ابزار پولی پیش‌نیاز نیست.</p>` +
 		`<div class="hero-actions"><a class="button primary" href="` + base + `/programs/">مسیرها را ببین <span>←</span></a><a class="button ghost" href="` + base + `/quiz/">نمی‌دانم از کجا شروع کنم</a></div>` +
 		`</div>` +
 		yearsPanel(base) +
@@ -106,8 +106,8 @@ func programsPage(base, cards, chips, search string) string {
 func workshopsPage(base, newPaths, rows, docs, count string) string {
 	return `<section class="page-hero">` +
 		`<h1>کارگاه‌هایی که می‌توانیم برگزار کنیم</h1>` +
-		`<p class="hero-lead">این فهرست چیزهایی است که ظرفیتش را داریم، نه چیزهایی که تصویب شده. هر مورد یک issue در GitHub دارد و 👍 روی آن یعنی «این را برگزار کن». ` + count + ` پیشنهاد روی میز است و ترتیب اجرا را رأی تعیین می‌کند.</p>` +
-		`<p><a class="button primary" href="https://github.com/Shaiinarab/sace-hub/issues">رأی دادن در GitHub <span>←</span></a> <a class="button ghost" href="` + base + `/programs/">دیدن مسیرها</a></p>` +
+		`<p class="hero-lead">این فهرست چیزهایی است که ظرفیتش را داریم، نه چیزهایی که تصویب شده. هر مورد یک issue در GitHub دارد و 👍 روی آن یعنی «این را برگزار کن». ` + count + ` پیشنهاد روی میز است و ترتیب اجرا را رای تعیین می‌کند.</p>` +
+		`<p><a class="button primary" href="https://github.com/Shaiinarab/sace-hub/issues">رای دادن در GitHub <span>←</span></a> <a class="button ghost" href="` + base + `/programs/">دیدن مسیرها</a></p>` +
 		`</section>` +
 		`<section class="section">` +
 		`<div class="section-head"><h2>مسیرهای تازه</h2></div>` +
@@ -122,14 +122,14 @@ func workshopsPage(base, newPaths, rows, docs, count string) string {
 		`<section class="section">` +
 		`<div class="section-head"><h2>طرح‌های نوشته‌شده</h2></div>` +
 		`<div class="doc-list">` + docs + `</div>` +
-		`<p class="section-note">بوت‌کمپ‌های پیشنهادی (۵ ضروری + ۱۰ میان‌رشته‌ای، تخصصی، هنری و پرطرفدار) صفحهٔ جدا دارند: <a class="text-link" href="` + base + `/bootcamp/">دیدن بوت‌کمپ‌ها ←</a></p>` +
+		`<p class="section-note">بوت‌کمپ‌های پیشنهادی (۵ ضروری + ۱۰ میان‌رشته‌ای، تخصصی، هنری و پرطرفدار) صفحه جدا دارند: <a class="text-link" href="` + base + `/bootcamp/">دیدن بوت‌کمپ‌ها ←</a></p>` +
 		`</section>` +
 		`<section class="section">` +
-		`<div class="section-head"><h2>رأی‌گیری چطور کار می‌کند</h2></div>` +
+		`<div class="section-head"><h2>رای‌گیری چطور کار می‌کند</h2></div>` +
 		`<div class="sace-links">` +
 		`<div class="sace-link"><b>یک issue برای هر رویداد</b><span>هر پیشنهاد issue جدا دارد؛ 👍 یعنی «این را می‌خواهم».</span></div>` +
-		`<div class="sace-link"><b>آستانه اجرا</b><span>رویدادی که رأی کافی بگیرد وارد تقویم می‌شود؛ بقیه در فهرست انتظار می‌مانند.</span></div>` +
-		`<div class="sace-link"><b>بدون داده شخصی</b><span>رأی در GitHub ثبت می‌شود، نه در فرم این سایت. نتیجه و ظرفیت هر رویداد عمومی اعلام می‌شود.</span></div>` +
+		`<div class="sace-link"><b>آستانه اجرا</b><span>رویدادی که رای کافی بگیرد وارد تقویم می‌شود؛ بقیه در فهرست انتظار می‌مانند.</span></div>` +
+		`<div class="sace-link"><b>بدون داده شخصی</b><span>رای در GitHub ثبت می‌شود، نه در فرم این سایت. نتیجه و ظرفیت هر رویداد عمومی اعلام می‌شود.</span></div>` +
 		`</div>` +
 		`</section>`
 }

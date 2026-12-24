@@ -68,9 +68,9 @@ export default function CryptoHypeProgramPage() {
                 <span className="block text-[#123A3F]">ارز دیجیتال</span>
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-8 text-[#4A4437]">
-                وقتی هیجان قیمت فروکش می‌کند، هنوز سؤال‌های فنی مهمی باقی می‌مانند:
-                بلاکچین چه مسئله‌ای را حل می‌کند؟ DeFi چطور کار می‌کند؟ و داده‌های
-                آن‌چین دقیقاً چه چیزی را نشان می‌دهند و چه چیزی را نه؟
+                وقتی هیجان قیمت فروکش می‌کند، هنوز سوال‌های فنی مهمی باقی می‌مانند:
+                بلاکچین چه مساله‌ای را حل می‌کند؟ DeFi چطور کار می‌کند؟ و داده‌های
+                آن‌چین دقیقا چه چیزی را نشان می‌دهند و چه چیزی را نه؟
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <a
@@ -138,7 +138,7 @@ export default function CryptoHypeProgramPage() {
             <p className="hub-mono text-xs tracking-[0.3em] text-[#123A3F]">PRACTICAL LABS</p>
             <h2 className="mt-3 text-2xl font-black">دموهایی که می‌شود با آن‌ها بازی کرد.</h2>
             <ul className="mt-6 space-y-3 text-sm leading-7 text-[#4A4437]">
-              <li><strong className="text-[#191713]">Blockchain Fit Check:</strong> بررسی اینکه یک مسئله واقعاً به بلاکچین نیاز دارد یا نه.</li>
+              <li><strong className="text-[#191713]">Blockchain Fit Check:</strong> بررسی اینکه یک مساله واقعا به بلاکچین نیاز دارد یا نه.</li>
               <li><strong className="text-[#191713]">Transaction Inspector:</strong> بازکردن هش تراکنش عمومی در Etherscan.</li>
               <li><strong className="text-[#191713]">AMM Simulator:</strong> درک مدل ساده نقدینگی و اثر معامله.</li>
               <li><strong className="text-[#191713]">Impermanent Loss Lab:</strong> مشاهده تفاوت LP با نگهداری ساده دارایی.</li>
@@ -171,7 +171,7 @@ export default function CryptoHypeProgramPage() {
           <p className="hub-mono text-xs tracking-[0.25em] text-[#C1462A]">SAFETY / EDUCATION ONLY</p>
           <h2 className="mt-3 text-xl font-black">این کارگاه کلاس معامله‌گری نیست.</h2>
           <p className="mt-3 max-w-4xl text-sm leading-7 text-[#3B372F]">
-            هیچ توصیه خریدوفروش، بازده تضمینی یا سیگنال معاملاتی ارائه نمی‌شود.
+            هیچ توصیه خریدوفروش، بازده تضمینی یا سیگنال معاملاتی ارایه نمی‌شود.
             تمرین‌ها با داده عمومی یا شبیه‌ساز انجام می‌شوند؛ هیچ کیف پولی متصل نمی‌شود
             و هیچ عبارت بازیابی یا کلید خصوصی لازم نیست. شاخص‌هایی مثل TVL، جریان
             صرافی و Open Interest به‌تنهایی سیگنال نیستند و باید با تعریف، بازه و

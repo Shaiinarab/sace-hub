@@ -103,7 +103,7 @@ func planPage(c *curriculum, base string) string {
 	b.WriteString(faNum(len(c.Tracks)))
 	b.WriteString(` مسیر در یک گراف. هر مسیر می‌گوید پیش‌نیازش چیست، چه چیزی را باز می‌کند و در کدام سال جا می‌گیرد. `)
 	b.WriteString(`هدف این نیست که کسی همه را تمام کند؛ هدف این است که بدانی سال بعد چه چیزی روی چه چیزی سوار می‌شود.</p>`)
-	b.WriteString(`<p><a class="button ghost" href="` + base + `/roadmap/">نقشهٔ اصلی و مسیرهای فرعی</a></p></section>`)
+	b.WriteString(`<p><a class="button ghost" href="` + base + `/roadmap/">نقشه اصلی و مسیرهای فرعی</a></p></section>`)
 
 	// The dates are not repeated here as text: a date typed into a page goes stale
 	// the first time it is corrected. The feed is subscribed to once and updates

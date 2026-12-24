@@ -194,7 +194,7 @@ export default function AdminPage() {
 
       {rows.length === 0 && !busy ? (
         <p className="mt-8 rounded-lg border border-[#123A3F]/15 bg-[#F1E9D8] p-5 text-sm leading-7 text-[#4A4437]">
-          هنوز ثبت‌نامی نیامده. اگر مطمئنی کسی فرم پر کرده، دو چیز را چک کن: سیاست insert
+          هنوز ثبت‌نامی نیامده. اگر مطمینی کسی فرم پر کرده، دو چیز را چک کن: سیاست insert
           در دیتابیس فعال باشد، و کاربر خطای شبکه ندیده باشد.
         </p>
       ) : (

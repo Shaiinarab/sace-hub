@@ -42,6 +42,7 @@ jobs:
         run: |
           npm run build:assets
           go run ./cmd/export -out dist -base-path "${{ steps.pages.outputs.base_path }}" -site-url "${{ steps.pages.outputs.base_url }}"
+          cp llms.txt dist/llms.txt
       - name: Verify generated site
         run: |
           set -eu

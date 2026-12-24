@@ -146,7 +146,7 @@ export default async function DocPage({ params }: { params: Promise<Params> }) {
             <div className="mt-4 rounded-xl border border-[#123A3F]/15 bg-[#F1E9D8] p-4 text-xs leading-6 text-[#7A7060]">
               <p className="mb-2 font-bold text-[#4A4437]">یادآوری انتشار</p>
               <p>
-                محتوای این مخزن پیش‌نویس است. نقل از آن باید وضعیت «تأییدنشده» را حفظ
+                محتوای این مخزن پیش‌نویس است. نقل از آن باید وضعیت «تاییدنشده» را حفظ
                 کند. داده شخصی و رضایت‌نامه‌ها جای دیگری نگه‌داری می‌شوند.
               </p>
               <Link

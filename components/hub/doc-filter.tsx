@@ -49,7 +49,7 @@ export function DocFilter({ items }: { items: Item[] }) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="مثلاً: رضایت، ایمنی، نقشه راه…"
+            placeholder="مثلا: رضایت، ایمنی، نقشه راه…"
             className="w-full rounded-md border border-[#123A3F]/20 bg-[#F7F2E6] px-3 py-2.5 text-sm text-[#191713] outline-none focus:border-[#123A3F]"
           />
         </div>

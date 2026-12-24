@@ -121,7 +121,7 @@ export function JoinForm() {
             required
             maxLength={80}
             className={INPUT}
-            placeholder="مثلاً: سارا"
+            placeholder="مثلا: سارا"
           />
         </div>
         <div>
@@ -160,7 +160,7 @@ export function JoinForm() {
         </div>
       </div>
 
-      {/* تلهٔ ربات: از دید کاربر پنهان است، از دید ربات یک فیلد معمولی. */}
+      {/* تله ربات: از دید کاربر پنهان است، از دید ربات یک فیلد معمولی. */}
       <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
         <label htmlFor="hub-website">Website</label>
         <input
@@ -201,7 +201,7 @@ export function JoinForm() {
 
       {status === "error" && (
         <p className="mt-4 rounded-md border border-[#C1462A]/40 bg-[#C1462A]/10 p-3 text-xs leading-6 text-[#C1462A]">
-          ارسال نشد. دو احتمال: اینترنت قطع بوده، یا سرور ثبت‌نام موقتاً در دسترس نیست.
+          ارسال نشد. دو احتمال: اینترنت قطع بوده، یا سرور ثبت‌نام موقتا در دسترس نیست.
           یک بار دیگر امتحان کن؛ اگر باز نشد، متن را کپی کن و مستقیم بفرست.
         </p>
       )}
