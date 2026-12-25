@@ -1,8 +1,8 @@
 {
   "version": "1.0",
-  "updated": "2026-12-18",
+  "updated": "2026-12-25",
   "status": "proposal-not-institutionally-approved",
-  "note": "The machine-readable spine of the SACE self-taught system. One node per learning track; relations are the prereqs/feeds edges. The 4-year sequence is the semester field, not a separate document. Read by internal/site (the /plan/ page) and by check-content.mjs.",
+  "note": "The planning graph contains 23 nodes: 22 catalogue tracks plus one proposed supporting node (math-foundations). The public programme catalogue in internal/site/site.go currently has 22 cards. The 4-year sequence is the year field on each node. This graph is a planning model, not an approved institutional curriculum.",
   "years": [
     {
       "year": 1,

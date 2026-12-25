@@ -4,7 +4,7 @@
   "repo_url": "https://github.com/Shaiinarab/sace-hub",
   "live_url": "https://shaiinarab.github.io/sace-hub/",
   "kind": "hub",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "protocol": {
     "read_first": [
       "AGENTS.md (if present)",
@@ -29,7 +29,7 @@
       "id": "deep-research-2026",
       "type": "deep-research",
       "priority": "high",
-      "status": "open",
+      "status": "filled",
       "title": "Deep research: SACE Learning Hub in 2026 for Iranian students",
       "question": "Research the 2026 state of SACE Learning Hub for an Iranian university student with no credit card and no KYC. Map: (a) the 10 highest-value free/accessible resources (courses, docs, tools, communities) with URLs and access dates; (b) what changed since 2024 (new tools, standards, libraries, models); (c) dead links or outdated stages in https://shaiinarab.github.io/sace-hub/; (d) the minimum project portfolio that proves real skill; (e) 5 creative ways AI can guide learning without replacing thinking.",
       "target_path": "wants/answers/deep-research-2026.md",
@@ -40,9 +40,22 @@
         "At least 5 concrete proposed changes cite a file or section in this repo"
       ],
       "sources_required": true,
-      "filled_by": null,
-      "filled_at": null,
-      "evidence": []
+      "filled_by": "GPT-6 via GitHub and web research",
+      "filled_at": "2026-12-25",
+      "evidence": [
+        "https://cs50.harvard.edu/x/",
+        "https://github.com/ossu/computer-science",
+        "https://opensource.freecodecamp.org/about/",
+        "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+        "https://skills.github.com/",
+        "https://huggingface.co/learn",
+        "https://go.dev/doc/devel/release",
+        "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/",
+        "https://four.htmx.org/docs/",
+        "https://blog.rust-lang.org/2026/12/24/Rust-1.101.0/",
+        "https://owasp.org/projects/Top-ten",
+        "https://owasp.org/projects/web-security-testing-guide"
+      ]
     },
     {
       "id": "ai-learning-plan",
