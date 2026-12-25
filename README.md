@@ -1,6 +1,6 @@
 # SACE: Scientific Association of Computer Engineering
 
-![نشان رسمی SACE](public/sace-emblem.webp)
+![نشان SACE](public/sace-emblem.webp)
 
 **درگاه مستقل مسیرهای یادگیری و پروژه‌های انجمن علمی مهندسی کامپیوتر**
 
@@ -8,7 +8,7 @@
 
 > این پروژه یک درگاه مستقل دانشجویی برای دانشجویان کامپیوتر و مهندسی کامپیوتر است و نماینده هیچ موسسه آموزشی یا انجمن رسمی دیگری نیست. مسیرها پیشنهادی‌اند؛ هرگونه استفاده از فضای دانشگاهی یا همکاری نهادی نیازمند توافق جداگانه است. انتشار سایت به‌معنی وابستگی به ACM/IEEE یا تصویب نهادی نیست.
 >
-> همه مسیرها با ابزارهای آزاد و رایگان طراحی شده‌اند و زبان ساده دارند؛ برای شروع نه خرید تجهیزات لازم است، نه اشتراک پولی، نه پیش‌دانش تخصصی.
+> اولویت مسیرها با منابع آزاد و رایگان و تمرین روی سخت‌افزار معمولی است. بااین‌حال، گواهی‌نامه، تصحیح انسانی، فضای ابری، ساخت حساب و دسترسی منطقه‌ای ممکن است محدودیت داشته باشد؛ دسترسی هر سرویس از ایران باید جداگانه بررسی شود. هیچ اشتراک یا GPU پولی پیش‌نیاز آموزشی نیست.
 
 ## مدل اجرای مشترک: دانشجویی + استاد مشاور
 
@@ -90,21 +90,34 @@ python3 -m http.server 8080 --directory dist
 
 ## مسیرهای یادگیری
 
-۱. هوش مصنوعی و خلاقیت دیجیتال؛ [Everyday AI](https://shaiinarab.github.io/sace-roadmap-everyday-ai/)  
-۲. سیستم‌عامل و زیرساخت؛ [Linux Roadmap](https://shaiinarab.github.io/sace-roadmap-linux/) و [Windows Roadmap](https://shaiinarab.github.io/sace-roadmap-windows/) (بوت و نصب سابق Bootcraft در مرحله ۱ این دو مسیر ادغام شده است)  
-۳. وب۳ و DeFi؛ [Web3 Roadmap](https://shaiinarab.github.io/sace-roadmap-web3/)  
-۴. مهندسی نرم‌افزار و برنامه‌نویسی  
-۵. بازی‌سازی و تجربه تعاملی  
-۶. اینترنت اشیا و سیستم‌های نهفته  
-۷. روباتیک و سامانه‌های خودمختار  
-۸. امنیت سایبری و دفاع دیجیتال  
-۹. رقابت‌های فتح پرچم (CTF)؛ [CTF Roadmap](https://shaiinarab.github.io/sace-roadmap-ctf/)  
-۱۰. شبکه و زیرساخت  
-۱۱. پژوهش آکادمیک و مقاله‌نویسی؛ [Researcher](https://shaiinarab.github.io/sace-roadmap-research/)  
-۱۲. انگلیسی تخصصی مهندسی کامپیوتر؛ [CE English](https://shaiinarab.github.io/sace-course-technical-english/)
-۱۳. مالی کمی؛ [Quant Roadmap](https://shaiinarab.github.io/sace-roadmap-quant/)
-۱۴. فین‌تک و استارتاپ؛ [FinTech Roadmap](https://shaiinarab.github.io/sace-roadmap-fintech/)  
-۱۵. پژوهش و توسعه فناوری؛ [RTD Roadmap](https://shaiinarab.github.io/sace-roadmap-rtd/)
+کاتالوگ فعلی ۲۲ مسیر دارد: ۱۲ مسیر با سرفصل مرجع در همین مخزن و ۱۰ پروژه مستقل که مخزن جداگانه دارند. سه مسیر (CE English، CTF و Networking) در هر دو جا نمایه شده‌اند؛ محتوای تفصیلی در مخزن مرجع همان پروژه نگه‌داری می‌شود.
+
+| حوزه | مسیر | مرجع |
+|---|---|---|
+| پایه و ابزار | [CE English](https://shaiinarab.github.io/sace-course-technical-english/) | [مخزن دوره](https://github.com/Shaiinarab/sace-course-technical-english) |
+| پایه و ابزار | [Data & SQL](https://shaiinarab.github.io/sace-roadmap-data/) | [مخزن مسیر](https://github.com/Shaiinarab/sace-roadmap-data) |
+| نرم‌افزار | مهندسی نرم‌افزار | [سرفصل Hub](02-workshops/path-software-engineering.md) |
+| داده و AI | [Everyday AI](https://shaiinarab.github.io/sace-roadmap-everyday-ai/) | [مخزن مسیر](https://github.com/Shaiinarab/sace-roadmap-everyday-ai) |
+| داده و AI | [AI & Machine Learning](https://shaiinarab.github.io/sace-roadmap-ai/) | [مخزن مسیر](https://github.com/Shaiinarab/sace-roadmap-ai) · [سرفصل Hub](02-workshops/path-ai.md) |
+| داده و AI | [Bioinformatics](https://shaiinarab.github.io/sace-roadmap-bioinformatics/) | [مخزن مسیر](https://github.com/Shaiinarab/sace-roadmap-bioinformatics) · [سرفصل Hub](02-workshops/path-bioinformatics.md) |
+| داده و AI | [Quantum Computing](https://shaiinarab.github.io/sace-roadmap-quantum/) | [مخزن مسیر](https://github.com/Shaiinarab/sace-roadmap-quantum) · [سرفصل Hub](02-workshops/path-quantum.md) |
+| سیستم و زیرساخت | [Linux](https://shaiinarab.github.io/sace-roadmap-linux/) | [مخزن مسیر](https://github.com/Shaiinarab/sace-roadmap-linux) |
+| سیستم و زیرساخت | [Windows](https://shaiinarab.github.io/sace-roadmap-windows/) | [مخزن مسیر](https://github.com/Shaiinarab/sace-roadmap-windows) |
+| سیستم و زیرساخت | [Cloud & Infrastructure](https://shaiinarab.github.io/sace-roadmap-cloud/) | [مخزن مسیر](https://github.com/Shaiinarab/sace-roadmap-cloud) · [سرفصل Hub](02-workshops/path-cloud.md) |
+| سیستم و زیرساخت | Networking | [مخزن مسیر](https://github.com/Shaiinarab/sace-roadmap-networking) · [سرفصل Hub](02-workshops/path-networking.md) |
+| سیستم و زیرساخت | [Special Ops](https://shaiinarab.github.io/sace-roadmap-special-ops/) | [مخزن مسیر](https://github.com/Shaiinarab/sace-roadmap-special-ops) |
+| سیستم و زیرساخت | اینترنت اشیا و سیستم‌های نهفته | [سرفصل Hub](02-workshops/path-iot-embedded.md) |
+| سیستم و زیرساخت | روباتیک | [سرفصل Hub](02-workshops/path-robotics.md) |
+| امنیت | امنیت سایبری | [سرفصل Hub](02-workshops/path-cybersecurity.md) |
+| امنیت | [CTF](https://shaiinarab.github.io/sace-roadmap-ctf/) | [مخزن مسیر](https://github.com/Shaiinarab/sace-roadmap-ctf) · [سرفصل Hub](02-workshops/path-ctf.md) |
+| مالی و محصول | [Quantitative Finance](https://shaiinarab.github.io/sace-roadmap-quant/) | [مخزن مسیر](https://github.com/Shaiinarab/sace-roadmap-quant) |
+| مالی و محصول | [FinTech](https://shaiinarab.github.io/sace-roadmap-fintech/) | [مخزن مسیر](https://github.com/Shaiinarab/sace-roadmap-fintech) |
+| مالی و محصول | [Web3 & DeFi](https://shaiinarab.github.io/sace-roadmap-web3/) | [مخزن مسیر](https://github.com/Shaiinarab/sace-roadmap-web3) |
+| پژوهش | [Researcher](https://shaiinarab.github.io/sace-roadmap-research/) | [مخزن مسیر](https://github.com/Shaiinarab/sace-roadmap-research) |
+| پژوهش | [Research & Technology Development](https://shaiinarab.github.io/sace-roadmap-rtd/) | [مخزن مسیر](https://github.com/Shaiinarab/sace-roadmap-rtd) |
+| بازی و رسانه | [Game Development](https://shaiinarab.github.io/sace-roadmap-game-development/) | [مخزن مسیر](https://github.com/Shaiinarab/sace-roadmap-game-development) · [سرفصل Hub](02-workshops/path-game-development.md) |
+
+مسیرهای «طرح آموزشی» در سرفصل‌های Hub هنوز به معنی اجرای قطعی یا تصویب نهادی نیستند. نسخه و وضعیت هر منبع بیرونی باید در مخزن خودش به‌روز بماند.
 
 ## بوت‌کمپ‌ها و رویدادها
 
