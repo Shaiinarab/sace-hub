@@ -2,28 +2,45 @@
 
 این پوشه مرجع مرکزی سرفصل‌ها و طرح‌های آموزشی SACE است. **پورتال SACE درگاه مشترک است؛ پروژه‌های اجرایی و مسیرهای مستقل هویت و مخزن خود را حفظ می‌کنند.**
 
-## مسیرهای اصلی
+## دوازده سرفصل مرجع در Hub
 
-| # | مسیر | تمرکز | مرجع محتوا / پروژه | وضعیت |
+این فایل‌ها سرفصل‌های آموزشی محلی‌اند. هرجا پروژه مستقل وجود دارد، محتوای اجرایی و انتشار در مخزن آن پروژه مرجع است.
+
+| # | مسیر | تمرکز | سرفصل Hub | مرجع مستقل / وضعیت |
 |---|---|---|---|---|
-| ۱ | کارگاه صفر | هوش مصنوعی، خلاقیت دیجیتال، Agent و پژوهش | [Everyday AI](https://github.com/Shaiinarab/sace-roadmap-everyday-ai) | پایلوت پیشنهادی |
-| ۲ | Linux & Windows | سیستم‌عامل، Firmware، بوت، نصب، لینوکس و بازیابی | [Linux](https://github.com/Shaiinarab/sace-roadmap-linux) · [Windows](https://github.com/Shaiinarab/sace-roadmap-windows) | مسیرهای مستقل؛ بوت و نصب Bootcraft در مرحله ۱ هر دو ادغام شده |
-| ۳ | آخرین قطرات هایپ | بلاکچین، DeFi و داده آن‌چین | [Crypto Hype](https://github.com/Shaiinarab/sace-roadmap-web3) | وب‌سایت آموزشی منتشرشده |
-| ۴ | مهندسی نرم‌افزار و برنامه‌نویسی | الگوریتم، وب، Backend، API، داده، تست و معماری | [طرح مسیر](path-software-engineering.md) | طرح آموزشی |
-| ۵ | بازی‌سازی | طراحی بازی، Godot، Unity، فیزیک و انتشار | [طرح مسیر](path-game-development.md) | طرح آموزشی |
-| ۶ | اینترنت اشیا و سیستم‌های نهفته | ESP32، Arduino، سنسور، MQTT و امنیت دستگاه | [طرح مسیر](path-iot-embedded.md) | طرح آموزشی |
-| ۷ | روباتیک | الکترونیک، کنترل، حسگر، ROS 2 و خودمختاری | [طرح مسیر](path-robotics.md) | طرح آموزشی |
-| ۸ | امنیت سایبری | دفاع، hardening، امنیت وب/شبکه و پاسخ رخداد | [طرح مسیر](path-cybersecurity.md) | طرح آموزشی |
-| ۹ | فتح پرچم (CTF) | Web، Crypto، Forensics، Reverse، Pwn و OSINT در محیط مجاز | [CTF Roadmap](https://github.com/Shaiinarab/sace-roadmap-ctf) · [وب‌سایت](https://shaiinarab.github.io/sace-roadmap-ctf/) | پروژه مستقل |
-| ۱۰ | شبکه و زیرساخت | TCP/IP، subnetting، routing، DNS و مجازی‌سازی | [طرح مسیر](path-networking.md) | طرح آموزشی |
-| ۱۱ | پژوهش آکادمیک | سواد پژوهش، مرور ادبیات و مقاله‌نویسی | [Researcher](https://github.com/Shaiinarab/sace-roadmap-research) | پروژه مستقل |
-| ۱۲ | انگلیسی تخصصی مهندسی کامپیوتر | مستندات، debugging، GitHub، ارتباط حرفه‌ای و مصاحبه | [CE English](https://github.com/Shaiinarab/sace-course-technical-english) · [وب‌سایت](https://shaiinarab.github.io/sace-course-technical-english/) | پروژه مستقل |
+| ۱ | AI & Machine Learning | داده، مدل، ارزیابی، LLM و RAG | [path-ai.md](path-ai.md) | [AI Roadmap](https://github.com/Shaiinarab/sace-roadmap-ai) |
+| ۲ | Bioinformatics | داده زیستی، توالی‌یابی و تحلیل بازتولیدپذیر | [path-bioinformatics.md](path-bioinformatics.md) | [Bioinformatics Roadmap](https://github.com/Shaiinarab/sace-roadmap-bioinformatics) |
+| ۳ | CE English | مستندات، debugging، Git و ارتباط فنی | [path-ce-english.md](path-ce-english.md) | [CE English](https://github.com/Shaiinarab/sace-course-technical-english) |
+| ۴ | Cloud & Infrastructure | Linux، کانتینر، CI/CD، پایش و بازیابی | [path-cloud.md](path-cloud.md) | [Cloud Roadmap](https://github.com/Shaiinarab/sace-roadmap-cloud) |
+| ۵ | CTF | Web، Crypto، Forensics، Reverse و Pwn در محیط مجاز | [path-ctf.md](path-ctf.md) | [CTF Roadmap](https://github.com/Shaiinarab/sace-roadmap-ctf) |
+| ۶ | Cybersecurity | دفاع، hardening، امنیت وب/شبکه و پاسخ رخداد | [path-cybersecurity.md](path-cybersecurity.md) | طرح آموزشی Hub |
+| ۷ | Game Development | طراحی بازی، موتور، تست و انتشار | [path-game-development.md](path-game-development.md) | [Game Development Roadmap](https://github.com/Shaiinarab/sace-roadmap-game-development) |
+| ۸ | IoT & Embedded | ESP32، Arduino، سنسور، MQTT و امنیت دستگاه | [path-iot-embedded.md](path-iot-embedded.md) | طرح آموزشی Hub |
+| ۹ | Networking | TCP/IP، subnetting، routing، DNS و مجازی‌سازی | [path-networking.md](path-networking.md) | [Networking Roadmap](https://github.com/Shaiinarab/sace-roadmap-networking) |
+| ۱۰ | Quantum Computing | مدار، الگوریتم، نویز و شبیه‌ساز | [path-quantum.md](path-quantum.md) | [Quantum Roadmap](https://github.com/Shaiinarab/sace-roadmap-quantum) |
+| ۱۱ | Robotics | الکترونیک، کنترل، حسگر، ROS 2 و خودمختاری | [path-robotics.md](path-robotics.md) | طرح آموزشی Hub |
+| ۱۲ | Software Engineering | الگوریتم، وب، API، داده، تست و معماری | [path-software-engineering.md](path-software-engineering.md) | طرح آموزشی Hub |
+
+## ده مسیر مستقل با محتوای مرجع در مخزن جدا
+
+| مسیر | مخزن مرجع |
+|---|---|
+| Everyday AI | [sace-roadmap-everyday-ai](https://github.com/Shaiinarab/sace-roadmap-everyday-ai) |
+| Linux | [sace-roadmap-linux](https://github.com/Shaiinarab/sace-roadmap-linux) |
+| Windows | [sace-roadmap-windows](https://github.com/Shaiinarab/sace-roadmap-windows) |
+| Data & SQL | [sace-roadmap-data](https://github.com/Shaiinarab/sace-roadmap-data) |
+| Web3 & DeFi | [sace-roadmap-web3](https://github.com/Shaiinarab/sace-roadmap-web3) |
+| Quantitative Finance | [sace-roadmap-quant](https://github.com/Shaiinarab/sace-roadmap-quant) |
+| FinTech | [sace-roadmap-fintech](https://github.com/Shaiinarab/sace-roadmap-fintech) |
+| Researcher | [sace-roadmap-research](https://github.com/Shaiinarab/sace-roadmap-research) |
+| Research & Technology Development | [sace-roadmap-rtd](https://github.com/Shaiinarab/sace-roadmap-rtd) |
+| Special Ops | [sace-roadmap-special-ops](https://github.com/Shaiinarab/sace-roadmap-special-ops) |
 
 ## نگاه میان‌رشته‌ای
 
 این کاتالوگ فقط مسیرهای کامپیوتر و مهندسی کامپیوتر را پیشنهاد می‌دهد و مسیر جداگانه‌ای برای رشته‌های دیگر نمی‌سازد. به‌جای آن، سرفصل هر مسیر (`path-*.md`) یک بخش **«ارتباط میان‌رشته‌ای»** دارد که می‌گوید مفاهیم آن مسیر با چه رشته‌هایی پیوند دارد و دانشجوی آن رشته از کجا می‌تواند شروع کند؛ برای نمونه امنیت با حقوق و مدیریت، هوش مصنوعی با پزشکی و کشاورزی، بازی‌سازی با هنر و روان‌شناسی.
 
-همین جمله روی کارت هر مسیر در کاتالوگ سایت هم نمایش داده می‌شود. همه ابزارها آزاد و رایگان‌اند و هیچ پیش‌نیاز رشته دیگری لازم نیست.
+همین پیوند روی کارت هر مسیر در کاتالوگ نمایش داده می‌شود. اولویت با ابزارهای آزاد و رایگان است؛ اما حساب کاربری، سهمیه سرویس ابری و دسترسی منطقه‌ای باید برای هر منبع جداگانه بررسی شود. پیش‌نیاز رشته دیگری لازم نیست.
 
 ## اسناد مشترک و فعالیت‌های تکمیلی
 
