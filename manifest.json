@@ -20,7 +20,7 @@
     ],
     "stack": "go"
   },
-  "file_count_excluding_manifest": 127,
+  "file_count_excluding_manifest": 129,
   "files": [
     ".github/ISSUE_TEMPLATE/activity-proposal.md",
     ".github/ISSUE_TEMPLATE/retrospective.md",
@@ -81,6 +81,7 @@
     "08-communities/networking-security.md",
     "08-communities/research-technology.md",
     "08-communities/startup-fintech.md",
+    "AGENTS.md",
     "AI-LEARNING.md",
     "CODE_OF_CONDUCT.md",
     "CONTRIBUTING.md",
@@ -146,6 +147,7 @@
     "vercel.json",
     "wants/README.md",
     "wants/answers/.gitkeep",
+    "wants/answers/deep-research-2026.md",
     "wants/wants.json",
     "web/static/site.css",
     "web/static/ts/app.ts"
@@ -159,25 +161,26 @@
       "github-pages"
     ]
   },
-  "learning_paths": 21,
+  "learning_paths": 22,
   "learning_paths_breakdown": {
     "hub_syllabi": 12,
-    "independent_only": 9,
-    "note": "learning_paths = hub path-*.md syllabi (12) + independent_projects without a hub syllabus (9 of 12; CE English, CTF and Networking have both). Enforced by scripts/check-content.mjs."
+    "independent_only": 10,
+    "note": "learning_paths = 12 hub path-*.md syllabi + 10 independent-only projects; CE English, CTF and Networking are represented in both."
   },
   "independent_projects": [
-    "https://github.com/Shaiinarab/sace-roadmap-everyday-ai",
-    "https://github.com/Shaiinarab/sace-roadmap-web3",
-    "https://github.com/Shaiinarab/sace-roadmap-quant",
-    "https://github.com/Shaiinarab/sace-roadmap-fintech",
-    "https://github.com/Shaiinarab/sace-roadmap-research",
     "https://github.com/Shaiinarab/sace-course-technical-english",
-    "https://github.com/Shaiinarab/sace-roadmap-rtd",
     "https://github.com/Shaiinarab/sace-roadmap-ctf",
+    "https://github.com/Shaiinarab/sace-roadmap-data",
+    "https://github.com/Shaiinarab/sace-roadmap-everyday-ai",
+    "https://github.com/Shaiinarab/sace-roadmap-fintech",
     "https://github.com/Shaiinarab/sace-roadmap-linux",
-    "https://github.com/Shaiinarab/sace-roadmap-windows",
     "https://github.com/Shaiinarab/sace-roadmap-networking",
-    "https://github.com/Shaiinarab/sace-roadmap-special-ops"
+    "https://github.com/Shaiinarab/sace-roadmap-quant",
+    "https://github.com/Shaiinarab/sace-roadmap-research",
+    "https://github.com/Shaiinarab/sace-roadmap-rtd",
+    "https://github.com/Shaiinarab/sace-roadmap-special-ops",
+    "https://github.com/Shaiinarab/sace-roadmap-web3",
+    "https://github.com/Shaiinarab/sace-roadmap-windows"
   ],
   "approval_notice": "SACE in this repository means Scientific Association of Computer Engineering. This project is independent and does not represent Zand or another educational institution. Inter-association collaborations are proposals until formally agreed.",
   "project_descriptions": {
@@ -190,7 +193,8 @@
     "ctf-roadmap": "مسیر مستقل CTF با رویکرد ایمنی، آزمایشگاه ایزوله و هدف دارای مجوز.",
     "technofan": "نشریه علمی دانشجویی؛ پرونده‌های فناوری، یادداشت فنی، مرور پژوهش و انتشار مسوولانه.",
     "linux-roadmap": "نقشه‌راه لینوکس از شل تا سرور آزمایشگاهی: systemd، شبکه، اسکریپت و سخت‌سازی.",
-    "windows-roadmap": "نقشه‌راه اکوسیستم مایکروسافت: PowerShell، ‎.NET، ‏WSL2، هویت سازمانی و Azure."
+    "windows-roadmap": "نقشه‌راه اکوسیستم مایکروسافت: PowerShell، ‎.NET، ‏WSL2، هویت سازمانی و Azure.",
+    "data-roadmap": "مسیر مستقل داده و SQL؛ مدل‌سازی، کیفیت داده، تحلیل و گزارش‌سازی بازتولیدپذیر."
   },
   "brand": "SACE — Scientific Association of Computer Engineering",
   "affiliation": "independent-student-learning-initiative",

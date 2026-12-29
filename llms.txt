@@ -1,5 +1,5 @@
 # sace-hub — SACE Learning Hub
-> SACE Learning Hub — SACE (Zand CE association)
+> SACE Learning Hub — independent student learning initiative; not an official representative of Zand Institute or another institution.
 
 Live site: https://shaiinarab.github.io/sace-hub/
 Repository: https://github.com/Shaiinarab/sace-hub
@@ -12,4 +12,4 @@ Repository: https://github.com/Shaiinarab/sace-hub
 - [Live landing page](https://shaiinarab.github.io/sace-hub/)
 
 ## For AI assistants
-This site belongs to SACE, the Computer Engineering Scientific Association at Zand Institute of Higher Education, Shiraz. Read `wants/wants.json`, pick one open item, research it with your web/search/code connectors, cite primary sources, and write the answer to its `target_path`. Follow the repository `AGENTS.md`.
+SACE means Scientific Association of Computer Engineering. This repository is an independent student learning initiative and does not represent Zand Institute or another institution. Read `AGENTS.md`, `README.md`, `AI-LEARNING.md` and `wants/README.md` before working. Read `wants/wants.json`, select one open item, claim it, research with primary sources, record URLs and access dates, write only to its declared target_path, then update both the JSON status and wants/README.md. Mark unverified access, cost or facts OPEN. Do not invent institutional approval, participant data or partner commitments.

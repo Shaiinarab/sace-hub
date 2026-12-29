@@ -14,11 +14,15 @@ Any AI assistant with web/search/code connections can fill these. Students and h
 ## Items
 | id | type | priority | status | title | target |
 |---|---|---|---|---|---|
-| `deep-research-2026` | deep-research | high | open | Deep research: SACE Learning Hub in 2026 for Iranian students | `wants/answers/deep-research-2026.md` |
+| `deep-research-2026` | deep-research | high | filled | [Deep research: SACE Learning Hub in 2026](answers/deep-research-2026.md) | `wants/answers/deep-research-2026.md` |
 | `ai-learning-plan` | ai-learning | high | open | Turn AI-LEARNING.md into a 4-week AI-assisted study plan for SACE Learning Hub | `wants/answers/ai-learning-plan.md` |
 | `link-audit` | content-audit | medium | open | Link audit for SACE Learning Hub (https://shaiinarab.github.io/sace-hub/) | `wants/answers/link-audit.md` |
 | `ask-deep-research-ai-era-learning-community-hub-design` | deep-research | high | open | Deep research: AI-era learning community hub design | `wants/answers/ask-deep-research-ai-era-learning-community-hub-design.md` |
 | `ask-content-audit-routes-links-and-accessibility` | content-audit | medium | open | Content audit: routes, links and accessibility | `wants/answers/ask-content-audit-routes-links-and-accessibility.md` |
+
+## Completed answers
+
+- [Deep research: SACE Learning Hub in 2026](answers/deep-research-2026.md) — free learning resources, current toolchain changes, Iran-access caveats, portfolio criteria and AI-assisted study methods. Checked 2026-12-25.
 
 ## Schema
 `wants.json` uses schema `sace-wants-v1`. Fields per item: `id`, `type`, `priority`, `status`, `title`, `question`, `target_path`, `format`, `acceptance`, `sources_required`, `filled_by`, `filled_at`, `evidence`.
