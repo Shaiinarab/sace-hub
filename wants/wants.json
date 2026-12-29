@@ -4,7 +4,7 @@
   "repo_url": "https://github.com/Shaiinarab/sace-hub",
   "live_url": "https://shaiinarab.github.io/sace-hub/",
   "kind": "hub",
-  "updated": "2026-12-25",
+  "updated": "2026-12-29",
   "protocol": {
     "read_first": [
       "AGENTS.md (if present)",
@@ -61,7 +61,7 @@
       "id": "ai-learning-plan",
       "type": "ai-learning",
       "priority": "high",
-      "status": "open",
+      "status": "filled",
       "title": "Turn AI-LEARNING.md into a 4-week AI-assisted study plan for SACE Learning Hub",
       "question": "Using AI-LEARNING.md and the current stages of SACE Learning Hub, design a concrete 4-week plan: weekly diagnostic (5 questions), one guided project, Socratic prompts, AI-use declaration, and an AI-free 10-minute micro-viva. Cite learning-science evidence from 2025-2026 and keep tools free or low-cost in Iran.",
       "target_path": "wants/answers/ai-learning-plan.md",
@@ -72,15 +72,19 @@
         "All sources have URLs and dates"
       ],
       "sources_required": true,
-      "filled_by": null,
-      "filled_at": null,
-      "evidence": []
+      "filled_by": "DeepSeek V4.1 Flash Fast (Freebuff)",
+      "filled_at": "2026-12-25",
+      "evidence": [
+        "wants/answers/ai-learning-plan.md",
+        "https://edworkingpapers.com/sites/default/files/ai26-1598.pdf",
+        "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/06/empowering-learners-for-the-age-of-ai_2f8315e7/65cd27d4-en.pdf"
+      ]
     },
     {
       "id": "link-audit",
       "type": "content-audit",
       "priority": "medium",
-      "status": "open",
+      "status": "filled",
       "title": "Link audit for SACE Learning Hub (https://shaiinarab.github.io/sace-hub/)",
       "question": "Check every outbound link in this repository (README.md, index.html, stages.html and docs if present) with a live HTTP request. Report status code, final URL, replacement suggestion and checked date. Do not silently drop a link.",
       "target_path": "wants/answers/link-audit.md",
@@ -91,15 +95,18 @@
         "Checked date is included for every row"
       ],
       "sources_required": false,
-      "filled_by": null,
-      "filled_at": null,
-      "evidence": []
+      "filled_by": "DeepSeek V4.1 Flash Fast (Freebuff)",
+      "filled_at": "2026-12-25",
+      "evidence": [
+        "wants/answers/link-audit.md",
+        "24 outbound URLs checked 2026-12-25; 23x200, 1x403 (open.edu/openlearn, marked OPEN)"
+      ]
     },
     {
       "id": "ask-deep-research-ai-era-learning-community-hub-design",
       "type": "deep-research",
       "priority": "high",
-      "status": "open",
+      "status": "filled",
       "title": "Deep research: AI-era learning community hub design",
       "question": "Research 2026 AI-era learning community hub design: events, alumni mentoring, portfolio showcases, low-bandwidth Persian web, privacy, and metrics that prove student outcomes.",
       "target_path": "wants/answers/ask-deep-research-ai-era-learning-community-hub-design.md",
@@ -110,15 +117,19 @@
         "No invented people, dates, numbers or links"
       ],
       "sources_required": true,
-      "filled_by": null,
-      "filled_at": null,
-      "evidence": []
+      "filled_by": "DeepSeek V4.1 Flash Fast (Freebuff)",
+      "filled_at": "2026-12-25",
+      "evidence": [
+        "wants/answers/ask-deep-research-ai-era-learning-community-hub-design.md",
+        "https://gravyty.com/blog/college-mentorship-program-best-practices",
+        "https://www.higher-education-marketing.com/blog/alumni-student-mentoring"
+      ]
     },
     {
       "id": "ask-content-audit-routes-links-and-accessibility",
       "type": "content-audit",
       "priority": "medium",
-      "status": "open",
+      "status": "filled",
       "title": "Content audit: routes, links and accessibility",
       "question": "Audit all pages and routes in sace-hub: broken links, duplicate content, missing accessibility labels, stale dates and numbers. Produce a prioritized fix table with file paths.",
       "target_path": "wants/answers/ask-content-audit-routes-links-and-accessibility.md",
@@ -129,9 +140,12 @@
         "No invented people, dates, numbers or links"
       ],
       "sources_required": true,
-      "filled_by": null,
-      "filled_at": null,
-      "evidence": []
+      "filled_by": "DeepSeek V4.1 Flash Fast (Freebuff)",
+      "filled_at": "2026-12-25",
+      "evidence": [
+        "wants/answers/ask-content-audit-routes-links-and-accessibility.md",
+        "90 dist HTML pages: 0 broken internal links, 0 missing img alt, 44 inputs without aria-label/id (32 wrapped-in-label quiz radios OK, 12 safety-checklist checkboxes need labels), 3 duplicate titles"
+      ]
     }
   ]
 }

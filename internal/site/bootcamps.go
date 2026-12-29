@@ -31,11 +31,60 @@ var extraBootcamps = []bootcamp{
 }
 
 func bootcampCard(b bootcamp) string {
-	return fmt.Sprintf(`<article class="path-card static"><div class="card-top"><span class="code">%s</span><span class="status">%s</span></div><h3>%s</h3><p class="muted"><b>مخاطب:</b> %s</p><p class="muted"><b>مدت:</b> %s</p><p class="muted"><b>خروجی:</b> %s</p><p class="muted"><b>ابزار:</b> %s</p><p class="note"><b>آنلاین:</b> %s</p><p class="note"><b>حضوری (در صورت امکان):</b> %s</p></article>`,
-		esc(b.Code), esc(b.Kind), esc(b.Title), esc(b.For), esc(b.Duration), esc(b.Outcome), esc(b.Tools), esc(b.Online), esc(b.InPerson))
+	return fmt.Sprintf(`<article class="path-card static" data-bootcamp data-kind="%s"><div class="card-top"><span class="code">%s</span><span class="status">%s</span></div><h3>%s</h3><p class="muted"><b>مخاطب:</b> %s</p><p class="muted"><b>مدت:</b> %s</p><p class="muted"><b>خروجی:</b> %s</p><p class="muted"><b>ابزار:</b> %s</p><p class="note"><b>آنلاین:</b> %s</p><p class="note"><b>حضوری (در صورت امکان):</b> %s</p></article>`,
+		esc(b.Kind), esc(b.Code), esc(b.Kind), esc(b.Title), esc(b.For), esc(b.Duration), esc(b.Outcome), esc(b.Tools), esc(b.Online), esc(b.InPerson))
+}
+
+// bootcampKinds derives the filter chips and their counts from the Kind field
+// of every bootcamp, so a new kind of bootcamp gets a chip without a second
+// list to maintain.
+func bootcampKinds() []struct {
+	Kind  string
+	Count int
+} {
+	var kinds []struct {
+		Kind  string
+		Count int
+	}
+	seen := map[string]int{}
+	for _, list := range [][]bootcamp{essentialBootcamps, extraBootcamps} {
+		for _, b := range list {
+			for _, part := range strings.Split(b.Kind, "·") {
+				k := strings.TrimSpace(part)
+				if k == "" {
+					continue
+				}
+				if _, ok := seen[k]; !ok {
+					seen[k] = 0
+					kinds = append(kinds, struct {
+						Kind  string
+						Count int
+					}{k, 0})
+				}
+			}
+		}
+	}
+	for i := range kinds {
+		for _, list := range [][]bootcamp{essentialBootcamps, extraBootcamps} {
+			for _, b := range list {
+				for _, part := range strings.Split(b.Kind, "·") {
+					if strings.TrimSpace(part) == kinds[i].Kind {
+						kinds[i].Count++
+						break
+					}
+				}
+			}
+		}
+	}
+	return kinds
 }
 
 func bootcampPage(base string) string {
+	total := len(essentialBootcamps) + len(extraBootcamps)
+	nEssential := faNum(len(essentialBootcamps))
+	nExtra := faNum(len(extraBootcamps))
+	nTotal := faNum(total)
+
 	var essential, extra strings.Builder
 	for _, b := range essentialBootcamps {
 		essential.WriteString(bootcampCard(b))
@@ -43,10 +92,19 @@ func bootcampPage(base string) string {
 	for _, b := range extraBootcamps {
 		extra.WriteString(bootcampCard(b))
 	}
+
+	var chips strings.Builder
+	chips.WriteString(`<div class="chips" role="group" aria-label="فیلتر نوع بوت‌کمپ"><span class="chips-label">نوع:</span>`)
+	chips.WriteString(`<button type="button" class="chip" data-bc-kind="all" aria-pressed="true">همه <span class="chip-count">` + nTotal + `</span></button>`)
+	for _, k := range bootcampKinds() {
+		chips.WriteString(`<button type="button" class="chip" data-bc-kind="` + esc(k.Kind) + `" aria-pressed="false">` + esc(k.Kind) + ` <span class="chip-count">` + faNum(k.Count) + `</span></button>`)
+	}
+	chips.WriteString(`</div>`)
+
 	return `<section class="page-hero">` +
-		`<h1>بوت‌کمپ‌ها</h1>` +
-		`<p class="hero-lead">پانزده بوت‌کمپ پیشنهادی: پنج بوت‌کمپ ضروری برای شروع، و ده بوت‌کمپ میان‌رشته‌ای، تخصصی، هنری و پرطرفدار. همه با ابزار آزاد و بدون پیش‌نیاز پولی. هر بوت‌کمپ دو حالت اجرا دارد: آنلاین (پیش‌فرض) و حضوری (در صورت تامین فضا و حداقل ۱۲ نفر).</p>` +
-		`<p><a class="button primary" href="` + base + `/workshops/">رای و پیشنهاد در کارگاه‌ها <span>←</span></a> <a class="button ghost" href="` + base + `/docs/02-workshops/bootcamps/">سند کامل بوت‌کمپ‌ها</a></p>` +
+		`<p class="eyebrow">پیشنهاد، نه تقویم</p><h1>بوت‌کمپ‌ها</h1>` +
+		`<p class="hero-lead">` + nTotal + ` بوت‌کمپ پیشنهادی: ` + nEssential + ` بوت‌کمپ ضروری برای شروع، و ` + nExtra + ` بوت‌کمپ میان‌رشته‌ای، تخصصی، هنری و پرطرفدار. همه با ابزار آزاد و بدون پیش‌نیاز پولی. هر بوت‌کمپ دو حالت اجرا دارد: آنلاین (پیش‌فرض) و حضوری (در صورت تامین فضا و حداقل ۱۲ نفر).</p>` +
+		`<p><a class="button primary" href="` + base + `/workshops/">رای و پیشنهاد در کارگاه‌ها <span aria-hidden="true">←</span></a> <a class="button ghost" href="` + base + `/docs/02-workshops/bootcamps/">سند کامل بوت‌کمپ‌ها</a></p>` +
 		`</section>` +
 		`<section class="section">` +
 		`<div class="section-head"><h2>شب‌ساخت ۲ — بوت‌کمپ شبانه مهندسی نرم‌افزار</h2></div>` +
@@ -63,15 +121,17 @@ func bootcampPage(base string) string {
 		`</div>` +
 		`<p class="section-note">حضوری شاخه جدا نیست: اگر فضا یا حداقل ۱۲ نفر آماده نشود، همان بوت‌کمپ آنلاین برگزار می‌شود و خروجی‌اش همان است.</p>` +
 		`</section>` +
-		`<section class="section">` +
-		`<div class="section-head"><h2>پنج بوت‌کمپ ضروری</h2></div>` +
-		`<p class="section-note">پایه‌های مشترک برای هر دانشجوی کامپیوتر و هر تازه‌واردی که می‌خواهد با داده و فناوری کار کند. ترتیب پیشنهادی: B01، B02، B03، B04، B05.</p>` +
-		`<div class="path-grid">` + essential.String() + `</div>` +
-		`</section>` +
-		`<section class="section">` +
-		`<div class="section-head"><h2>ده بوت‌کمپ میان‌رشته‌ای، تخصصی، هنری و پرطرفدار</h2></div>` +
-		`<p class="section-note">برای دانشجویانی که می‌خواهند توان فنی را به رشته خودشان وصل کنند یا یک حوزه جذاب را امتحان کنند. هیچ‌کدام پیش‌نیاز پولی ندارد؛ چند مورد ابزار حضوری لازم دارد که در همان کارت گفته شده است.</p>` +
-		`<div class="path-grid">` + extra.String() + `</div>` +
+		`<section class="section" data-bc-filter>` +
+		`<div class="section-head"><h2>فیلتر بوت‌کمپ‌ها</h2></div>` +
+		chips.String() +
+		`<p class="result-count" id="bc-count" role="status" aria-live="polite">` + nTotal + ` بوت‌کمپ از ` + nTotal + ` بوت‌کمپ</p>` +
+		`<div class="section-head bc-head"><h2>` + nEssential + ` بوت‌کمپ ضروری</h2><span class="muted">شروع مشترک</span></div>` +
+		`<p class="section-note bc-note">پایه‌های مشترک برای هر دانشجوی کامپیوتر و هر تازه‌واردی که می‌خواهد با داده و فناوری کار کند. ترتیب پیشنهادی: B01، B02، B03، B04، B05.</p>` +
+		`<div class="path-grid" data-bc-grid="essential">` + essential.String() + `</div>` +
+		`<div class="section-head bc-head"><h2>` + nExtra + ` بوت‌کمپ میان‌رشته‌ای، تخصصی، هنری و پرطرفدار</h2></div>` +
+		`<p class="section-note bc-note">برای دانشجویانی که می‌خواهند توان فنی را به رشته خودشان وصل کنند یا یک حوزه جذاب را امتحان کنند. هیچ‌کدام پیش‌نیاز پولی ندارد؛ چند مورد ابزار حضوری لازم دارد که در همان کارت گفته شده است.</p>` +
+		`<div class="path-grid" data-bc-grid="extra">` + extra.String() + `</div>` +
+		`<p class="empty" id="bc-empty" hidden>بوت‌کمپی با این نوع پیدا نشد؛ فیلتر را روی «همه» بگذار.</p>` +
 		`</section>` +
 		`<section class="section">` +
 		`<div class="section-head"><h2>چطور اجرا می‌شود</h2></div>` +

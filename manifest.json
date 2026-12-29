@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "created": "2026-11-16",
-  "updated": "2026-12-25",
+  "updated": "2026-12-29",
   "status": "draft-independent-not-institutionally-approved",
   "site": {
     "name": "SACE Hub",
@@ -20,7 +20,7 @@
     ],
     "stack": "go"
   },
-  "file_count_excluding_manifest": 129,
+  "file_count_excluding_manifest": 136,
   "files": [
     ".github/ISSUE_TEMPLATE/activity-proposal.md",
     ".github/ISSUE_TEMPLATE/retrospective.md",
@@ -122,8 +122,11 @@
     "go.sum",
     "internal/site/bootcamps.go",
     "internal/site/curriculum.go",
+    "internal/site/docs.go",
     "internal/site/export_test.go",
     "internal/site/pages.go",
+    "internal/site/quality_test.go",
+    "internal/site/quiz.go",
     "internal/site/site.go",
     "internal/site/site_test.go",
     "lib/programme.ts",
@@ -147,7 +150,11 @@
     "vercel.json",
     "wants/README.md",
     "wants/answers/.gitkeep",
+    "wants/answers/ai-learning-plan.md",
+    "wants/answers/ask-content-audit-routes-links-and-accessibility.md",
+    "wants/answers/ask-deep-research-ai-era-learning-community-hub-design.md",
     "wants/answers/deep-research-2026.md",
+    "wants/answers/link-audit.md",
     "wants/wants.json",
     "web/static/site.css",
     "web/static/ts/app.ts"
@@ -161,11 +168,11 @@
       "github-pages"
     ]
   },
-  "learning_paths": 22,
+  "learning_paths": 24,
   "learning_paths_breakdown": {
     "hub_syllabi": 12,
-    "independent_only": 10,
-    "note": "learning_paths = 12 hub path-*.md syllabi + 10 independent-only projects; CE English, CTF and Networking are represented in both."
+    "independent_only": 12,
+    "note": "learning_paths = 12 hub path-*.md syllabi + 12 independent-only projects; CE English, CTF and Networking are represented in both."
   },
   "independent_projects": [
     "https://github.com/Shaiinarab/sace-course-technical-english",
@@ -173,6 +180,8 @@
     "https://github.com/Shaiinarab/sace-roadmap-data",
     "https://github.com/Shaiinarab/sace-roadmap-everyday-ai",
     "https://github.com/Shaiinarab/sace-roadmap-fintech",
+    "https://github.com/Shaiinarab/sace-roadmap-hardware-prototyping",
+    "https://github.com/Shaiinarab/sace-roadmap-iot-robotics",
     "https://github.com/Shaiinarab/sace-roadmap-linux",
     "https://github.com/Shaiinarab/sace-roadmap-networking",
     "https://github.com/Shaiinarab/sace-roadmap-quant",
@@ -194,7 +203,9 @@
     "technofan": "نشریه علمی دانشجویی؛ پرونده‌های فناوری، یادداشت فنی، مرور پژوهش و انتشار مسوولانه.",
     "linux-roadmap": "نقشه‌راه لینوکس از شل تا سرور آزمایشگاهی: systemd، شبکه، اسکریپت و سخت‌سازی.",
     "windows-roadmap": "نقشه‌راه اکوسیستم مایکروسافت: PowerShell، ‎.NET، ‏WSL2، هویت سازمانی و Azure.",
-    "data-roadmap": "مسیر مستقل داده و SQL؛ مدل‌سازی، کیفیت داده، تحلیل و گزارش‌سازی بازتولیدپذیر."
+    "data-roadmap": "مسیر مستقل داده و SQL؛ مدل‌سازی، کیفیت داده، تحلیل و گزارش‌سازی بازتولیدپذیر.",
+    "iot-robotics-roadmap": "نقشه‌راه اینترنت اشیا و رباتیک؛ شبیه‌سازی رایگان، سیستم‌های نهفته و کنترل امن با ولتاژ پایین.",
+    "hardware-prototyping-roadmap": "نقشه‌راه پروتوتایپ سخت‌افزار؛ شبیه‌ساز، KiCad، مدارهای ولتاژ پایین و مستندسازی خطا."
   },
   "brand": "SACE — Scientific Association of Computer Engineering",
   "affiliation": "independent-student-learning-initiative",

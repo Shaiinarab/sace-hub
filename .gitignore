@@ -15,3 +15,14 @@ dist/
 .vercel/
 *.tsbuildinfo
 web/static/js/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.sqlite
+*.sqlite3
+.openclaw/
+.freebuff/
+session-*.md
+*-chat-*.md
+state/
+*.zip

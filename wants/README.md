@@ -15,14 +15,18 @@ Any AI assistant with web/search/code connections can fill these. Students and h
 | id | type | priority | status | title | target |
 |---|---|---|---|---|---|
 | `deep-research-2026` | deep-research | high | filled | [Deep research: SACE Learning Hub in 2026](answers/deep-research-2026.md) | `wants/answers/deep-research-2026.md` |
-| `ai-learning-plan` | ai-learning | high | open | Turn AI-LEARNING.md into a 4-week AI-assisted study plan for SACE Learning Hub | `wants/answers/ai-learning-plan.md` |
-| `link-audit` | content-audit | medium | open | Link audit for SACE Learning Hub (https://shaiinarab.github.io/sace-hub/) | `wants/answers/link-audit.md` |
-| `ask-deep-research-ai-era-learning-community-hub-design` | deep-research | high | open | Deep research: AI-era learning community hub design | `wants/answers/ask-deep-research-ai-era-learning-community-hub-design.md` |
-| `ask-content-audit-routes-links-and-accessibility` | content-audit | medium | open | Content audit: routes, links and accessibility | `wants/answers/ask-content-audit-routes-links-and-accessibility.md` |
+| `ai-learning-plan` | ai-learning | high | filled | Turn AI-LEARNING.md into a 4-week AI-assisted study plan for SACE Learning Hub | `wants/answers/ai-learning-plan.md` |
+| `link-audit` | content-audit | medium | filled | Link audit for SACE Learning Hub (https://shaiinarab.github.io/sace-hub/) | `wants/answers/link-audit.md` |
+| `ask-deep-research-ai-era-learning-community-hub-design` | deep-research | high | filled | Deep research: AI-era learning community hub design | `wants/answers/ask-deep-research-ai-era-learning-community-hub-design.md` |
+| `ask-content-audit-routes-links-and-accessibility` | content-audit | medium | filled | Content audit: routes, links and accessibility | `wants/answers/ask-content-audit-routes-links-and-accessibility.md` |
 
 ## Completed answers
 
 - [Deep research: SACE Learning Hub in 2026](answers/deep-research-2026.md) — free learning resources, current toolchain changes, Iran-access caveats, portfolio criteria and AI-assisted study methods. Checked 2026-12-25.
+- [AI-assisted 4-week study plan](answers/ai-learning-plan.md) — turns `AI-LEARNING.md` into four concrete weeks with an AI-free check each week. Checked 2026-12-25.
+- [Link audit](answers/link-audit.md) — 24 outbound URLs checked live; 23 returned 200, 1 returned 403 and is marked OPEN. Checked 2026-12-25.
+- [Deep research: AI-era learning community hub design](answers/ask-deep-research-ai-era-learning-community-hub-design.md) — mentoring, portfolio evidence, low-bandwidth Persian web, privacy and outcome metrics, each claim sourced or marked OPEN. Checked 2026-12-25.
+- [Content audit: routes, links and accessibility](answers/ask-content-audit-routes-links-and-accessibility.md) — 90 rendered pages scanned for broken internal links, missing labels and duplicate titles; prioritized fix table. Checked 2026-12-25.
 
 ## Schema
 `wants.json` uses schema `sace-wants-v1`. Fields per item: `id`, `type`, `priority`, `status`, `title`, `question`, `target_path`, `format`, `acceptance`, `sources_required`, `filled_by`, `filled_at`, `evidence`.

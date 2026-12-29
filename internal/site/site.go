@@ -2,6 +2,7 @@ package site
 
 import (
 	"bytes"
+	"encoding/json"
 	"fmt"
 	"html/template"
 	"os"
@@ -37,6 +38,8 @@ var Paths = []Path{
 	{"DAT", "data-sql", "DATA & SQL", "داده و SQL", "از فایل اکسل تا گزارشی که کسی بر اساسش تصمیم می‌گیرد؛ SQL، مدل داده، کیفیت داده، نمودار صادقانه و خط لوله تکرارپذیر.", "از صفر؛ بدون پیش‌نیاز", "پروژه مستقل", "Data Roadmap", "https://shaiinarab.github.io/sace-roadmap-data/", true, "ارتباط میان‌رشته‌ای: با هر رشته‌ای که داده دارد؛ مدیریت، اقتصاد، سلامت و علوم اجتماعی."},
 	{"IOT", "iot-embedded", "EMBEDDED & CONNECTED", "اینترنت اشیا و سیستم‌های نهفته", "ESP32، Arduino، سنسورها، پروتکل‌ها، MQTT، داشبورد و امنیت دستگاه.", "میانی؛ سخت‌افزار پایه لازم است", "طرح آموزشی", "طرح مسیر", "/docs/02-workshops/path-iot-embedded/", false, "ارتباط میان‌رشته‌ای: با مهندسی برق، پزشکی و کشاورزی؛ اول شبیه‌ساز رایگان، بعد قطعه."},
 	{"ROB", "robotics", "ROBOTICS", "روباتیک و سامانه‌های خودمختار", "الکترونیک، موتور، حسگر، کنترل، ROS 2، شبیه‌سازی و حرکت ایمن.", "میانی؛ گام‌به‌گام با سخت‌افزار", "طرح آموزشی", "طرح مسیر", "/docs/02-workshops/path-robotics/", false, "ارتباط میان‌رشته‌ای: با مهندسی برق و مکانیک؛ شبیه‌سازی رایگان و ایمنی اول."},
+	{"IOTR", "iot-robotics-roadmap", "IOT & ROBOTICS", "اینترنت اشیا و رباتیک", "اینترنت اشیا، سیستم‌های نهفته و رباتیک — نقشه‌راه مرحله‌ای SACE با آزمون تشخیصی، شبیه‌سازی رایگان و مسیر ادامه.", "مقدماتی تا میانی؛ بدون پیش‌نیاز رسمی", "پروژه مستقل", "IoT & Robotics Roadmap", "https://shaiinarab.github.io/sace-roadmap-iot-robotics/", true, "ارتباط میان‌رشته‌ای: با مهندسی برق، مکانیک، پزشکی و کشاورزی؛ اول شبیه‌سازی رایگان، بعد قطعه، فقط ولتاژ پایین."},
+	{"HWP", "hardware-prototyping-roadmap", "HARDWARE PROTOTYPING", "پروتوتایپ سخت‌افزار", "پروتوتایپ سخت‌افزار و مدارهای ولتاژ پایین — نقشه‌راه مرحله‌ای SACE با شبیه‌سازی، KiCad و مستندسازی خطا.", "بدون پیش‌نیاز رسمی؛ شبیه‌ساز رایگان", "پروژه مستقل", "Hardware Prototyping Roadmap", "https://shaiinarab.github.io/sace-roadmap-hardware-prototyping/", true, "ارتباط میان‌رشته‌ای: با برق، مکانیک و کشاورزی؛ مدار کم‌ولتاژ، شبیه‌ساز رایگان و مستندسازی خطا."},
 	{"SEC", "cybersecurity", "CYBER DEFENSE", "امنیت سایبری و دفاع دیجیتال", "مدل تهدید، سخت‌سازی، امنیت وب و شبکه، تحلیل رخداد و توسعه امن.", "میانی؛ شبکه پایه کمک می‌کند", "طرح آموزشی", "طرح مسیر", "/docs/02-workshops/path-cybersecurity/", false, "ارتباط میان‌رشته‌ای: با حقوق (حریم داده) و مدیریت (ریسک)؛ تمرین فقط در محیط مجاز."},
 	{"CTF", "ctf", "SECURITY CHALLENGES", "فتح پرچم · CTF", "چالش‌های Web، Crypto، Forensics، Reverse، Pwn و OSINT در محیط مجاز و ایزوله.", "پیشرفته؛ چالش‌های واقعی در لاب ایزوله", "پروژه مستقل", "CTF Roadmap", "https://shaiinarab.github.io/sace-roadmap-ctf/", true, "ارتباط میان‌رشته‌ای: با ریاضی و حقوق؛ یادگیری با چالش‌های آزاد و محیط ایزوله."},
 	{"NET", "networking", "NETWORKS & INFRA", "شبکه و زیرساخت", "TCP/IP، subnetting، switching، routing، DNS، Linux Networking و مجازی‌سازی.", "از صفر؛ پایه زیرساخت همه مسیرها", "پروژه مستقل", "Networking Roadmap", "https://shaiinarab.github.io/sace-roadmap-networking/", true, "ارتباط میان‌رشته‌ای: پایه مشترک با امنیت و زیرساخت هر رشته؛ ابزار رایگان."},
@@ -47,7 +50,7 @@ var Paths = []Path{
 // Free and low-cost: every path is built on free or open tools; no paid
 // subscription, GPU or hardware purchase is a prerequisite.
 
-var groups = []string{"00-governance", "01-orientation", "02-workshops", "03-podcast", "04-alumni-mentoring", "05-operations", "06-research", "07-roadmap", "08-communities"}
+var groups = groupDirs()
 var md = goldmark.New(goldmark.WithExtensions(extension.GFM))
 
 func esc(s string) string { return template.HTMLEscapeString(s) }
@@ -61,14 +64,34 @@ var bandOf = map[string][2]string{
 	"iot-embedded": {"mid", "میانی"}, "robotics": {"mid", "میانی"}, "cybersecurity": {"mid", "میانی"},
 	"ai-roadmap": {"beginner", "مبتدی"}, "cloud-roadmap": {"beginner", "مبتدی تا میانی"},
 	"quantum-roadmap": {"beginner", "مبتدی با ریاضی پایه"}, "bioinformatics-roadmap": {"beginner", "مبتدی"},
+	"iot-robotics-roadmap": {"beginner", "مقدماتی تا میانی"}, "hardware-prototyping-roadmap": {"beginner", "بدون پیش‌نیاز رسمی"},
 	"quant-roadmap": {"advanced", "پیشرفته"}, "rtd-roadmap": {"advanced", "پیشرفته"}, "ctf": {"advanced", "پیشرفته"},
 }
 
+// catOf maps a path code to the field used by the filter chips, the ecosystem
+// board and the pathfinder. Every Path must have an entry; quality_test.go
+// fails the build when one is missing, so a new path can never be invisible to
+// the filters.
 var catOf = map[string]string{
-	"AI": "ai", "OPS": "sys", "LIN": "sys", "WIN": "sys", "NET": "sys", "IOT": "sys", "ROB": "sys",
-	"SEC": "sec", "CTF": "sec", "WEB3": "fin", "QUANT": "fin", "FIN": "fin",
-	"SE": "web", "GAME": "web", "RES": "res", "RTD": "res", "ENG": "res",
-	"QPU": "sci", "BIO": "sci", "AIM": "ai", "CLD": "sys",
+	"AI": "ai", "AIM": "ai",
+	"OPS": "sys", "LIN": "sys", "WIN": "sys", "NET": "sys", "IOT": "sys", "ROB": "sys", "CLD": "sys",
+	"SEC": "sec", "CTF": "sec",
+	"WEB3": "fin", "QUANT": "fin", "FIN": "fin",
+	"SE": "web", "GAME": "web",
+	"RES": "res", "RTD": "res", "ENG": "res",
+	"DAT": "data",
+	"QPU": "sci", "BIO": "sci", "IOTR": "sci", "HWP": "sci",
+}
+
+var catLabel = map[string]string{
+	"sys": "سیستم و زیرساخت", "data": "داده", "sec": "امنیت", "ai": "هوش مصنوعی",
+	"fin": "مالی و وب۳", "web": "نرم‌افزار و بازی", "res": "پژوهش و زبان", "sci": "علم و مهندسی",
+}
+
+var catOrder = []string{"sys", "data", "sec", "ai", "fin", "web", "res", "sci"}
+
+var bandOrder = []struct{ Value, Label string }{
+	{"beginner", "مبتدی"}, {"mid", "میانی"}, {"advanced", "پیشرفته"}, {"all-levels", "چندسطحی"},
 }
 
 func band(p Path) (string, string) {
@@ -92,36 +115,99 @@ func faNum(n int) string {
 	return b.String()
 }
 
-func levelChips() string {
-	return `<div class="chips" role="group" aria-label="فیلتر سطح"><span class="chips-label">سطح تو:</span>` +
-		`<button type="button" class="chip" data-filter-group="band" data-filter-value="all" aria-pressed="true">همه سطح‌ها</button>` +
-		`<button type="button" class="chip" data-filter-group="band" data-filter-value="beginner" aria-pressed="false">مبتدی</button>` +
-		`<button type="button" class="chip" data-filter-group="band" data-filter-value="mid" aria-pressed="false">میانی</button>` +
-		`<button type="button" class="chip" data-filter-group="band" data-filter-value="advanced" aria-pressed="false">پیشرفته</button>` +
-		`<button type="button" class="chip" data-filter-group="band" data-filter-value="all-levels" aria-pressed="false">چندسطحی</button></div>` +
-		`<div class="chips" role="group" aria-label="فیلتر دسته"><span class="chips-label">حوزه:</span>` +
-		`<button type="button" class="chip" data-filter-group="cat" data-filter-value="all" aria-pressed="true">همه حوزه‌ها</button>` +
-		`<button type="button" class="chip" data-filter-group="cat" data-filter-value="sys" aria-pressed="false">سیستم و زیرساخت</button>` +
-		`<button type="button" class="chip" data-filter-group="cat" data-filter-value="sec" aria-pressed="false">امنیت</button>` +
-		`<button type="button" class="chip" data-filter-group="cat" data-filter-value="ai" aria-pressed="false">هوش مصنوعی</button>` +
-		`<button type="button" class="chip" data-filter-group="cat" data-filter-value="fin" aria-pressed="false">مالی و وب۳</button>` +
-		`<button type="button" class="chip" data-filter-group="cat" data-filter-value="web" aria-pressed="false">نرم‌افزار و بازی</button>` +
-		`<button type="button" class="chip" data-filter-group="cat" data-filter-value="res" aria-pressed="false">پژوهش و مهارت</button><button type="button" class="chip" data-filter-group="cat" data-filter-value="sci" aria-pressed="false">علم و مهندسی</button></div>`
+func countBand(value string) int {
+	n := 0
+	for _, p := range Paths {
+		if bk, _ := band(p); bk == value {
+			n++
+		}
+	}
+	return n
 }
 
-func ecosystemSVG(base string) string {
-	link := func(x int, label string) string {
-		return fmt.Sprintf(`<a href="%s/programs/" aria-hidden="true" tabindex="-1"><rect x="%d" y="18" width="128" height="44" rx="10"/><text x="%d" y="45">%s</text></a>`, base, x, x+64, label)
+func countCat(key string) int {
+	n := 0
+	for _, p := range Paths {
+		if catOf[p.Code] == key {
+			n++
+		}
 	}
-	return `<svg class="eco" viewBox="0 0 920 300" role="img" focusable="false" aria-label="نقشه اکوسیستم SACE: خوشه‌های مسیرها و پیوند آن‌ها">` +
-		`<text x="8" y="12">هوش مصنوعی و ساخت</text>` + link(8, "AI · کارگاه صفر") + link(144, "نرم‌افزار SE") + link(280, "بازی GAME") +
-		`<text x="424" y="12">سیستم‌ها و عملیات</text>` + link(424, "لینوکس LIN") + link(560, "شبکه NET") + link(696, "Special Ops") +
-		`<text x="8" y="108">امنیت و داده</text>` + link(8, "امنیت SEC") + link(144, "CTF") + link(280, "FinTech") + link(416, "Quant") + link(552, "Web3") +
-		`<text x="696" y="108">پژوهش و انسان</text>` + link(696, "Researcher") + link(832, "RTD") +
-		`<line x1="72" y1="62" x2="72" y2="120"/><line x1="208" y1="62" x2="208" y2="120"/><line x1="488" y1="62" x2="488" y2="120"/><line x1="760" y1="62" x2="760" y2="120"/>` +
-		`<text x="8" y="196">مهارت‌های مشترک همه مسیرها</text>` + link(8, "English ENG") + link(144, "ویندوز WIN") + link(280, "رباتیک ROB") + link(416, "اینترنت اشیا IOT") + link(552, "داده DAT") +
-		`<text x="8" y="282">از هر خوشه می‌توانی به خوشه دیگر پل بزنی؛ سطح‌بندی کارت‌ها می‌گوید از کجا وارد شوی تا در جریان بمانی.</text></svg>`
+	return n
 }
+
+func levelChips() string {
+	var b strings.Builder
+	b.WriteString(`<div class="chips" role="group" aria-label="فیلتر سطح"><span class="chips-label">سطح ورود:</span>`)
+	b.WriteString(`<button type="button" class="chip" data-filter-group="band" data-filter-value="all" aria-pressed="true">همه <span class="chip-count">` + faNum(len(Paths)) + `</span></button>`)
+	for _, opt := range bandOrder {
+		b.WriteString(`<button type="button" class="chip" data-filter-group="band" data-filter-value="` + esc(opt.Value) + `" aria-pressed="false">` + esc(opt.Label) + ` <span class="chip-count">` + faNum(countBand(opt.Value)) + `</span></button>`)
+	}
+	b.WriteString(`</div><div class="chips" role="group" aria-label="فیلتر حوزه"><span class="chips-label">حوزه:</span>`)
+	b.WriteString(`<button type="button" class="chip" data-filter-group="cat" data-filter-value="all" aria-pressed="true">همه <span class="chip-count">` + faNum(len(Paths)) + `</span></button>`)
+	for _, key := range catOrder {
+		n := countCat(key)
+		if n == 0 {
+			continue
+		}
+		b.WriteString(`<button type="button" class="chip" data-filter-group="cat" data-filter-value="` + esc(key) + `" aria-pressed="false">` + esc(catLabel[key]) + ` <span class="chip-count">` + faNum(n) + `</span></button>`)
+	}
+	b.WriteString(`</div>`)
+	return b.String()
+}
+
+// ecoShort keeps the first half of a two-part title ("لینوکس · مالکیت ماشین" ->
+// "لینوکس") so the ecosystem board reads as an index, not a wall of subtitles.
+func ecoShort(title string) string {
+	if i := strings.Index(title, "·"); i > 0 {
+		return strings.TrimSpace(title[:i])
+	}
+	return title
+}
+
+// ecosystemBoard replaces the old hand-placed RTL SVG. The SVG mirrored its
+// labels in an RTL document and clipped the nodes at the container edge; this
+// HTML board is generated from the same `Paths` table as the cards, so every
+// cluster and count is real and the layout stays responsive.
+func ecosystemBoard(base string) string {
+	clusters := 0
+	for _, key := range catOrder {
+		if countCat(key) > 0 {
+			clusters++
+		}
+	}
+	var b strings.Builder
+	b.WriteString(`<div class="eco-board" role="group" aria-label="خوشه‌های مسیرهای یادگیری">`)
+	b.WriteString(`<div class="eco-core"><span>SACE CORE</span><b>` + faNum(len(Paths)) + ` مسیر</b><small>` + faNum(clusters) + ` خوشه · هسته مشترک مهارت‌ها</small></div>`)
+	b.WriteString(`<div class="eco-clusters">`)
+	for _, key := range catOrder {
+		var items []Path
+		for _, p := range Paths {
+			if catOf[p.Code] == key {
+				items = append(items, p)
+			}
+		}
+		if len(items) == 0 {
+			continue
+		}
+		b.WriteString(`<article class="eco-cluster" data-cat="` + esc(key) + `"><header><h3>` + esc(catLabel[key]) + `</h3><span>` + faNum(len(items)) + ` مسیر</span></header><ul>`)
+		for _, p := range items {
+			bk, _ := band(p)
+			b.WriteString(`<li><a href="` + esc(href(base, p.Href)) + `" data-band="` + esc(bk) + `"><b>` + esc(p.Code) + `</b><span>` + esc(ecoShort(p.Title)) + `</span></a></li>`)
+		}
+		b.WriteString(`</ul></article>`)
+	}
+	b.WriteString(`</div></div>`)
+	return b.String()
+}
+
+// searchForm is the one search box both / and /programs/ use. It points at the
+// Go handler when the site is served by cmd/serve, and app.ts downgrades to
+// filtering the cards in place when a static host answers that route with 404.
+func searchForm(base string) string {
+	endpoint := href(base, "/api/search")
+	return fmt.Sprintf(`<form class="search" role="search" action="%s" method="get" hx-get="%s" hx-trigger="input changed delay:180ms, search" hx-target="#path-results" hx-swap="innerHTML" data-search-form><span class="search-icon" aria-hidden="true">⌕</span><input id="path-search" type="search" name="q" placeholder="جست‌وجو در مسیرها؛ مثلا امنیت، بازی‌سازی، شبکه..." aria-label="جست‌وجو در مسیرهای یادگیری" aria-describedby="path-count" autocomplete="off"><button type="button" class="search-clear" data-search-clear hidden aria-label="پاک کردن جست‌وجو">×</button><kbd aria-hidden="true">/</kbd></form>`, endpoint, endpoint)
+}
+
 func href(base, path string) string {
 	if strings.HasPrefix(path, "http://") || strings.HasPrefix(path, "https://") {
 		return path
@@ -142,25 +228,95 @@ func markdown(source string) template.HTML {
 	}
 	return template.HTML(b.String())
 }
-func shell(base, title, description, body string) string {
-	return fmt.Sprintf(`<!doctype html>
+
+type navLink struct {
+	Key, Path, Label string
+	External         bool
+}
+
+var navLinks = []navLink{
+	{"programs", "/programs/", "مسیرهای یادگیری", false},
+	{"docs", "/docs/", "کتابخانه اسناد", false},
+	{"roadmap", "/roadmap/", "نقشه راه", false},
+	{"plan", "/plan/", "برنامه چهارساله", false},
+	{"quiz", "/quiz/", "آزمون مسیریابی", false},
+	{"workshops", "/workshops/", "کارگاه‌ها و رای‌گیری", false},
+	{"bootcamp", "/bootcamp/", "بوت‌کمپ‌ها", false},
+	{"calendar", "https://shaiinarab.github.io/sace-calendar/", "تقویم شمسی", true},
+}
+
+// shell wraps a page body in the shared document chrome. Every dynamic value
+// is escaped here; the head carries canonical/Open Graph metadata and one
+// JSON-LD block describing only facts the repository can back (name, url,
+// language, publisher).
+func shell(base, siteURL, route, active, title, description, body string) string {
+	fullTitle := title + " · SACE"
+	site := strings.TrimRight(siteURL, "/")
+	// siteURL already carries the deployment base path (see pages.yml base_url).
+	canonical := site + route
+	ogImage := site + "/sace-logo.webp"
+
+	var nav strings.Builder
+	for _, n := range navLinks {
+		target := n.Path
+		ext := ""
+		if n.External {
+			ext = ` target="_blank" rel="noopener"`
+		} else {
+			target = base + n.Path
+		}
+		cur := ""
+		if n.Key == active {
+			cur = ` aria-current="page"`
+		}
+		nav.WriteString(`<a href="` + esc(target) + `"` + cur + ext + `>` + esc(n.Label) + `</a>`)
+	}
+	nav.WriteString(`<a class="nav-cta" href="https://github.com/Shaiinarab/sace-hub" target="_blank" rel="noopener">مشارکت در GitHub ↗</a>`)
+
+	ld, _ := json.Marshal(map[string]any{
+		"@context":      "https://schema.org",
+		"@type":         "WebSite",
+		"name":          "SACE Hub",
+		"alternateName": "درگاه یادگیری SACE",
+		"url":           site + "/",
+		"inLanguage":    "fa-IR",
+		"description":   "درگاه مستقل یادگیری و پروژه‌های انجمن علمی مهندسی کامپیوتر (SACE)",
+		"publisher": map[string]any{
+			"@type": "Organization",
+			"name":  "SACE — Scientific Association of Computer Engineering",
+			"url":   "https://github.com/Shaiinarab/sace-hub",
+			"logo":  ogImage,
+		},
+	})
+
+	return `<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#021632"><meta name="description" content="%s">
-<title>%s · SACE</title><link rel="icon" type="image/webp" href="%s/assets/sace-emblem.webp">
-<link rel="preload" as="font" type="font/woff2" href="%s/assets/fonts/vazirmatn-variable.woff2" crossorigin>
-<link rel="stylesheet" href="%s/assets/site.css">
-<script defer src="%s/assets/htmx.min.js"></script>
-<script defer src="%s/assets/app.js"></script>
+<meta name="theme-color" content="#060b16"><meta name="description" content="` + esc(description) + `">
+<meta name="color-scheme" content="dark">
+<title>` + esc(fullTitle) + `</title>
+<link rel="canonical" href="` + esc(canonical) + `">
+<meta property="og:type" content="website"><meta property="og:site_name" content="SACE">
+<meta property="og:locale" content="fa_IR"><meta property="og:title" content="` + esc(fullTitle) + `">
+<meta property="og:description" content="` + esc(description) + `"><meta property="og:url" content="` + esc(canonical) + `">
+<meta property="og:image" content="` + esc(ogImage) + `">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="` + esc(fullTitle) + `"><meta name="twitter:description" content="` + esc(description) + `">
+<link rel="icon" type="image/webp" href="` + base + `/assets/sace-emblem.webp">
+<link rel="preload" as="font" type="font/woff2" href="` + base + `/assets/fonts/vazirmatn-variable.woff2" crossorigin>
+<link rel="stylesheet" href="` + base + `/assets/site.css">
+<script defer src="` + base + `/assets/htmx.min.js"></script>
+<script defer src="` + base + `/assets/app.js"></script>
+<script type="application/ld+json">` + string(ld) + `</script>
 </head><body>
 <a class="skip" href="#main">رفتن به محتوای اصلی</a>
-<header class="top"><a class="brand" href="%s/"><img class="brand-mark" src="%s/sace-logo.webp" alt="لوگوی SACE"><span><b>SACE</b><small>COMPUTER ENGINEERING</small></span></a>
-<nav aria-label="ناوبری اصلی"><a href="%s/programs/">مسیرهای یادگیری</a><a href="%s/docs/">کتابخانه اسناد</a><a href="%s/roadmap/">نقشه راه</a><a href="%s/plan/">برنامه چهارساله</a><a href="%s/quiz/">آزمون مسیر‌یابی</a><a href="%s/workshops/">کارگاه‌ها و رای‌گیری</a><a href="%s/bootcamp/">بوت‌کمپ‌ها</a><a href="https://shaiinarab.github.io/sace-calendar/">تقویم شمسی</a><a class="nav-cta" href="https://github.com/Shaiinarab/sace-hub">مشارکت در GitHub ↗</a></nav></header>
-<main id="main">%s</main>
-<footer class="footer"><div><b>SACE · SCIENTIFIC ASSOCIATION</b><p>درگاه مستقل یادگیری، مسیرهای تخصصی و پروژه‌های انجمن علمی مهندسی کامپیوتر (SACE)</p></div><div class="footer-links"><a href="%s/programs/">مسیرها</a><a href="%s/docs/">اسناد</a><a href="https://shaiinarab.github.io/sace-calendar/">تقویم</a><a href="https://github.com/Shaiinarab/sace-hub">مخزن پروژه</a></div><p class="fine">SACE یعنی انجمن علمی مستقل دانشجویان مهندسی کامپیوتر؛ نماینده گروه آموزشی هیچ موسسه‌ای نیستیم و این را شفاف می‌گوییم. وضعیت برنامه‌ها پیشنهادی است و به‌معنی تصویب رسمی یا وابستگی به ACM/IEEE نیست.</p></footer>
-</body></html>`, esc(description), esc(title), base, base, base, base, base, base, base, base, base, base, base, base, base, base, body, base, base)
+<header class="top"><a class="brand" href="` + base + `/" aria-label="SACE — صفحه اصلی"><img class="brand-mark" src="` + base + `/sace-logo.webp" alt="لوگوی SACE" width="34" height="34"><span><b>SACE</b><small>COMPUTER ENGINEERING</small></span></a>
+<nav aria-label="ناوبری اصلی">` + nav.String() + `</nav></header>
+<main id="main">` + body + `</main>
+<footer class="footer"><div><b>SACE · SCIENTIFIC ASSOCIATION</b><p>درگاه مستقل یادگیری، مسیرهای تخصصی و پروژه‌های انجمن علمی مهندسی کامپیوتر (SACE)</p></div><div class="footer-links"><a href="` + base + `/programs/">مسیرها</a><a href="` + base + `/docs/">اسناد</a><a href="` + base + `/plan/">برنامه چهارساله</a><a href="` + base + `/quiz/">آزمون مسیر</a><a href="https://shaiinarab.github.io/sace-calendar/">تقویم</a><a href="https://github.com/Shaiinarab/sace-hub" target="_blank" rel="noopener">مخزن پروژه</a></div><p class="fine">SACE یعنی انجمن علمی مستقل دانشجویان مهندسی کامپیوتر؛ نماینده گروه آموزشی هیچ موسسه‌ای نیستیم و این را شفاف می‌گوییم. وضعیت برنامه‌ها پیشنهادی است و به‌معنی تصویب رسمی یا وابستگی به ACM/IEEE نیست.</p></footer>
+</body></html>`
 }
+
 func card(p Path, base string) string {
 	target := href(base, p.Href)
 	rel := ""
@@ -170,17 +326,9 @@ func card(p Path, base string) string {
 	bk, bl := band(p)
 	bridge := ""
 	if p.Bridge != "" {
-		bridge = `<p class="muted">` + esc(p.Bridge) + `</p>`
+		bridge = `<p class="card-bridge">` + esc(p.Bridge) + `</p>`
 	}
-	return fmt.Sprintf(`<a class="path-card" href="%s"%s data-path-card data-band="%s" data-cat="%s"><div class="card-top"><span class="code">%s</span><span class="status">%s</span></div><p class="cat">%s</p><h3>%s</h3><p class="muted">%s</p>%s<div class="card-bottom"><span>%s</span><span class="band">%s</span><span class="arrow">←</span></div></a>`, esc(target), rel, esc(bk), esc(catOf[p.Code]), esc(p.Code), esc(p.Status), esc(categoryFa(p.Category)), esc(p.Title), esc(p.Description), bridge, esc(p.Level), esc(bl))
-}
-
-// searchForm is the one search box both / and /programs/ use. It points at the
-// Go handler when the site is served by cmd/serve, and app.ts downgrades to
-// filtering the cards in place when a static host answers that route with 404.
-func searchForm(base string) string {
-	endpoint := href(base, "/api/search")
-	return fmt.Sprintf(`<form class="search" role="search" action="%s" method="get" hx-get="%s" hx-trigger="input changed delay:180ms, search" hx-target="#path-results" hx-swap="innerHTML"><span>⌕</span><input id="path-search" type="search" name="q" placeholder="جست‌وجو در مسیرها؛ مثلا امنیت، بازی‌سازی، شبکه..." aria-label="جست‌وجو در مسیرهای یادگیری" autocomplete="off"><kbd>SEARCH</kbd></form>`, endpoint, endpoint)
+	return fmt.Sprintf(`<a class="path-card" href="%s"%s data-path-card data-band="%s" data-cat="%s"><div class="card-top"><span class="code">%s</span><span class="status">%s</span></div><p class="cat">%s</p><h3>%s</h3><p class="muted">%s</p>%s<div class="card-bottom"><span class="level-note">%s</span><span class="band">%s</span><span class="arrow" aria-hidden="true">←</span></div></a>`, esc(target), rel, esc(bk), esc(catOf[p.Code]), esc(p.Code), esc(p.Status), esc(categoryFa(p.Category)), esc(p.Title), esc(p.Description), bridge, esc(p.Level), esc(bl))
 }
 
 func Export(root, out, base, siteURL string) error {
@@ -207,6 +355,53 @@ func Export(root, out, base, siteURL string) error {
 		assets = append(assets, asset{spec.name, data})
 	}
 
+	curr, err := loadCurriculum(root)
+	if err != nil {
+		return err
+	}
+	spine, err := os.ReadFile(filepath.Join(root, "07-roadmap", "README.md"))
+	if err != nil {
+		return err
+	}
+	sideways, err := os.ReadFile(filepath.Join(root, "07-roadmap", "sideways.md"))
+	if err != nil {
+		return err
+	}
+	opsPlan, err := os.ReadFile(filepath.Join(root, "00-governance", "90-day-roadmap.md"))
+	if err != nil {
+		return err
+	}
+
+	// Render every Markdown document once. The same slice feeds the library
+	// index, each doc page and the sitemap, so they can never list different
+	// sets of files.
+	var docs []docEntry
+	seenGroup := map[string]bool{}
+	for _, group := range groups {
+		dir := filepath.Join(root, group)
+		entries, err := os.ReadDir(dir)
+		if err != nil {
+			continue
+		}
+		for _, entry := range entries {
+			if entry.IsDir() || !strings.HasSuffix(entry.Name(), ".md") {
+				continue
+			}
+			slug := strings.TrimSuffix(entry.Name(), ".md")
+			raw, err := os.ReadFile(filepath.Join(dir, entry.Name()))
+			if err != nil {
+				return err
+			}
+			body, toc, words := docContent(string(raw), group, slug, base)
+			docs = append(docs, docEntry{
+				Group: group, Slug: slug, Title: docTitle(string(raw), slug),
+				Route: "/docs/" + group + "/" + slug + "/", Body: body, TOC: toc, Words: words,
+			})
+			seenGroup[group] = true
+		}
+	}
+	llms, llmsErr := os.ReadFile(filepath.Join(root, "llms.txt"))
+
 	if err := os.RemoveAll(out); err != nil {
 		return err
 	}
@@ -230,158 +425,120 @@ func Export(root, out, base, siteURL string) error {
 			return err
 		}
 	}
+	if llmsErr == nil {
+		if err := write(out, "llms.txt", string(llms)); err != nil {
+			return err
+		}
+	}
 	if err := write(out, ".nojekyll", ""); err != nil {
 		return err
+	}
+
+	stats := siteStats{
+		Paths: len(Paths), Docs: len(docs), Groups: len(seenGroup),
+		Tracks: len(curr.Tracks), Bootcamps: len(essentialBootcamps) + len(extraBootcamps),
 	}
 
 	var cards strings.Builder
 	for _, p := range Paths {
 		cards.WriteString(card(p, base))
 	}
-	home := homePage(base, cards.String(), levelChips(), ecosystemSVG(base), searchForm(base))
-	if err := write(out, "index.html", shell(base, "درگاه یادگیری", "درگاه مستقل یادگیری و پروژه‌های انجمن علمی مهندسی کامپیوتر (SACE)", home)); err != nil {
+
+	home := homePage(base, stats, cards.String(), levelChips(), ecosystemBoard(base), searchForm(base))
+	if err := write(out, "index.html", shell(base, siteURL, "/", "home", "درگاه یادگیری", "درگاه مستقل یادگیری، مسیرهای تخصصی و پروژه‌های انجمن علمی مهندسی کامپیوتر (SACE)", home)); err != nil {
 		return err
 	}
 
-	programBody := programsPage(base, cards.String(), levelChips(), searchForm(base))
-	if err := write(out, "programs/index.html", shell(base, "مسیرهای یادگیری", "کاتالوگ مسیرهای یادگیری SACE", programBody)); err != nil {
+	programBody := programsPage(base, stats, cards.String(), levelChips(), searchForm(base))
+	if err := write(out, "programs/index.html", shell(base, siteURL, "/programs/", "programs", "مسیرهای یادگیری", "کاتالوگ مسیرهای یادگیری SACE", programBody)); err != nil {
 		return err
 	}
 
-	quizBody := fmt.Sprintf(`<section class="page-hero"><h1>مسیرم را<br><em>پیدا کن.</em></h1><p class="hero-lead">هشت پرسش کوتاه درباره سطح فعلی و سلیقه‌ات. در پایان بر اساس سطح و علاقه‌ات دو سه مسیر پیشنهاد می‌دهیم تا از همان نقطه امن وارد شوی و در جریان بمانی. بدون ثبت‌نام، بدون ذخیره پاسخ؛<br>همه‌چیز فقط در مرورگر خودت محاسبه می‌شود و با بستن صفحه پاک می‌شود.</p><p><a class="button ghost" href="%s/programs/">کاتالوگ همه مسیرها ←</a></p></section><section class="section"><form id="quiz-form"><fieldset><legend>۱. تجربه‌ات با برنامه‌نویسی تا امروز چقدر بوده؟</legend><label><input type="radio" name="q1" value="beginner" required> تقریبا هیچ؛ تازه می‌خواهم شروع کنم</label><label><input type="radio" name="q1" value="beginner"> کمی خودآموز دیده‌ام یا ویدیو تماشا کرده‌ام</label><label><input type="radio" name="q1" value="mid"> یک دوره کامل یا پروژه کوچک را تمام کرده‌ام</label><label><input type="radio" name="q1" value="advanced"> پروژه جدی ساخته‌ام یا حرفه‌ای کار می‌کنم</label></fieldset><fieldset><legend>۲. با کامپیوتر چطور راحتی؟</legend><label><input type="radio" name="q2" value="beginner" required> بیشتر کاربر معمولی‌ام؛ نصب و ابزارها برایم تازه است</label><label><input type="radio" name="q2" value="beginner"> فایل، پوشه و جست‌وجو را بلدم ولی فنی نشده‌ام</label><label><input type="radio" name="q2" value="mid"> ترمینال یا ابزار توسعه را تا حدی دیده‌ام</label><label><input type="radio" name="q2" value="advanced"> سیستمم را خودم تنظیم و عیب‌یابی می‌کنم</label></fieldset><fieldset><legend>۳. وقتی یک مساله فنی پیش می‌آید، بیشتر دوست داری چه کار کنی؟</legend><label><input type="radio" name="q3" data-cat="sys" required> بفهمم سیستم زیر دستم چطور کار می‌کند و آن را راه بیندازم</label><label><input type="radio" name="q3" data-cat="web"> سریع یک چیز قابل استفاده بسازم و ببینمش کار می‌کند</label><label><input type="radio" name="q3" data-cat="ai"> امتحان کنم ماشین خودش از داده یاد بگیرد</label><label><input type="radio" name="q3" data-cat="sec"> کشف کنم چه چیزی ممکن است خراب یا سواستفاده شود</label></fieldset><fieldset><legend>۴. کدام جمله بیشتر شبیه توست؟</legend><label><input type="radio" name="q4" data-cat="fin" required> دوست دارم بفهمم پول و بازار چطور حرکت می‌کنند</label><label><input type="radio" name="q4" data-cat="res"> دوست دارم سوال دقیق بپرسم و جوابش را با شواهد پیدا کنم</label><label><input type="radio" name="q4" data-cat="sys"> محیط تمیز و مرتب برای ساختن و اجراکردن دوست دارم</label><label><input type="radio" name="q4" data-cat="web"> دوست دارم چیزی بسازم که آدم‌ها واقعا از آن استفاده کنند</label></fieldset><fieldset><legend>۵. با آدم‌ها و رفتارشان چقدر دست‌وپنجه نرم می‌کنی؟</legend><label><input type="radio" name="q5" data-cat="res" required> برایم مهم است تجربه کاربر و رفتار انسان در محصول</label><label><input type="radio" name="q5" data-cat="web"> دوست دارم ابزار آموزشی و تجربه یادگیری طراحی کنم</label><label><input type="radio" name="q5" data-cat="ai"> دوست دارم مدل‌ها از رفتار و داده انسان یاد بگیرند</label><label><input type="radio" name="q5" data-cat="sec"> به حریم خصوصی و اعتماد دیجیتال حساس‌ام</label></fieldset><fieldset><legend>۶. اگر یک هفته کامل وقت آزاد داشتی، سراغ کدام می‌رفتی؟</legend><label><input type="radio" name="q6" data-cat="sys" required> ساختن سرور خانگی و خودکارکردن کارهای تکراری</label><label><input type="radio" name="q6" data-cat="ai"> ساختن دستیار یا ابزار هوشمند کوچک خودم</label><label><input type="radio" name="q6" data-cat="fin"> تحلیل داده واقعی بازار و تست یک ایده</label><label><input type="radio" name="q6" data-cat="sec"> حل چالش و پیدا‌کردن راه نفوذ در محیط مجاز</label></fieldset><fieldset><legend>۷. ریاضی و آمار برایت چطور است؟</legend><label><input type="radio" name="q7" data-cat="fin" required> از عدد، نمودار و احتمال خوشم می‌آید</label><label><input type="radio" name="q7" data-cat="ai"> اگر لازم باشد یاد می‌گیرم؛ بیشتر به نتیجه عملی فکر می‌کنم</label><label><input type="radio" name="q7" data-cat="res"> آمار را ابزار پژوهش می‌دانم، نه هدف</label><label><input type="radio" name="q7" data-cat="sys"> ترجیح می‌دهم کمتر فرمول و بیشتر ساختن باشد</label></fieldset><fieldset><legend>۸. نتیجه‌ای که دوست داری اول ببینی چیست؟</legend><label><input type="radio" name="q8" data-cat="web" required> یک برنامه یا بازی کوچک که روی گوشی یا وب اجرا شود</label><label><input type="radio" name="q8" data-cat="sys"> یک ماشین یا سرویس که خودم راه انداخته‌ام بالا بیاید</label><label><input type="radio" name="q8" data-cat="res"> یک نوشته یا پژوهش کوچک با نتیجه روشن</label><label><input type="radio" name="q8" data-cat="ai"> یک ابزار هوشمند که کار تکراری‌ام را انجام دهد</label></fieldset><button class="button primary" type="submit">پیدا کن مسیرم را ←</button></form><div id="quiz-result" class="quiz-result" hidden></div><script>var QUIZ_PROGRAMS="%s/programs/";var CAT_LABEL={"ai":"هوش مصنوعی","sys":"سیستم و عملیات","sec":"امنیت","fin":"مالی و وب۳","web":"نرم‌افزار و بازی","res":"پژوهش و مهارت"};var CAT_PATHS={"ai":[["کارگاه صفر · Everyday AI","everyday-ai"],["Special Ops · عملیات ویژه","special-ops-roadmap"]],"sys":[["لینوکس · مالکیت ماشین","linux-roadmap"],["شبکه و زیرساخت","networking"],["Special Ops · عملیات ویژه","special-ops-roadmap"]],"sec":[["امنیت سایبری","cybersecurity"],["فتح پرچم · CTF","ctf"]],"fin":[["FinTech · محصول مالی","fintech-roadmap"],["Quant · مالی کمی","quant-roadmap"],["Web3 و DeFi","web3-roadmap"]],"web":[["مهندسی نرم‌افزار","software-engineering"],["بازی‌سازی","game-development"]],"res":[["Researcher · مهارت پژوهش","zand-researcher"],["CE English · انگلیسی مهندسی","ce-english"]]};document.getElementById("quiz-form").addEventListener("submit",function(e){e.preventDefault();var scores={"ai":0,"sys":0,"sec":0,"fin":0,"web":0,"res":0};var bandVotes={"beginner":0,"mid":0,"advanced":0};["q3","q4","q5","q6","q7","q8"].forEach(function(n){var el=document.querySelector("input[name="+n+"]:checked");if(el&&scores[el.dataset.cat]!==undefined){scores[el.dataset.cat]+=1;}});["q1","q2"].forEach(function(n){var el=document.querySelector("input[name="+n+"]:checked");if(el&&bandVotes[el.value]!==undefined){bandVotes[el.value]+=1;}});var ranked=Object.keys(scores).sort(function(a,b){return scores[b]-scores[a];});var band="beginner";if(bandVotes.mid>=bandVotes.beginner&&bandVotes.mid>=bandVotes.advanced){band="mid";}if(bandVotes.advanced>bandVotes.beginner&&bandVotes.advanced>bandVotes.mid){band="advanced";}var bandLabel={"beginner":"مبتدی؛ از مسیرهای بدون پیش‌فرض شروع کن","mid":"میانی؛ چند مسیر پایه را می‌توانی کنار بگذاری","advanced":"پیشرفته؛ مستقیم سراغ چالش و پروژه برو"}[band];var out=document.getElementById("quiz-result");var html="<h2>پیشنهاد مسیر برای تو</h2><p>سطح ورود پیشنهادی: <b>"+bandLabel+"</b></p>";ranked.slice(0,2).forEach(function(cat){html+="<h3>"+CAT_LABEL[cat]+"</h3><ul>";CAT_PATHS[cat].forEach(function(p){html+="<li><a href=\""+QUIZ_PROGRAMS+p[1]+"/\">"+p[0]+"</a></li>";});html+="</ul>";});html+="<p class='muted'>این پیشنهاد فقط نقطه شروع است؛ هر مسیر ماژولار است و می‌توانی بعد از چند گام بین خوشه‌ها پل بزنی. پاسخ‌هایت ذخیره نشدند.</p>";out.innerHTML=html;out.hidden=false;out.scrollIntoView({behavior:"smooth"});});</script></section>`, base, base)
-	if err := write(out, "quiz/index.html", shell(base, "آزمون مسیر‌یابی", "آزمون پیدا کردن مسیر یادگیری بر اساس سطح و علاقه", quizBody)); err != nil {
+	quizBody, err := quizPage(base)
+	if err != nil {
+		return err
+	}
+	if err := write(out, "quiz/index.html", shell(base, siteURL, "/quiz/", "quiz", "آزمون مسیریابی", "آزمون پیدا کردن مسیر یادگیری بر اساس سطح و علاقه", quizBody)); err != nil {
 		return err
 	}
 
-	// Keep stable URLs from the previous Next.js portal working after the migration.
+	// /programs/<slug>/ keeps every stable URL from the previous Next.js portal
+	// and now carries the path's facts instead of a bare redirect. Docs-hosted
+	// paths also keep /docs/workshops/<slug>/ as a legacy address; its title is
+	// suffixed so it is not a duplicate of the catalog page.
 	for _, p := range Paths {
-		target := href(base, p.Href)
-		label := "مطالعه مسیر"
-		if p.External {
-			label = "ورود به پروژه مستقل"
-		}
-		compatBody := fmt.Sprintf(`<section class="page-hero"><p class="doc-meta">%s</p><h1>%s</h1><p class="hero-lead">%s</p><a class="button primary" href="%s" rel="noopener noreferrer">%s ↗</a></section><section class="section"><a class="text-link" href="%s/programs/">بازگشت به کاتالوگ ←</a></section>`, esc(p.Code), esc(p.Title), esc(p.Description), esc(target), label, base)
-		if err := write(out, "programs/"+p.Slug+"/index.html", shell(base, p.Title, p.Description, compatBody)); err != nil {
+		route := "/programs/" + p.Slug + "/"
+		if err := write(out, "programs/"+p.Slug+"/index.html", shell(base, siteURL, route, "programs", p.Title+" — مسیر", p.Description, programPage(base, p))); err != nil {
 			return err
 		}
 		if !p.External {
-			legacyBody := fmt.Sprintf(`<section class="page-hero"><h1>%s</h1><p class="hero-lead">این نشانی برای سازگاری با پیوندهای قدیمی نگه داشته شده است.</p><a class="button primary" href="%s">باز کردن سند اصلی ←</a></section>`, esc(p.Title), esc(target))
-			if err := write(out, "docs/workshops/"+p.Slug+"/index.html", shell(base, p.Title, p.Description, legacyBody)); err != nil {
+			target := href(base, p.Href)
+			legacyBody := `<section class="page-hero"><h1>` + esc(p.Title) + `</h1><p class="hero-lead">این نشانی برای سازگاری با پیوندهای قدیمی نگه داشته شده است.</p><a class="button primary" href="` + esc(target) + `">باز کردن سند اصلی <span aria-hidden="true">←</span></a></section>`
+			if err := write(out, "docs/workshops/"+p.Slug+"/index.html", shell(base, siteURL, "/docs/workshops/"+p.Slug+"/", "docs", p.Title+" — سند کارگاه", p.Description, legacyBody)); err != nil {
 				return err
 			}
 		}
 	}
 
 	terminalBody := terminalPage(base)
-	if err := write(out, "terminal/index.html", shell(base, "مرورگر اسناد", "مرورگر اسناد انجمن", terminalBody)); err != nil {
+	if err := write(out, "terminal/index.html", shell(base, siteURL, "/terminal/", "", "مرورگر اسناد", "مرورگر اسناد انجمن", terminalBody)); err != nil {
 		return err
 	}
 
-	docsCards := ""
-	for _, group := range groups {
-		dir := filepath.Join(root, group)
-		entries, err := os.ReadDir(dir)
-		if err != nil {
-			continue
-		}
-		var items strings.Builder
-		for _, entry := range entries {
-			if entry.IsDir() || !strings.HasSuffix(entry.Name(), ".md") {
-				continue
-			}
-			slug := strings.TrimSuffix(entry.Name(), ".md")
-			raw, err := os.ReadFile(filepath.Join(dir, entry.Name()))
-			if err != nil {
-				continue
-			}
-			title := slug
-			for _, line := range strings.Split(string(raw), "\n") {
-				if strings.HasPrefix(line, "# ") {
-					title = strings.TrimSpace(strings.TrimPrefix(line, "# "))
-					break
-				}
-			}
-			route := "/docs/" + group + "/" + slug + "/"
-			items.WriteString(fmt.Sprintf(`<a class="doc-link" href="%s"><span>%s</span><b>%s</b><i>باز کردن ←</i></a>`, esc(href(base, route)), esc(group), esc(title)))
-			docHTML := docMarkdown(string(raw), group, slug, base)
-			docBody := docPage(base, group, title, string(docHTML))
-			if err := write(out, strings.TrimPrefix(route, "/")+"index.html", shell(base, title, title, docBody)); err != nil {
-				return err
-			}
-		}
-		if items.Len() > 0 {
-			docsCards += fmt.Sprintf(`<section class="doc-group"><h2>%s</h2><div class="doc-list">%s</div></section>`, esc(group), items.String())
+	for _, d := range docs {
+		desc := "سند «" + d.Title + "» از " + groupMetaFor(d.Group).Title + " در کتابخانه اسناد SACE"
+		if err := write(out, strings.TrimPrefix(d.Route, "/")+"index.html", shell(base, siteURL, d.Route, "docs", d.Title, desc, docPage(base, d))); err != nil {
+			return err
 		}
 	}
-	docsBody := docsPage(docsCards)
-	if err := write(out, "docs/index.html", shell(base, "کتابخانه اسناد", "کتابخانه اسناد SACE", docsBody)); err != nil {
+	docsBody := docsPage(base, docs)
+	if err := write(out, "docs/index.html", shell(base, siteURL, "/docs/", "docs", "کتابخانه اسناد", "کتابخانه اسناد SACE: منشور، طرح‌ها، عملیات، پژوهش و نقشه راه", docsBody)); err != nil {
 		return err
 	}
 
 	// /roadmap/ is the four-year spine first (primary), sideways second
 	// (secondary layer), and the 90-day operations plan last. Reading the spine
 	// from Markdown keeps one source of truth with 07-roadmap/README.md.
-	spine, err := os.ReadFile(filepath.Join(root, "07-roadmap", "README.md"))
-	if err != nil {
-		return err
-	}
-	sideways, err := os.ReadFile(filepath.Join(root, "07-roadmap", "sideways.md"))
-	if err != nil {
-		return err
-	}
-	roadmap, err := os.ReadFile(filepath.Join(root, "00-governance", "90-day-roadmap.md"))
-	if err != nil {
-		return err
-	}
-	roadmapBody := roadmapPage(docMarkdown(string(spine), "07-roadmap", "README", base), docMarkdown(string(sideways), "07-roadmap", "sideways", base), docMarkdown(string(roadmap), "00-governance", "90-day-roadmap", base))
-	if err := write(out, "roadmap/index.html", shell(base, "نقشه راه", "نقشه چهارساله و مسیرهای فرعی", roadmapBody)); err != nil {
+	roadmapBody := roadmapPage(
+		docMarkdown(string(spine), "07-roadmap", "README", base),
+		docMarkdown(string(sideways), "07-roadmap", "sideways", base),
+		docMarkdown(string(opsPlan), "00-governance", "90-day-roadmap", base),
+	)
+	if err := write(out, "roadmap/index.html", shell(base, siteURL, "/roadmap/", "roadmap", "نقشه راه", "نقشه چهارساله و مسیرهای فرعی", roadmapBody)); err != nil {
 		return err
 	}
 
 	// /plan/ renders the curriculum graph itself. The roadmap page above stays
 	// the human-written spine; this one cannot disagree with the track data
 	// because it IS the track data.
-	curr, err := loadCurriculum(root)
-	if err != nil {
-		return err
-	}
-	if err := write(out, "plan/index.html", shell(base, "برنامه چهارساله", "ترتیب مسیرها، پیش‌نیازها و خروجی هر سال", planPage(curr, base))); err != nil {
+	if err := write(out, "plan/index.html", shell(base, siteURL, "/plan/", "plan", "برنامه چهارساله", "ترتیب مسیرها، پیش‌نیازها و خروجی هر سال", planPage(curr, base))); err != nil {
 		return err
 	}
 
 	// /workshops/ - vote-ready catalogue: paths x workshops x proposed events.
+	// The four newest roadmaps (QPU, BIO, IOTR, HWP) are the "new paths" row,
+	// chosen by code so a renamed slug fails a test instead of disappearing.
 	var newPathCards strings.Builder
 	for _, p := range Paths {
-		if p.Code == "QPU" || p.Code == "BIO" {
+		switch p.Code {
+		case "QPU", "BIO", "IOTR", "HWP":
 			newPathCards.WriteString(card(p, base))
 		}
 	}
 	var workshopDocs strings.Builder
-	if entries, err := os.ReadDir(filepath.Join(root, "02-workshops")); err == nil {
-		for _, e := range entries {
-			if e.IsDir() || !strings.HasSuffix(e.Name(), ".md") {
-				continue
-			}
-			slug := strings.TrimSuffix(e.Name(), ".md")
-			raw, rerr := os.ReadFile(filepath.Join(root, "02-workshops", e.Name()))
-			if rerr != nil {
-				continue
-			}
-			title := slug
-			for _, line := range strings.Split(string(raw), "\n") {
-				if strings.HasPrefix(line, "# ") {
-					title = strings.TrimSpace(strings.TrimPrefix(line, "# "))
-					break
-				}
-			}
-			workshopDocs.WriteString(fmt.Sprintf(`<a class="doc-link" href="%s"><span>02-workshops</span><b>%s</b><i>خواندن ←</i></a>`, esc(href(base, "/docs/02-workshops/"+slug+"/")), esc(title)))
+	workshopDocCount := 0
+	for _, d := range docs {
+		if d.Group != "02-workshops" {
+			continue
 		}
+		workshopDocCount++
+		workshopDocs.WriteString(`<a class="doc-link" href="` + esc(href(base, d.Route)) + `"><span>` + esc(d.Group+"/"+d.Slug) + `</span><b>` + esc(d.Title) + `</b><i>خواندن ←</i></a>`)
 	}
 	type idea struct{ Title, Format, Band, Why string }
 	ideas := []idea{
 		{"کارگاه ساخت عامل هوش مصنوعی", "کارگاه ۲ روزه", "میانی", "عامل با ابزار، مرز ایمنی و گزارش خطا؛ خروجی: عامل کوچک با ارزیابی."},
 		{"بوت‌کمپ خودمیزبانی سرویس", "بوت‌کمپ ۲ روزه", "مبتدی تا میانی", "سرویس خودمیزبان با پایش و یک restore واقعی؛ بکاپ بدون تمرین معتبر نیست."},
-		{"بوتکمپ کوانتوم با شبیه‌ساز", "بوتکمپ ۳ روزه", "مبتدی با ریاضی پایه", "بدون QPU و بدون هزینه؛ خروجی هر تیم یک نوت‌بوک بازتولیدپذیر."},
+		{"بوتکمپ کوانتوم با شبیه‌ساز", "بوت‌کمپ ۳ روزه", "مبتدی با ریاضی پایه", "بدون QPU و بدون هزینه؛ خروجی هر تیم یک نوت‌بوک بازتولیدپذیر."},
 		{"پل نمونه تا داده", "سری کارگاه مشترک", "مبتدی تا میانی", "کار با داده آزاد زیست‌شناسی و تبدیل آن به گزارش؛ بدون تجهیزات گران."},
 		{"مبانی داده برای رشته‌های دیگر", "کارگاه یک‌روزه", "مبتدی", "خواندن، پاک‌سازی و نمودار داده آزاد؛ بدون پیش‌نیاز ریاضی."},
 		{"ساخت بدون هزینه با شبیه‌ساز", "سری ۴ جلسه‌ای", "مبتدی", "از مرورگر و ابزار آزاد تا یک خروجی کوچک؛ بدون خرید قطعه."},
@@ -398,30 +555,30 @@ func Export(root, out, base, siteURL string) error {
 	for i, it := range ideas {
 		ideaRows.WriteString(fmt.Sprintf(`<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>`, faNum(i+1), esc(it.Title), esc(it.Format), esc(it.Band), esc(it.Why)))
 	}
-	workshopBody := workshopsPage(base, newPathCards.String(), ideaRows.String(), workshopDocs.String(), faNum(len(ideas)))
-	if err := write(out, "workshops/index.html", shell(base, "کارگاه‌ها و رای‌گیری", "کاتالوگ آماده رای‌گیری کارگاه‌ها، رویدادها و مسیرهای تازه SACE", workshopBody)); err != nil {
+	workshopBody := workshopsPage(base, newPathCards.String(), ideaRows.String(), workshopDocs.String(), faNum(workshopDocCount), faNum(len(ideas)))
+	if err := write(out, "workshops/index.html", shell(base, siteURL, "/workshops/", "workshops", "کارگاه‌ها و رای‌گیری", "کاتالوگ آماده رای‌گیری کارگاه‌ها، رویدادها و مسیرهای تازه SACE", workshopBody)); err != nil {
 		return err
 	}
 
 	bootcampBody := bootcampPage(base)
-	if err := write(out, "bootcamp/index.html", shell(base, "بوت‌کمپ‌ها", "پانزده بوت‌کمپ پیشنهادی SACE: پنج ضروری و ده میان‌رشته‌ای، تخصصی، هنری و پرطرفدار با اجرای آنلاین و حضوری", bootcampBody)); err != nil {
+	if err := write(out, "bootcamp/index.html", shell(base, siteURL, "/bootcamp/", "bootcamp", "بوت‌کمپ‌ها", faNum(len(essentialBootcamps)+len(extraBootcamps))+" بوت‌کمپ پیشنهادی SACE: پنج ضروری و ده میان‌رشته‌ای، تخصصی، هنری و پرطرفدار با اجرای آنلاین و حضوری", bootcampBody)); err != nil {
 		return err
 	}
 
 	notFound := notFoundPage(base)
-	if err := write(out, "404.html", shell(base, "صفحه پیدا نشد", "صفحه موردنظر پیدا نشد", notFound)); err != nil {
+	if err := write(out, "404.html", shell(base, siteURL, "/404.html", "", "صفحه پیدا نشد", "صفحه موردنظر پیدا نشد", notFound)); err != nil {
 		return err
 	}
 
-	var urls []string
-	urls = append(urls, siteURL+"/", siteURL+"/programs/", siteURL+"/docs/", siteURL+"/roadmap/", siteURL+"/quiz/", siteURL+"/workshops/", siteURL+"/bootcamp/")
-	for _, group := range groups {
-		entries, _ := os.ReadDir(filepath.Join(root, group))
-		for _, e := range entries {
-			if !e.IsDir() && strings.HasSuffix(e.Name(), ".md") {
-				urls = append(urls, siteURL+"/docs/"+group+"/"+strings.TrimSuffix(e.Name(), ".md")+"/")
-			}
-		}
+	urls := []string{
+		siteURL + "/", siteURL + "/programs/", siteURL + "/docs/", siteURL + "/roadmap/",
+		siteURL + "/plan/", siteURL + "/quiz/", siteURL + "/workshops/", siteURL + "/bootcamp/",
+	}
+	for _, p := range Paths {
+		urls = append(urls, siteURL+"/programs/"+p.Slug+"/")
+	}
+	for _, d := range docs {
+		urls = append(urls, siteURL+d.Route)
 	}
 	sort.Strings(urls)
 	var sm strings.Builder
@@ -439,13 +596,28 @@ func Export(root, out, base, siteURL string) error {
 	return nil
 }
 
+// faNorm maps Arabic yeh/kaf and removes bidi/ZWNJ marks so "هوش مصنوعي" and
+// "هوش‌مصنوعی" match the same card. The client script applies the same rules.
+var faNorm = strings.NewReplacer("ي", "ی", "ك", "ک", "\u200c", " ", "\u200d", "", "\u200e", "", "\u200f", "")
+
+func searchTokens(query string) []string {
+	return strings.Fields(faNorm.Replace(strings.ToLower(query)))
+}
+
 func SearchHTML(query string) string {
-	q := strings.ToLower(strings.TrimSpace(query))
+	tokens := searchTokens(query)
 	var b strings.Builder
 	for _, p := range Paths {
 		bk, bl := band(p)
-		haystack := strings.ToLower(strings.Join([]string{p.Code, p.Category, p.Title, p.Description, p.Level, bk, bl, catOf[p.Code]}, " "))
-		if q != "" && !strings.Contains(haystack, q) {
+		haystack := faNorm.Replace(strings.ToLower(strings.Join([]string{p.Code, p.Category, p.Title, p.Description, p.Level, bk, bl, catOf[p.Code]}, " ")))
+		ok := true
+		for _, tok := range tokens {
+			if !strings.Contains(haystack, tok) {
+				ok = false
+				break
+			}
+		}
+		if !ok {
 			continue
 		}
 		b.WriteString(card(p, ""))

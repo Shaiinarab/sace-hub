@@ -1,8 +1,8 @@
 {
   "version": "1.0",
-  "updated": "2026-12-25",
+  "updated": "2026-12-29",
   "status": "proposal-not-institutionally-approved",
-  "note": "The planning graph contains 23 nodes: 22 catalogue tracks plus one proposed supporting node (math-foundations). The public programme catalogue in internal/site/site.go currently has 22 cards. The 4-year sequence is the year field on each node. This graph is a planning model, not an approved institutional curriculum.",
+  "note": "The planning graph contains 25 nodes: 24 catalogue tracks plus one proposed supporting node (math-foundations). The public programme catalogue in internal/site/site.go currently has 24 cards. The 4-year sequence is the year field on each node. This graph is a planning model, not an approved institutional curriculum.",
   "years": [
     {
       "year": 1,
@@ -331,7 +331,8 @@
       ],
       "status": "repo",
       "prereqs": [
-        "data-sql"
+        "data-sql",
+        "math-foundations"
       ],
       "feeds": [
         "fintech-roadmap",
@@ -382,6 +383,46 @@
       "output": "یک خط لوله بازتولیدپذیر روی داده آزاد"
     },
     {
+      "id": "iot-robotics-roadmap",
+      "code": "IOTR",
+      "title": "اینترنت اشیا و رباتیک",
+      "category": "IOT & ROBOTICS",
+      "band": "beginner",
+      "year": 2,
+      "semesters": [
+        "1",
+        "2"
+      ],
+      "status": "repo",
+      "prereqs": [],
+      "feeds": [
+        "iot-embedded",
+        "robotics"
+      ],
+      "circle": "حلقه اتصال: شبیه‌سازی تا ربات/دستگاه متصل",
+      "output": "یک ربات/دستگاه متصل با گزارش آزمون و مرزهای ایمنی"
+    },
+    {
+      "id": "hardware-prototyping-roadmap",
+      "code": "HWP",
+      "title": "پروتوتایپ سخت‌افزار",
+      "category": "HARDWARE PROTOTYPING",
+      "band": "beginner",
+      "year": 2,
+      "semesters": [
+        "1",
+        "2"
+      ],
+      "status": "repo",
+      "prereqs": [],
+      "feeds": [
+        "iot-robotics-roadmap",
+        "robotics"
+      ],
+      "circle": "حلقه مدار: از شبیه‌ساز تا برد و مستند خطا",
+      "output": "یک مدار/برد با شماتیک، مستندات خطا و گزارش عدم‌قطعیت"
+    },
+    {
       "id": "iot-embedded",
       "code": "IOT",
       "title": "اینترنت اشیا",
@@ -394,7 +435,8 @@
       ],
       "status": "proposal",
       "prereqs": [
-        "networking"
+        "networking",
+        "iot-robotics-roadmap"
       ],
       "feeds": [
         "special-ops-roadmap"
@@ -415,7 +457,8 @@
       ],
       "status": "proposal",
       "prereqs": [
-        "software-engineering"
+        "software-engineering",
+        "iot-robotics-roadmap"
       ],
       "feeds": [
         "rtd-roadmap"
@@ -435,7 +478,9 @@
         "2"
       ],
       "status": "repo",
-      "prereqs": [],
+      "prereqs": [
+        "math-foundations"
+      ],
       "feeds": [
         "rtd-roadmap"
       ],
